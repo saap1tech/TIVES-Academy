@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI connection check | TIVES Academy</title>
+  <link rel="stylesheet" href="/api/ai/demo/demo.css">
+  <link rel="stylesheet" href="/api/ai/demo/brand.css">
+  <script type="module" src="/api/ai/demo/demo.js"></script>
+</head>
+<body>
+  <main>
+    <p class="tives-wordmark"><strong>TIVES</strong> <span>Academy</span></p>
+    <h1>AI connection check</h1>
+    <dl class="services" aria-label="Service status">
+      <div><dt>Language model</dt><dd data-service="llm">Checking</dd></div>
+      <div><dt>Voice</dt><dd data-service="tts">Checking</dd></div>
+      <div><dt>Board renderer</dt><dd data-service="board">Checking</dd></div>
+      <div><dt>Course tutor</dt><dd data-service="tutor">Checking</dd></div>
+    </dl>
+    <form>
+      <label for="prompt">Ask Fahim for a short reply</label>
+      <textarea id="prompt" required maxlength="1600" rows="3">In one sentence, what can I learn in the virtual lab?</textarea>
+      <div class="actions">
+        <button type="submit">Ask Fahim</button>
+        <button type="button" id="stop" class="secondary" disabled>Stop</button>
+      </div>
+    </form>
+    <section aria-labelledby="reply">
+      <h2 id="reply">Fahim’s reply</h2>
+      <p id="status" role="status"></p>
+      <p id="answer" aria-live="polite"></p>
+      <audio controls hidden></audio>
+    </section>
+  </main>
+</body>
+</html>

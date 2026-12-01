@@ -1,0 +1,30 @@
+.tives-wordmark {
+  --brand-ink:#173341;
+  --brand-accent:#00668b;
+  display:inline-flex;
+  align-items:baseline;
+  gap:.24em;
+  width:max-content;
+  color:var(--brand-ink);
+  padding:0;
+  text-decoration:none;
+  font:700 clamp(1.22rem,2.2vw,1.7rem)/1.08 system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:-.042em;
+  white-space:nowrap;
+}
+.tives-wordmark strong {
+  display:inline-block;
+  color:var(--brand-accent);
+  font-weight:850;
+  letter-spacing:-.027em;
+}
+.tives-wordmark span {display:inline-block}
+.tives-wordmark:hover {color:var(--brand-accent);text-decoration:none}
+@keyframes tives-wordmark-enter {
+  from {opacity:.25;transform:translateY(.23em)}
+  to {opacity:1;transform:translateY(0)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tives-wordmark strong,.tives-wordmark span {animation:tives-wordmark-enter .46s cubic-bezier(.22,.83,.36,1) both}
+  .tives-wordmark span {animation-delay:.075s}
+}

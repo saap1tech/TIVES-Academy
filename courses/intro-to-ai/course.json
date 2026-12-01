@@ -1,0 +1,59 @@
+{
+  "id": "intro-to-ai",
+  "status": "draft",
+  "title": "Introduction to AI",
+  "subtitle": "How machines learn from data, explained on Fahim's whiteboard",
+  "teacher": "Fahim",
+  "level": "Beginner",
+  "hours": 2.5,
+  "prerequisites": [],
+  "outcomes": [
+    "Explain the difference between a rule-based program and a learned model",
+    "Fit a line to data by minimising a loss, and describe gradient descent",
+    "Describe how a neuron, a layer and a network turn inputs into outputs",
+    "Explain next-token prediction, tokens and attention at an intuitive level",
+    "Judge a model with held-out data and name its limits"
+  ],
+  "modules": [
+    {
+      "id": "m1", "title": "What is AI?",
+      "lessons": [
+        {"id": "ai-1-1", "title": "What counts as intelligence?", "minutes": 7, "file": "lessons/ai-1-1-what-counts-as-intelligence.json"},
+        {"id": "ai-1-2", "title": "Rules versus learning", "minutes": 8, "objectives": ["Contrast a hand-written rule with a rule learned from examples", "Name when each approach fails"], "board": "A spam filter written as if-statements next to the same filter learned from labelled emails", "check": "order: collect examples → choose a model → train → test"},
+        {"id": "ai-1-3", "title": "Where AI lives today", "minutes": 6, "objectives": ["Classify everyday systems as perception, prediction, generation or control"], "board": "Four quadrants filled with examples the learner drags into place", "check": "multi: which of these learn from data?"}
+      ]
+    },
+    {
+      "id": "m2", "title": "Learning from data",
+      "lessons": [
+        {"id": "ai-2-1", "title": "Data, features and labels", "minutes": 8, "objectives": ["Identify features and the label in a table", "Explain why a training set must represent the real world"], "board": "A table of furnace runs (temperature, time → coverage) with columns coloured as features and label", "check": "mcq: which column is the label?"},
+        {"id": "ai-2-2", "title": "Fitting a line: what is a loss?", "minutes": 9, "file": "lessons/ai-2-2-fitting-a-line.json"},
+        {"id": "ai-2-3", "title": "Gradient descent: walking downhill", "minutes": 9, "objectives": ["Describe a gradient step w ← w − η·dL/dw", "Predict the effect of a learning rate that is too large"], "board": "A loss valley with a ball taking steps; three runs with small, good and huge learning rates", "check": "sketch: draw loss versus step for a learning rate that is too large"}
+      ]
+    },
+    {
+      "id": "m3", "title": "Neural networks",
+      "lessons": [
+        {"id": "ai-3-1", "title": "The artificial neuron", "minutes": 9, "file": "lessons/ai-3-1-the-neuron.json"},
+        {"id": "ai-3-2", "title": "Layers and non-linearity", "minutes": 9, "objectives": ["Explain why stacking linear layers without an activation stays linear", "Show how a hidden layer solves XOR"], "board": "XOR points; two lines from two hidden neurons carve the plane; the output neuron combines them", "check": "mcq: what does the activation function add?"},
+        {"id": "ai-3-3", "title": "Training a network: backpropagation in pictures", "minutes": 10, "objectives": ["Describe backpropagation as sending blame backwards through the network", "Connect it to gradient descent"], "board": "Error flows right-to-left as amber arrows; each weight nudged in proportion to its share", "check": "order: forward pass → loss → backward pass → update"}
+      ]
+    },
+    {
+      "id": "m4", "title": "Language models",
+      "lessons": [
+        {"id": "ai-4-1", "title": "Tokens: how text becomes numbers", "minutes": 7, "objectives": ["Split a sentence into tokens", "Explain why tokens are mapped to vectors"], "board": "'Graphene grows on copper' split into coloured tokens, each dropping into a vector column", "check": "numeric: about how many tokens are in a given sentence (tolerance shown)"},
+        {"id": "ai-4-2", "title": "Next-token prediction", "minutes": 8, "objectives": ["Describe generation as repeated next-token choice", "Explain temperature"], "board": "A probability bar chart over candidate next words, resampled at low and high temperature", "check": "mcq: what does a higher temperature do?"},
+        {"id": "ai-4-3", "title": "Attention: which words matter?", "minutes": 9, "objectives": ["Explain attention as weighted lookup between tokens"], "board": "Arcs of varying thickness from 'it' back to candidate nouns in a sentence", "check": "mcq: in 'The foil was annealed because it was oxidised', what should 'it' attend to?"}
+      ]
+    },
+    {
+      "id": "m5", "title": "Using AI well",
+      "lessons": [
+        {"id": "ai-5-1", "title": "Testing a model: overfitting", "minutes": 8, "objectives": ["Explain train/test splits", "Recognise overfitting on a plot"], "board": "A wiggly curve through every training point that misses the new test points", "check": "sketch: draw a curve that fits the trend without overfitting"},
+        {"id": "ai-5-2", "title": "Bias, limits and hallucinations", "minutes": 8, "objectives": ["Name sources of bias in data", "Explain why a language model can state false things confidently"], "board": "A skewed training set producing a skewed prediction; a fluent but wrong sentence marked against its source", "check": "open: describe one way to check an AI answer about a lab result (rubric: names a source of evidence; proposes a test)"},
+        {"id": "ai-5-3", "title": "AI in the materials lab", "minutes": 8, "objectives": ["Describe how a model can propose the next experiment", "Connect learned models to the virtual lab"], "board": "A loop: run experiment → add data → retrain → choose next furnace setting; ends at the lab door", "lab": {"station": "cvd", "mode": "practice", "goal": "Run two growths and let Fahim fit a model to your two points. Where should the third run go?"}}
+      ]
+    }
+  ]
+}

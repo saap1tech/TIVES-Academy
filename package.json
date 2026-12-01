@@ -1,0 +1,12 @@
+{
+  "name": "fahim",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": { "three": "0.186.1" },
+  "devDependencies": { "rolldown": "1.2.12" }
+}

@@ -1,0 +1,408 @@
+{
+  "id": "ai-1-1",
+  "status": "draft",
+  "title": "What counts as intelligence?",
+  "minutes": 7,
+  "objectives": [
+    "State a working definition of an intelligent system: perceive, decide, act, learn",
+    "Place AI, machine learning and deep learning inside one another",
+    "Decide whether an everyday system learns from experience"
+  ],
+  "segments": [
+    {
+      "id": "s1",
+      "say": "Hi, I'm Fahim. Before we build anything, let's agree on one word: [#word] intelligence. Here is a calculator. [#calc] It multiplies faster than any person alive. Is it intelligent?",
+      "board": [
+        {
+          "op": "write",
+          "id": "title",
+          "at": "#word",
+          "text": "What is intelligence?",
+          "x": 80,
+          "y": 90,
+          "size": 56
+        },
+        {
+          "op": "rect",
+          "id": "calc",
+          "at": "#calc",
+          "x": 120,
+          "y": 220,
+          "w": 170,
+          "h": 250
+        },
+        {
+          "op": "rect",
+          "id": "calc-screen",
+          "x": 140,
+          "y": 240,
+          "w": 130,
+          "h": 50,
+          "color": "teal"
+        },
+        {
+          "op": "write",
+          "id": "calc-label",
+          "text": "calculator",
+          "x": 205,
+          "y": 510,
+          "size": 30,
+          "align": "center",
+          "color": "muted"
+        },
+        {
+          "op": "point",
+          "target": "calc"
+        }
+      ],
+      "check": "c0"
+    },
+    {
+      "id": "s2",
+      "say": "Here is a working definition. An intelligent system [#perceive] perceives its world, [#decide] decides what to do, [#act] acts, and [#learn] gets better with experience.",
+      "board": [
+        {
+          "op": "write",
+          "id": "p",
+          "at": "#perceive",
+          "text": "Perceive",
+          "x": 900,
+          "y": 230,
+          "color": "teal"
+        },
+        {
+          "op": "arrow",
+          "id": "a1",
+          "from": [
+            1080,
+            250
+          ],
+          "to": [
+            1250,
+            380
+          ]
+        },
+        {
+          "op": "write",
+          "id": "d",
+          "at": "#decide",
+          "text": "Decide",
+          "x": 1210,
+          "y": 430,
+          "color": "teal"
+        },
+        {
+          "op": "arrow",
+          "id": "a2",
+          "from": [
+            1230,
+            470
+          ],
+          "to": [
+            1070,
+            600
+          ]
+        },
+        {
+          "op": "write",
+          "id": "ac",
+          "at": "#act",
+          "text": "Act",
+          "x": 960,
+          "y": 640,
+          "color": "teal"
+        },
+        {
+          "op": "arrow",
+          "id": "a3",
+          "from": [
+            930,
+            610
+          ],
+          "to": [
+            790,
+            470
+          ]
+        },
+        {
+          "op": "write",
+          "id": "l",
+          "at": "#learn",
+          "text": "Learn",
+          "x": 700,
+          "y": 430,
+          "color": "amber"
+        },
+        {
+          "op": "arrow",
+          "id": "a4",
+          "from": [
+            760,
+            380
+          ],
+          "to": [
+            890,
+            260
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "say": "The calculator perceives your key presses and decides on an answer. But it [#never] never learns. Press the same keys tomorrow and it does exactly the same thing.",
+      "board": [
+        {
+          "op": "ring",
+          "id": "learn-ring",
+          "at": "#never",
+          "target": "l",
+          "color": "coral"
+        },
+        {
+          "op": "line",
+          "id": "x1",
+          "from": [
+            130,
+            560
+          ],
+          "to": [
+            280,
+            700
+          ],
+          "color": "coral"
+        },
+        {
+          "op": "line",
+          "id": "x2",
+          "from": [
+            280,
+            560
+          ],
+          "to": [
+            130,
+            700
+          ],
+          "color": "coral"
+        },
+        {
+          "op": "point",
+          "target": "learn-ring"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "say": "Compare three systems. A thermostat [#thermo] perceives temperature and acts on the heater, but its rule never changes. A spam filter [#spam] also learns from every email you mark. Learning [#key] is the key word for this whole course.",
+      "board": [
+        {
+          "op": "erase",
+          "target": "all"
+        },
+        {
+          "op": "write",
+          "id": "h1",
+          "text": "perceive",
+          "x": 640,
+          "y": 140,
+          "size": 34,
+          "color": "muted"
+        },
+        {
+          "op": "write",
+          "id": "h2",
+          "text": "decide",
+          "x": 900,
+          "y": 140,
+          "size": 34,
+          "color": "muted"
+        },
+        {
+          "op": "write",
+          "id": "h3",
+          "text": "learn",
+          "x": 1130,
+          "y": 140,
+          "size": 34,
+          "color": "amber"
+        },
+        {
+          "op": "write",
+          "id": "r1",
+          "text": "calculator      ✓        ✓        ✗",
+          "x": 160,
+          "y": 250,
+          "size": 38
+        },
+        {
+          "op": "write",
+          "id": "r2",
+          "at": "#thermo",
+          "text": "thermostat      ✓        ✓        ✗",
+          "x": 160,
+          "y": 350,
+          "size": 38
+        },
+        {
+          "op": "write",
+          "id": "r3",
+          "at": "#spam",
+          "text": "spam filter     ✓        ✓        ✓",
+          "x": 160,
+          "y": 450,
+          "size": 38
+        },
+        {
+          "op": "highlight",
+          "id": "hl3",
+          "at": "#key",
+          "target": "r3",
+          "color": "amber"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "say": "Artificial intelligence [#ai] is the field that builds systems like these. Machine learning [#ml] is the part where the rules come from data instead of from a programmer. Deep learning [#dl] uses large neural networks to do that learning.",
+      "board": [
+        {
+          "op": "erase",
+          "target": "all"
+        },
+        {
+          "op": "circle",
+          "id": "c-ai",
+          "at": "#ai",
+          "x": 800,
+          "y": 470,
+          "r": 360
+        },
+        {
+          "op": "write",
+          "id": "t-ai",
+          "text": "AI",
+          "x": 800,
+          "y": 170,
+          "size": 48,
+          "align": "center"
+        },
+        {
+          "op": "circle",
+          "id": "c-ml",
+          "at": "#ml",
+          "x": 800,
+          "y": 540,
+          "r": 240,
+          "color": "teal"
+        },
+        {
+          "op": "write",
+          "id": "t-ml",
+          "text": "machine learning",
+          "x": 800,
+          "y": 350,
+          "size": 36,
+          "align": "center",
+          "color": "teal"
+        },
+        {
+          "op": "circle",
+          "id": "c-dl",
+          "at": "#dl",
+          "x": 800,
+          "y": 620,
+          "r": 120,
+          "color": "amber"
+        },
+        {
+          "op": "write",
+          "id": "t-dl",
+          "text": "deep learning",
+          "x": 800,
+          "y": 632,
+          "size": 30,
+          "align": "center",
+          "color": "amber"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "say": "Your turn. [#turn] Which of these systems learn from experience?",
+      "board": [
+        {
+          "op": "point",
+          "at": "#turn",
+          "target": "c-ml"
+        }
+      ],
+      "check": "c1"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c0",
+      "type": "mcq",
+      "prompt": "Is a calculator intelligent?",
+      "options": [
+        "Yes, it is faster than people",
+        "No, it is just a machine",
+        "It depends on how we define intelligence"
+      ],
+      "answer": 2,
+      "predict": true,
+      "feedback": [
+        "Speed alone is not intelligence. A falling rock is fast too.",
+        "Our brains are machines of a kind as well. What would a machine need to do to count?",
+        "Good. Let's write down a definition we can test systems against."
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "multi",
+      "prompt": "Which systems learn from experience?",
+      "options": [
+        "A thermostat with a fixed setpoint",
+        "An email filter that improves when you mark spam",
+        "A music app that adapts to what you skip",
+        "A light switch"
+      ],
+      "answer": [
+        1,
+        2
+      ],
+      "feedback": [
+        "Its rule never changes.",
+        "Each mark becomes a new training example.",
+        "Your skips are data it learns from.",
+        "It only responds. It never changes."
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "open",
+      "prompt": "Name one system you use that learns. What experience does it learn from?",
+      "rubric": [
+        "Names a concrete system",
+        "Identifies the data or feedback it learns from",
+        "Says what improves over time"
+      ]
+    }
+  ],
+  "socratic": {
+    "opening": "Can something be intelligent without ever learning?",
+    "misconceptions": [
+      {
+        "pattern": "fast|speed|quick",
+        "probe": "Is a fast falling rock intelligent? What else is needed?"
+      },
+      {
+        "pattern": "robot|body|humanoid",
+        "probe": "Does a spam filter need a body to learn?"
+      },
+      {
+        "pattern": "conscious|feel|alive",
+        "probe": "Which of our four words (perceive, decide, act, learn) needs feelings?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+@keyframes tives-wordmark-enter {
+  from { opacity: .25; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  header img[src*="/images/logo.png"] {
+    animation: tives-wordmark-enter .46s cubic-bezier(.22,.83,.36,1) both;
+  }
+}

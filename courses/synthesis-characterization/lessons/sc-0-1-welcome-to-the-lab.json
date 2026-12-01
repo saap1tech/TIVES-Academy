@@ -1,0 +1,102 @@
+{
+  "id": "sc-0-1",
+  "status": "draft",
+  "title": "Your first walk through the lab",
+  "minutes": 8,
+  "objectives": [
+    "Name the two families of stations: making materials and measuring them",
+    "Move, look and operate a part in the virtual lab",
+    "Explain why lab time can be sped up but procedure order cannot"
+  ],
+  "segments": [
+    {
+      "id": "s1",
+      "say": "Welcome. In this course you will [#make] make a material, and then [#prove] prove what you made. Every real materials lab is built around those two verbs.",
+      "board": [
+        {"op": "write", "id": "title", "text": "Make it.  Prove it.", "x": 80, "y": 90, "size": 60},
+        {"op": "write", "id": "make", "at": "#make", "text": "synthesis", "x": 260, "y": 260, "size": 46, "color": "amber"},
+        {"op": "write", "id": "prove", "at": "#prove", "text": "characterization", "x": 900, "y": 260, "size": 46, "color": "teal"},
+        {"op": "arrow", "id": "flow", "from": [560, 245], "to": [860, 245]}
+      ]
+    },
+    {
+      "id": "s2",
+      "say": "Here is our lab from above. On the left, the stations that [#dep] grow films: CVD and ALD. Along the far wall and the right, the instruments that [#char] measure: Raman, SEM, X-ray diffraction, UV–Vis and FTIR. Near the door, the [#energy] energy benches.",
+      "board": [
+        {"op": "erase", "target": "all"},
+        {"op": "rect", "id": "room", "x": 420, "y": 80, "w": 760, "h": 760},
+        {"op": "rect", "id": "cvd", "at": "#dep", "x": 440, "y": 200, "w": 90, "h": 120, "color": "amber"},
+        {"op": "rect", "id": "ald", "x": 440, "y": 360, "w": 90, "h": 120, "color": "amber"},
+        {"op": "write", "id": "deplab", "text": "grow", "x": 330, "y": 340, "size": 34, "color": "amber"},
+        {"op": "rect", "id": "raman", "at": "#char", "x": 440, "y": 520, "w": 90, "h": 120, "color": "teal"},
+        {"op": "rect", "id": "sem", "x": 440, "y": 680, "w": 90, "h": 120, "color": "teal"},
+        {"op": "rect", "id": "xrd", "x": 740, "y": 760, "w": 120, "h": 60, "color": "teal"},
+        {"op": "rect", "id": "uvvis", "x": 1070, "y": 680, "w": 90, "h": 120, "color": "teal"},
+        {"op": "rect", "id": "ftir", "x": 1070, "y": 520, "w": 90, "h": 120, "color": "teal"},
+        {"op": "write", "id": "charlab", "text": "measure", "x": 1200, "y": 640, "size": 34, "color": "teal"},
+        {"op": "rect", "id": "energy", "at": "#energy", "x": 700, "y": 100, "w": 200, "h": 60, "color": "muted"}
+      ]
+    },
+    {
+      "id": "s3",
+      "say": "One sample can travel the whole room. You might grow graphene at [#a] CVD, then carry it by hand to [#b] Raman to check its quality.",
+      "board": [
+        {"op": "ring", "id": "ring-cvd", "at": "#a", "target": "cvd", "color": "amber"},
+        {"op": "path", "id": "carry", "at": "#b", "d": "M 535 260 C 640 330, 640 520, 535 580", "color": "amber"},
+        {"op": "ring", "id": "ring-raman", "target": "raman", "color": "teal"},
+        {"op": "point", "target": "carry"}
+      ]
+    },
+    {
+      "id": "s4",
+      "say": "Real processes take real time. Heating a furnace takes about forty minutes. In our lab you can [#fast] speed the clock up. But you can never [#order] skip a step: the order is the science.",
+      "board": [
+        {"op": "erase", "target": "all"},
+        {"op": "write", "id": "clock", "at": "#fast", "text": "1×   10×   60×   600×", "x": 200, "y": 260, "size": 54, "color": "teal"},
+        {"op": "write", "id": "order", "at": "#order", "text": "pump → gas → heat → grow → cool → vent", "x": 200, "y": 470, "size": 44, "color": "amber"},
+        {"op": "highlight", "id": "hl-order", "target": "order", "color": "amber"}
+      ],
+      "check": "c1"
+    },
+    {
+      "id": "s5",
+      "say": "Time to step inside. I'll meet you at the door. [#go] Walk to the PPE hook beside the CVD bench, and put on your gloves.",
+      "board": [{"op": "point", "at": "#go", "target": "order"}],
+      "lab": {
+        "station": "cvd",
+        "mode": "learn",
+        "tour": [
+          {"id": "walk", "goal": "Walk to the CVD bench (W A S D, drag to look)", "done": "event:arrive:cvd"},
+          {"id": "gloves", "goal": "Put on gloves at the PPE hook", "done": "event:gloves:cvd"},
+          {"id": "grab", "goal": "Pick up the copper foil", "done": "event:pick:copper"},
+          {"id": "clock", "goal": "Set the clock to 60×", "done": "clock:60"}
+        ],
+        "return": "When all four are done, Fahim brings you back to the board."
+      }
+    },
+    {
+      "id": "s6",
+      "say": "Nicely done. You moved, looked, protected the sample, and handled it. Next lesson: [#why] why the lab sometimes refuses to let you continue.",
+      "board": [
+        {"op": "erase", "target": "all"},
+        {"op": "write", "id": "done", "text": "✓ move   ✓ look   ✓ protect   ✓ handle", "x": 200, "y": 300, "size": 48, "color": "teal"},
+        {"op": "write", "id": "next", "at": "#why", "text": "next: why the lab says no", "x": 200, "y": 450, "size": 40, "color": "muted"}
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1", "type": "mcq", "prompt": "At 600× the furnace heats in seconds. What is still not allowed?",
+      "options": ["Admitting methane before the tube is evacuated", "Watching the gauge", "Saving the run"],
+      "answer": 0,
+      "feedback": ["Right. Speeding the clock changes how long you wait, not the chemistry. Air in the tube still oxidises the copper.", "Watching is always allowed. It's encouraged!", "Saving is always allowed."]
+    }
+  ],
+  "socratic": {
+    "opening": "Why do you think a lab cares so much about the order of steps?",
+    "misconceptions": [
+      {"pattern": "rules|bureaucra|paperwork", "probe": "What would happen to copper if hot air reached it?"},
+      {"pattern": "skip|faster", "probe": "Which step could you skip without changing the material you make?"}
+    ]
+  }
+}

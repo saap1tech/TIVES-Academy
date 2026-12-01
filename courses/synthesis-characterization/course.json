@@ -1,0 +1,61 @@
+{
+  "id": "synthesis-characterization",
+  "status": "draft",
+  "title": "Synthesis and Characterization of Materials",
+  "subtitle": "Make a material, then prove what you made, from the whiteboard to Fahim's virtual lab",
+  "teacher": "Fahim",
+  "level": "Beginner to intermediate",
+  "hours": 4,
+  "prerequisites": [],
+  "outcomes": [
+    "Work safely in a materials lab: PPE, interlocks, vacuum and gases",
+    "Relate crystal structure, defects and grain size to measurable signals",
+    "Explain and operate CVD and ALD growth, and predict how settings change the product",
+    "Read XRD, Raman, UV–Vis, FTIR and SEM data, and choose the right technique for a question",
+    "Carry one sample from growth to verified result and pass an instrument sign-off"
+  ],
+  "modules": [
+    {
+      "id": "m0", "title": "Welcome to the lab",
+      "lessons": [
+        {"id": "sc-0-1", "title": "Your first walk through the lab", "minutes": 8, "file": "lessons/sc-0-1-welcome-to-the-lab.json"},
+        {"id": "sc-0-2", "title": "PPE and interlocks: why the lab says no", "minutes": 7, "objectives": ["Match each PPE item to the hazard it blocks", "Explain an interlock as a rule the instrument enforces"], "board": "Hazard → barrier map: hot surfaces, X-rays, laser light, compressed gas, skin oils on samples", "check": "order: gloves before foil, goggles before laser, doors before shutter", "lab": {"station": "raman", "mode": "learn", "goal": "Try to acquire without goggles. What stops you, and why?"}}
+      ]
+    },
+    {
+      "id": "m1", "title": "Structure first",
+      "lessons": [
+        {"id": "sc-1-1", "title": "From atoms to crystals", "minutes": 8, "objectives": ["Describe a crystal as a repeating unit cell", "Contrast crystalline and amorphous solids"], "board": "A 2D lattice drawn by repeating one tile; the same atoms scattered randomly beside it", "check": "mcq: which picture would give sharp diffraction peaks?"},
+        {"id": "sc-1-2", "title": "Planes, spacing and Miller indices", "minutes": 9, "objectives": ["Read a Miller index such as (101)", "Explain that each family of planes has a spacing d"], "board": "A unit cell sliced by (100), (002) and (101) planes, with their spacings labelled", "check": "mcq: larger d means a smaller or larger diffraction angle?"},
+        {"id": "sc-1-3", "title": "Defects, grains and size", "minutes": 8, "objectives": ["Name point, line and grain-boundary defects", "Relate crystallite size to how finely a material is divided"], "board": "Grains drawn as a mosaic; zooming into a boundary; a graphene sheet with a missing-atom defect", "check": "multi: which defects could raise Raman's D band?"}
+      ]
+    },
+    {
+      "id": "m2", "title": "Synthesis",
+      "lessons": [
+        {"id": "sc-2-1", "title": "Top-down versus bottom-up", "minutes": 7, "objectives": ["Contrast milling and etching with growth from atoms"], "board": "A block being carved versus atoms landing and assembling", "check": "mcq: is CVD top-down or bottom-up?"},
+        {"id": "sc-2-2", "title": "Vacuum and gases", "minutes": 9, "objectives": ["Explain why we evacuate before admitting process gas", "Read a pressure gauge in kPa and relate it to leftover air"], "board": "A tube full of air molecules, emptied by the pump; an exponential pressure curve that flattens at the base pressure", "check": "sketch: pressure versus time while pumping", "lab": {"station": "cvd", "mode": "learn", "goal": "Pump the tube down. Why does the gauge stop above zero?"}},
+        {"id": "sc-2-3", "title": "Growing graphene by CVD", "minutes": 10, "objectives": ["Describe nucleation, growth and merging of graphene domains on copper", "Predict the coverage curve and its plateau", "Explain why oxygen and fingerprints spoil the film"], "board": "Methane cracking on copper; islands nucleating, spreading and merging; the S-shaped coverage curve", "check": "sketch: coverage versus growth time", "lab": {"station": "cvd", "mode": "learn", "goal": "Grow a film at the assigned settings and compare your coverage trace with your sketch."}},
+        {"id": "sc-2-4", "title": "ALD: one atomic layer at a time", "minutes": 9, "objectives": ["Explain self-limiting surface reactions", "Predict thickness from cycle count, and what short purges do"], "board": "Pulse A → purge → pulse B → purge drawn as a four-beat cycle; thickness steps on a QCM trace", "check": "numeric: about 1.1 Å per cycle, so how thick are 100 cycles in nm?", "lab": {"station": "ald", "mode": "learn", "goal": "Run 50 and 100 cycles. Does the thickness double?"}}
+      ]
+    },
+    {
+      "id": "m3", "title": "Characterization",
+      "lessons": [
+        {"id": "sc-3-1", "title": "Choosing a technique: what each one sees", "minutes": 8, "objectives": ["Match a question to XRD, Raman, UV–Vis, FTIR or SEM"], "board": "An energy ladder from X-rays to infrared, with each technique hung at its probe energy and the question it answers", "check": "order: match five questions to five techniques"},
+        {"id": "sc-3-2", "title": "XRD: Bragg's law and crystallite size", "minutes": 11, "objectives": ["Use nλ = 2d sin θ to relate peak angle to plane spacing", "Use Scherrer's equation to estimate crystallite size from peak width", "Tell a real shift from a sample-height error"], "board": "Two waves reflecting off planes and adding up when the extra path equals one wavelength; a ZnO pattern with (101) labelled; narrow and broad peaks side by side", "check": "numeric: d for ZnO (101) at 2θ = 36.26° with Cu Kα (λ = 1.5406 Å) is about 2.48 Å", "lab": {"station": "xrd", "mode": "learn", "goal": "Scan the 300 °C and 700 °C powders. Which peak is wider, and what does that say about size?"}},
+        {"id": "sc-3-3", "title": "Raman: graphene's fingerprint", "minutes": 10, "objectives": ["Identify the D, G and 2D bands", "Use the 2D/G ratio and the D band to judge layer count and defects"], "board": "A spectrum drawn band by band: G at ~1580, 2D at ~2680, D at ~1350 cm⁻¹ appearing only where defects are drawn", "check": "mcq: a strong D band suggests…", "lab": {"station": "raman", "mode": "learn", "goal": "Measure your own CVD foil and the reference foil. What differs?"}},
+        {"id": "sc-3-4", "title": "UV–Vis: finding a band gap", "minutes": 9, "objectives": ["Relate photon energy to wavelength (E ≈ 1240 / λ)", "Estimate a band gap from a Tauc plot"], "board": "A reflectance edge; converting to a Tauc plot; a tangent drawn down to the energy axis", "check": "numeric: an edge at 380 nm corresponds to about 3.26 eV", "lab": {"station": "uvvis", "mode": "learn", "goal": "Record the white reference, scan ZnO, and drag your Tauc tangent."}},
+        {"id": "sc-3-5", "title": "FTIR: hearing molecules vibrate", "minutes": 8, "objectives": ["Link absorption bands to bond vibrations", "Explain why a background scan comes first"], "board": "Springs between atoms vibrating at different frequencies; the broad O–H dip near 3420 cm⁻¹", "check": "mcq: more surface water makes the 3420 cm⁻¹ dip deeper or shallower?", "lab": {"station": "ftir", "mode": "learn", "goal": "Compare dry and hydrated ZnO after a clean background."}},
+        {"id": "sc-3-6", "title": "SEM: seeing size and shape", "minutes": 8, "objectives": ["Explain magnification and field of view", "Measure particles fairly and build a size histogram"], "board": "An electron beam rastering a surface; one particle field at two magnifications with matching scale bars", "check": "mcq: does magnification change the particles' true size?", "lab": {"station": "sem", "mode": "learn", "goal": "Measure twenty particles and compare your histogram with Fahim's model."}}
+      ]
+    },
+    {
+      "id": "m4", "title": "Capstone",
+      "lessons": [
+        {"id": "sc-4-1", "title": "Grow and verify graphene", "minutes": 25, "objectives": ["Run CVD growth and Raman verification without guidance", "Defend a claim with your own data"], "board": "Briefing card only", "lab": {"protocol": "cvd-raman-01", "mode": "protocol", "goal": "Pass the sign-off. Fahim proctors silently."}},
+        {"id": "sc-4-2", "title": "Identify Vial X", "minutes": 20, "objectives": ["Combine XRD and UV–Vis to identify an unknown"], "board": "Briefing card only", "lab": {"protocol": "unknown-01", "mode": "challenge", "goal": "Identify the phase, crystallite size and band gap of Vial X."}}
+      ]
+    }
+  ]
+}

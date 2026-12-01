@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 46" role="img" aria-label="TIVES Academy">
+  <style>
+    text{font:700 30px system-ui,Arial,sans-serif;letter-spacing:-1.1px;fill:#173341}
+    .tives{font-weight:850;fill:#00668b}
+    @keyframes appear{from{opacity:.25;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+    @media(prefers-reduced-motion:no-preference){text{animation:appear .46s cubic-bezier(.22,.83,.36,1) both}.academy{animation-delay:.075s}}
+  </style>
+  <text x="0" y="34" class="tives">TIVES</text>
+  <text x="84" y="34" class="academy">Academy</text>
+</svg>

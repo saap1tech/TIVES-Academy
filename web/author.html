@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio · TIVES Academy</title><link rel="stylesheet" href="/academy.css"><link rel="stylesheet" href="/brand.css">
+<script type="module" src="/author.js"></script>
+</head>
+<body class="academy">
+<header class="academy-top"><a class="tives-wordmark" href="/academy.html"><strong>TIVES</strong> <span>Academy</span></a><a href="/academy.html#courses">Courses</a></header>
+<main id="author" class="academy-page">
+  <h1>Studio</h1>
+  <label>Lesson <select id="lesson"></select></label>
+  <details><summary>New lesson</summary>
+    <form id="create-draft"><label>Title <input required maxlength="150" name="title"></label>
+    <button>Create draft after the selected lesson</button></form>
+  </details>
+  <p id="editor-status" role="status"></p>
+  <section id="editing" hidden>
+    <form id="editor">
+      <label>Lesson title <input name="title" required maxlength="150"></label>
+      <div id="segments"></div>
+      <button type="button" id="add-segment">Add segment</button>
+      <button>Save draft</button>
+    </form>
+    <div class="studio-actions">
+      <button id="preview">Preview saved draft</button>
+      <button id="approve">Approve draft</button>
+      <button id="bake" disabled>Bake recording</button>
+      <button id="publish" disabled>Publish</button>
+      <label><input id="caption-bake" type="checkbox"> Bake without narration</label>
+    </div>
+    <details id="author-draft"><summary>Draft with Fahim</summary>
+      <form id="ai-author"><label>Brief <textarea name="brief" maxlength="900" rows="3" required></textarea></label>
+      <button>Generate draft</button></form>
+    </details>
+    <section id="preview-host" hidden></section>
+  </section>
+  <details><summary>Activity</summary><ul id="analytics"></ul></details>
+</main>
+</body>
+</html>

@@ -1,0 +1,149 @@
+/* The hosted XBlock inherits Open edX typography and colors. */
+.academy {
+  --tives-ink:#173341;
+  --tives-link:#075f85;
+  --tives-muted:#526570;
+  --tives-border:#d9e3e8;
+  --tives-primary:#00668b;
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+  color:var(--tives-ink);
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.55;
+}
+.academy *,.classroom *{box-sizing:border-box}
+.academy a{color:var(--tives-link)}
+.academy :focus-visible,.classroom :focus-visible{outline:2px solid #00668b;outline-offset:3px}
+.academy-top,.academy-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;padding:1rem clamp(1rem,5vw,5rem);border-bottom:1px solid var(--tives-border)}
+.academy-footer{border-bottom:0;border-top:1px solid var(--tives-border);background:#f7f9fa;color:var(--tives-muted);font-size:.83rem}
+.academy .tives-wordmark{color:var(--brand-ink)}
+.academy .tives-wordmark:hover{color:var(--brand-accent)}
+.academy-top nav,.academy-footer div{display:flex;flex-wrap:wrap;gap:1.1rem}
+.academy-top nav a{font-size:.93rem}
+.academy-page{width:min(93%,70rem);margin:1.75rem auto 2.5rem;flex:1}
+.academy-page.academy-classroom{width:min(95%,79rem)}
+.academy h1{font-size:clamp(1.6rem,3.5vw,2.45rem);line-height:1.15;font-weight:650}
+.academy h2{font-size:1.33rem}
+.academy h3{font-size:1.15rem}
+.academy .text-link{font-size:.9rem}
+.academy-hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(7rem,1fr);align-items:center;gap:1rem;border-bottom:1px solid var(--tives-border);padding-bottom:1.5rem}
+.academy-hero img{width:min(100%,11rem);height:auto;justify-self:center}
+.academy-hero h1{max-width:26ch;margin-bottom:.75rem}
+.academy .lead,.course-cards p{color:var(--tives-muted);max-width:52ch}
+.academy .meta{font-size:.84rem;color:var(--tives-muted)}
+.academy a.primary,.academy a.secondary,.classroom a.primary{display:inline-block;padding:.48rem .7rem;border:1px solid var(--tives-primary,#00668b);border-radius:.25rem;text-decoration:none}
+.academy a.primary,.classroom a.primary{background:var(--tives-primary,#00668b);color:#fff}
+.academy a.secondary{margin-inline-start:.55rem}
+.courses,.academy-record{padding-top:1rem}
+.course-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.course-cards article,.path-group{border:1px solid var(--tives-border);border-radius:.25rem;padding:1rem}
+.course-cards article>*:first-child{margin-top:0}
+.academy-footer [data-state]::before{content:'';display:inline-block;width:.47rem;height:.47rem;background:#89969c;border-radius:50%;margin-inline-end:.35rem}
+.academy-footer [data-state=Ready]::before{background:#16874e}
+.course-path{display:grid;gap:.9rem;margin-top:1rem}
+.path-group ol{list-style:none;padding:0;margin:0}
+.path-item{display:flex;align-items:center;gap:.75rem;padding:.5rem 0;border-top:1px solid var(--tives-border)}
+.path-item small{display:block;color:var(--tives-muted)}
+.path-dot{width:.85rem;height:.85rem;border-radius:50%;border:1px solid #73828a;flex:none}
+.path-dot.visited{border:3px solid #00668b}
+
+.classroom{--tives-border:#d9e3e8;--tives-primary:#00668b;--tives-muted:#526570;text-align:start;color:inherit}
+.classroom [hidden]{display:none!important}
+.classroom .lesson-heading,.classroom .classroom-tools{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.classroom .lesson-heading{margin:.85rem 0}
+.classroom .lesson-heading h1{font-size:clamp(1.25rem,2.65vw,1.8rem);font-weight:650;margin:0}
+.classroom .teaching-stage{display:grid;grid-template-columns:minmax(0,4.6fr) minmax(8.5rem,1fr);gap:.75rem;align-items:stretch}
+.classroom .board-shell{position:relative;background:#f9fbfc;border:1px solid var(--tives-border);border-radius:.3rem;overflow:hidden;min-width:0}
+.classroom .board-shell svg{display:block;width:100%;aspect-ratio:16/9}
+.classroom .board-ink{font-family:system-ui,sans-serif}
+.classroom .board-equation{font-family:Georgia,serif;font-style:italic}
+.classroom [data-ink]{cursor:help}
+.classroom .teacher-stage{position:relative;min-width:0;margin:0;align-self:stretch;overflow:hidden;background:linear-gradient(180deg,#fff 71%,#f4f7f8 94%);border-radius:.3rem}
+.classroom .teacher-stage img,.classroom .teacher-stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.classroom .teacher-stage[data-ready] img{visibility:hidden}
+.classroom .board-handle,.classroom .answer-sketch{touch-action:none}
+.classroom .board-handle{cursor:ns-resize}
+.classroom button,.classroom select{font:inherit;font-size:.88rem;cursor:pointer;background:#fff;border:1px solid #aabec8;border-radius:.25rem;padding:.35rem .56rem;color:#233f4d}
+.classroom button.primary{background:var(--tives-primary);color:#fff;border-color:var(--tives-primary)}
+.classroom button:disabled{opacity:.45;cursor:default}
+.classroom button[aria-pressed=true],.classroom button[aria-current]{border-color:var(--tives-primary);color:#005a7c;background:#edf7fb}
+.classroom input,.classroom textarea{font:inherit;color:inherit;background:#fff;border:1px solid #aabec8;border-radius:.25rem;padding:.38rem;max-width:100%}
+.classroom input[type=range]{accent-color:var(--tives-primary);min-width:3rem;padding:0}
+.classroom .caption{min-height:1.5em;margin:.52rem 0;font-size:.93rem}
+.classroom .transport,.classroom .section-marks,.classroom .widget-controls,.classroom .classroom-tools nav{display:flex;align-items:center;gap:.42rem;flex-wrap:wrap}
+.classroom .transport input{flex:1;min-width:4rem}
+.classroom .transport output,.classroom .widget-controls output{color:var(--tives-muted);font-size:.84rem;font-variant-numeric:tabular-nums}
+.classroom .classroom-tools{margin-top:.55rem}
+.classroom .section-marks button{font-size:.8rem;padding:.2rem .45rem}
+.classroom .section-marks button[aria-label*=check]{color:#855500}
+.classroom .lesson-sidebar{border-top:1px solid var(--tives-border);padding:.6rem 0;margin-top:.7rem}
+.classroom .lesson-sidebar label{display:block;color:var(--tives-muted);margin:.35rem 0}
+.classroom .lesson-sidebar input,.classroom .lesson-sidebar textarea{display:block;width:min(100%,36rem);margin-top:.3rem}
+.classroom .lesson-sidebar ol{padding:0;list-style:none;max-height:13rem;overflow:auto}
+.classroom .lesson-sidebar li button{width:100%;border-color:transparent;text-align:start;background:transparent}
+.classroom .lesson-sidebar li button[aria-current]{border-color:#aabec8;background:#f3f8fa}
+.classroom .widget-controls:not(:empty){margin-top:.45rem;border-bottom:1px solid var(--tives-border);padding:.35rem 0}
+.classroom .widget-controls label{display:flex;gap:.35rem;align-items:center;font-size:.86rem}
+.classroom .classroom-check{border-top:1px solid var(--tives-border);padding-top:.65rem;margin-top:.8rem}
+.classroom .classroom-check h2{font-size:1.02rem;margin:.3rem 0 .6rem}
+.classroom .classroom-check form>label{display:block;margin:.3rem 0}
+.classroom .classroom-check label input{margin-inline-end:.4rem}
+.classroom .classroom-check form>button{margin:.48rem 0}
+.classroom .classroom-check .answer-sketch{display:block;width:min(100%,37rem);background:#f9fbfc;border:1px solid var(--tives-border)}
+.classroom .classroom-check [data-correct=true]{color:#137033}
+.classroom .classroom-check [data-correct=false]{color:#854d05}
+.classroom .scratch{position:absolute;inset:auto .5rem .5rem;background:#fff;border:1px solid #aabec8;border-radius:.25rem;padding:.55rem;margin:0;font-size:.9rem;max-height:88%;overflow:auto}
+.classroom form.scratch{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}
+.classroom .scratch label{flex:1;min-width:min(19rem,100%)}
+.classroom .scratch input{width:min(100%,22rem)}
+.classroom p.scratch button{margin-inline-start:.45rem}
+.classroom .lesson-status{font-size:.82rem;color:var(--tives-muted);margin:.55rem 0 0}
+.classroom .lesson-status:empty,.classroom .teacher-stage:empty{display:none}
+.classroom [data-part=evidence] summary{cursor:pointer;font-weight:650}
+.classroom [data-part=evidence] svg{display:block;width:100%;max-width:50rem;margin-top:.75rem}
+.classroom [data-part=evidence] text{fill:currentColor;font:14px system-ui,sans-serif}
+@media(max-width:46rem){
+  .classroom .teaching-stage{grid-template-columns:minmax(0,1fr) minmax(4.5rem,21%);gap:.3rem}
+  .classroom .teacher-stage{min-height:6.25rem}
+  .academy-top{gap:.55rem}
+  .course-cards{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:31rem){
+  .classroom .teaching-stage{display:block;position:relative}
+  .classroom .teacher-stage{width:4.5rem;height:5rem;margin-inline-start:auto;margin-top:.22rem}
+  .academy-hero{grid-template-columns:minmax(0,1fr)}
+  .academy-hero img{width:4.5rem;grid-row:1;justify-self:start}
+}
+
+.classroom .teaching-stage{position:relative}
+.classroom .teacher-stage[data-ready]{
+  position:absolute;
+  inset:0;
+  width:auto;
+  height:auto;
+  margin:0;
+  overflow:visible;
+  background:none;
+  pointer-events:none;
+}
+@media(max-width:31rem){
+  .classroom .teaching-stage{padding-bottom:1.45rem}
+}
+.classroom .board-shell video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.classroom .board-shell svg{position:relative}
+.classroom .board-shell[data-baked] [data-layer=ink]{opacity:0}
+.classroom .scratch p{margin:.15rem 0 .45rem}
+.classroom .scratch-board{max-width:28rem;max-height:10rem;background:#f9fbfc;border:1px solid var(--tives-border)}
+.classroom section.scratch button{margin-inline-end:.35rem}
+#author select,#author input,#author textarea,#author button{font:inherit;border:1px solid #aabec8;border-radius:.25rem;padding:.38rem .54rem;color:#173341;background:#fff}
+#author label{display:block;margin:.55rem 0}
+#author label input:not([type=checkbox]),#author textarea{display:block;width:min(100%,44rem);margin-top:.2rem}
+#author details{margin:.6rem 0;border:1px solid #d9e3e8;padding:.45rem .7rem}
+#author button{cursor:pointer}
+#author button:disabled{opacity:.5;cursor:default}
+#author .studio-actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-block:1rem}
+.academy-studio-link{margin-inline-start:.85rem}
+.classroom[dir=rtl] .board-ink{font-family:"Geeza Pro","Noto Sans Arabic",system-ui,sans-serif}

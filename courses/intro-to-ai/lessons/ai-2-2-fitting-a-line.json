@@ -1,0 +1,448 @@
+{
+  "id": "ai-2-2",
+  "status": "draft",
+  "title": "Fitting a line: what is a loss?",
+  "minutes": 9,
+  "objectives": [
+    "Write a linear model ŷ = w·x + b and name its parameters",
+    "Compute a residual and explain the mean squared error",
+    "Describe learning as searching for parameters that minimise the loss"
+  ],
+  "segments": [
+    {
+      "id": "s1",
+      "say": "Here are five runs from our furnace. [#data] Methane flow along the bottom, growth rate up the side. The points [#almost] almost line up. Can we capture that trend with a rule?",
+      "board": [
+        {
+          "op": "write",
+          "id": "title",
+          "text": "Fitting a line",
+          "x": 80,
+          "y": 80,
+          "size": 52
+        },
+        {
+          "op": "axes",
+          "id": "ax",
+          "at": "#data",
+          "x": 120,
+          "y": 160,
+          "w": 760,
+          "h": 620,
+          "xr": [
+            0,
+            6
+          ],
+          "yr": [
+            0,
+            12
+          ],
+          "xlabel": "methane flow (sccm)",
+          "ylabel": "growth rate (a.u.)"
+        },
+        {
+          "op": "plot",
+          "id": "pts",
+          "axes": "ax",
+          "points": [
+            [
+              1,
+              2.1
+            ],
+            [
+              2,
+              3.9
+            ],
+            [
+              3,
+              6.2
+            ],
+            [
+              4,
+              7.8
+            ],
+            [
+              5,
+              10.1
+            ]
+          ],
+          "style": "dots"
+        },
+        {
+          "op": "point",
+          "at": "#almost",
+          "target": "pts"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "say": "A straight line needs just two numbers: [#w] a slope, w, and [#b] an intercept, b. Our model predicts [#eq] y-hat equals w times x plus b.",
+      "board": [
+        {
+          "op": "math",
+          "id": "model",
+          "at": "#eq",
+          "tex": "\\hat{y} = w\\,x + b",
+          "x": 980,
+          "y": 220,
+          "size": 56
+        },
+        {
+          "op": "write",
+          "id": "wlab",
+          "at": "#w",
+          "text": "w = slope",
+          "x": 980,
+          "y": 330,
+          "size": 34,
+          "color": "teal"
+        },
+        {
+          "op": "write",
+          "id": "blab",
+          "at": "#b",
+          "text": "b = intercept",
+          "x": 980,
+          "y": 390,
+          "size": 34,
+          "color": "teal"
+        }
+      ],
+      "check": "c1",
+      "keep": [
+        "ax",
+        "pts"
+      ]
+    },
+    {
+      "id": "s3",
+      "say": "Let's try a guess: [#guess] w equals one, b equals one. For each point, the vertical gap between the data and the line is called the [#res] residual.",
+      "board": [
+        {
+          "op": "plot",
+          "id": "guess",
+          "at": "#guess",
+          "axes": "ax",
+          "fn": "x + 1",
+          "color": "coral"
+        },
+        {
+          "op": "plot",
+          "id": "resid",
+          "at": "#res",
+          "axes": "ax",
+          "segments": [
+            [
+              [
+                1,
+                2.1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              [
+                2,
+                3.9
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            [
+              [
+                3,
+                6.2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            [
+              [
+                4,
+                7.8
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            [
+              [
+                5,
+                10.1
+              ],
+              [
+                5,
+                6
+              ]
+            ]
+          ],
+          "color": "amber"
+        },
+        {
+          "op": "write",
+          "id": "guesslab",
+          "text": "w = 1, b = 1",
+          "x": 980,
+          "y": 480,
+          "size": 34,
+          "color": "coral"
+        }
+      ],
+      "keep": [
+        "ax",
+        "pts"
+      ]
+    },
+    {
+      "id": "s4",
+      "say": "To score a line, [#sq] square each residual, then [#avg] take the average. That number is the mean squared error. It is our [#loss] loss: smaller means a better fit.",
+      "board": [
+        {
+          "op": "math",
+          "id": "mse",
+          "at": "#sq",
+          "tex": "L = \\frac{1}{n}\\sum_{i}\\left(y_i - \\hat{y}_i\\right)^2",
+          "display": "L = (1/n) ∑ᵢ (yᵢ − ŷᵢ)²",
+          "x": 980,
+          "y": 600,
+          "size": 46
+        },
+        {
+          "op": "highlight",
+          "id": "hl-sq",
+          "at": "#sq",
+          "target": "mse",
+          "color": "amber"
+        },
+        {
+          "op": "write",
+          "id": "losslab",
+          "at": "#loss",
+          "text": "loss",
+          "x": 1420,
+          "y": 600,
+          "size": 38,
+          "color": "amber"
+        }
+      ],
+      "check": "c2",
+      "keep": [
+        "ax",
+        "pts",
+        "guess",
+        "resid"
+      ]
+    },
+    {
+      "id": "s5",
+      "say": "For our first guess the loss is about [#six] six. Now try [#better] w equals two and b equals zero.",
+      "board": [
+        {
+          "op": "write",
+          "id": "L1",
+          "at": "#six",
+          "text": "L ≈ 6.06",
+          "x": 1010,
+          "y": 345,
+          "size": 34,
+          "color": "coral"
+        },
+        {
+          "op": "plot",
+          "id": "fit",
+          "at": "#better",
+          "axes": "ax",
+          "fn": "2 * x",
+          "color": "teal"
+        },
+        {
+          "op": "write",
+          "id": "fitlab",
+          "text": "w = 2, b = 0",
+          "x": 980,
+          "y": 760,
+          "size": 34,
+          "color": "teal"
+        }
+      ],
+      "check": "c3",
+      "keep": [
+        "ax",
+        "pts"
+      ]
+    },
+    {
+      "id": "s6",
+      "say": "The loss drops to about [#drop] two hundredths. In this course, learning means one thing: [#search] search for the numbers that make the loss as small as possible.",
+      "board": [
+        {
+          "op": "write",
+          "id": "L2",
+          "at": "#drop",
+          "text": "L ≈ 0.02",
+          "x": 1250,
+          "y": 760,
+          "size": 34,
+          "color": "teal"
+        },
+        {
+          "op": "ring",
+          "id": "ring-L2",
+          "target": "L2",
+          "color": "teal"
+        },
+        {
+          "op": "write",
+          "id": "moral",
+          "at": "#search",
+          "text": "Find the lower loss",
+          "x": 980,
+          "y": 580,
+          "size": 32,
+          "color": "amber"
+        }
+      ],
+      "keep": [
+        "ax",
+        "pts",
+        "fit"
+      ]
+    },
+    {
+      "id": "s7",
+      "say": "Now it’s your turn. [#drag] Drag the line and watch the loss. Then keep the intercept at zero and sketch how the loss changes as you vary the slope.",
+      "board": [
+        {
+          "op": "widget",
+          "id": "fit-widget",
+          "at": "#drag",
+          "kind": "fit-line",
+          "props": {
+            "axes": "ax",
+            "points": [
+              [
+                1,
+                2.1
+              ],
+              [
+                2,
+                3.9
+              ],
+              [
+                3,
+                6.2
+              ],
+              [
+                4,
+                7.8
+              ],
+              [
+                5,
+                10.1
+              ]
+            ],
+            "showLoss": true,
+            "goal": 0.05
+          }
+        }
+      ],
+      "check": "c4",
+      "keep": [
+        "ax",
+        "pts"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "type": "mcq",
+      "prompt": "In ŷ = w·x + b, which numbers will the computer learn?",
+      "options": [
+        "x and y",
+        "w and b",
+        "Only ŷ"
+      ],
+      "answer": 1,
+      "feedback": [
+        "x and y come from the data. They are given.",
+        "Yes. The parameters w and b are what learning adjusts.",
+        "ŷ is the prediction. It follows from w and b."
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "mcq",
+      "prompt": "Why do we square the residuals?",
+      "options": [
+        "So positive and negative gaps can't cancel, and big misses count more",
+        "To make the numbers smaller",
+        "Because the board is square"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Exactly. A gap of +3 and one of −3 would otherwise add to zero.",
+        "Squaring a residual larger than 1 makes it bigger, not smaller.",
+        "Nice try!"
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "numeric",
+      "prompt": "On the line w = 2, b = 0, what is the residual y − ŷ for the point (3, 6.2)?",
+      "answer": 0.2,
+      "tolerance": 0.01,
+      "feedback": {
+        "correct": "ŷ = 2 × 3 = 6, so 6.2 − 6 = 0.2.",
+        "hint": "First compute ŷ = w·x + b at x = 3."
+      }
+    },
+    {
+      "id": "c4",
+      "type": "sketch",
+      "prompt": "Sketch the loss L as you slowly turn the slope w from 0 to 4 (keeping b = 0).",
+      "axes": {
+        "xr": [
+          0,
+          4
+        ],
+        "yr": [
+          0,
+          60
+        ],
+        "xlabel": "slope w",
+        "ylabel": "loss L"
+      },
+      "expect": {
+        "shape": "valley",
+        "minimumNear": 2.0,
+        "tolerance": 0.4
+      }
+    }
+  ],
+  "socratic": {
+    "opening": "If two lines both look about right, how would you decide which is better?",
+    "misconceptions": [
+      {
+        "pattern": "touch|through every|all the points",
+        "probe": "Can one straight line pass through five points that don't lie exactly on a line? What should we ask for instead?"
+      },
+      {
+        "pattern": "miss|count",
+        "probe": "If one line misses by 0.1 and another by 4, should both count as one miss?"
+      },
+      {
+        "pattern": "absolute|abs",
+        "probe": "Absolute error works too. What does squaring do differently to a big miss?"
+      }
+    ]
+  }
+}

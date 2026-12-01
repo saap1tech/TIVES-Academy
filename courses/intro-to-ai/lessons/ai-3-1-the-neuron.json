@@ -1,0 +1,446 @@
+{
+  "id": "ai-3-1",
+  "status": "draft",
+  "title": "The artificial neuron",
+  "minutes": 9,
+  "objectives": [
+    "Compute a perceptron's output from inputs, weights and a bias",
+    "Set weights and a bias that implement AND and OR",
+    "Explain a perceptron as a straight line that splits the input plane"
+  ],
+  "segments": [
+    {
+      "id": "s1",
+      "say": "Your brain has about eighty-six billion neurons. Today we build a much simpler cousin: [#cousin] the artificial neuron. It takes [#in] inputs, and gives one output.",
+      "board": [
+        {
+          "op": "write",
+          "id": "title",
+          "text": "The artificial neuron",
+          "x": 80,
+          "y": 80,
+          "size": 52
+        },
+        {
+          "op": "circle",
+          "id": "cell",
+          "at": "#cousin",
+          "x": 760,
+          "y": 420,
+          "r": 110
+        },
+        {
+          "op": "write",
+          "id": "x1",
+          "at": "#in",
+          "text": "x₁",
+          "x": 260,
+          "y": 320,
+          "size": 48
+        },
+        {
+          "op": "write",
+          "id": "x2",
+          "text": "x₂",
+          "x": 260,
+          "y": 560,
+          "size": 48
+        },
+        {
+          "op": "arrow",
+          "id": "e1",
+          "from": [
+            320,
+            310
+          ],
+          "to": [
+            655,
+            390
+          ]
+        },
+        {
+          "op": "arrow",
+          "id": "e2",
+          "from": [
+            320,
+            550
+          ],
+          "to": [
+            655,
+            455
+          ]
+        },
+        {
+          "op": "arrow",
+          "id": "out",
+          "from": [
+            870,
+            420
+          ],
+          "to": [
+            1080,
+            420
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "say": "Each input has a [#w] weight: a number saying how much that input matters. The neuron [#sum] multiplies each input by its weight, adds them up, and adds a bias b.",
+      "board": [
+        {
+          "op": "write",
+          "id": "w1",
+          "at": "#w",
+          "text": "w₁",
+          "x": 470,
+          "y": 320,
+          "size": 38,
+          "color": "teal"
+        },
+        {
+          "op": "write",
+          "id": "w2",
+          "text": "w₂",
+          "x": 470,
+          "y": 545,
+          "size": 38,
+          "color": "teal"
+        },
+        {
+          "op": "math",
+          "id": "z",
+          "at": "#sum",
+          "tex": "z = w_1 x_1 + w_2 x_2 + b",
+          "x": 640,
+          "y": 690,
+          "size": 48
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "say": "Then it decides. [#step] If z is above zero, it outputs one. Otherwise it outputs zero. This simple unit is called a [#perc] perceptron.",
+      "board": [
+        {
+          "op": "axes",
+          "id": "stepax",
+          "at": "#step",
+          "x": 1150,
+          "y": 250,
+          "w": 360,
+          "h": 260,
+          "xr": [
+            -3,
+            3
+          ],
+          "yr": [
+            0,
+            1.2
+          ],
+          "xlabel": "z",
+          "ylabel": "output"
+        },
+        {
+          "op": "plot",
+          "id": "stepfn",
+          "axes": "stepax",
+          "fn": "z > 0 ? 1 : 0",
+          "color": "amber"
+        },
+        {
+          "op": "write",
+          "id": "perc",
+          "at": "#perc",
+          "text": "perceptron",
+          "x": 1330,
+          "y": 590,
+          "size": 36,
+          "align": "center",
+          "color": "amber"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "say": "Let's make it compute AND: on only when both inputs are on. [#set] Set both weights to one, and the bias to minus one point five. [#table] Let's check every case.",
+      "board": [
+        {
+          "op": "erase",
+          "target": "all"
+        },
+        {
+          "op": "write",
+          "id": "set",
+          "at": "#set",
+          "text": "w₁ = 1,  w₂ = 1,  b = −1.5",
+          "x": 80,
+          "y": 110,
+          "size": 42,
+          "color": "teal"
+        },
+        {
+          "op": "write",
+          "id": "th",
+          "at": "#table",
+          "text": "x₁   x₂      z      output",
+          "x": 160,
+          "y": 230,
+          "size": 40,
+          "color": "muted"
+        },
+        {
+          "op": "write",
+          "id": "t1",
+          "text": "0     0     −1.5      0",
+          "x": 160,
+          "y": 320,
+          "size": 40
+        },
+        {
+          "op": "write",
+          "id": "t2",
+          "text": "1     0     −0.5      0",
+          "x": 160,
+          "y": 400,
+          "size": 40
+        },
+        {
+          "op": "write",
+          "id": "t3",
+          "text": "0     1     −0.5      0",
+          "x": 160,
+          "y": 480,
+          "size": 40
+        }
+      ],
+      "check": "c1"
+    },
+    {
+      "id": "s5",
+      "say": "With both inputs on, z is [#half] plus zero point five, so it outputs one. Only then. That is AND. Now change the bias to [#or] minus zero point five. What changes?",
+      "board": [
+        {
+          "op": "write",
+          "id": "t4",
+          "at": "#half",
+          "text": "1     1     +0.5      1",
+          "x": 160,
+          "y": 560,
+          "size": 40,
+          "color": "amber"
+        },
+        {
+          "op": "highlight",
+          "id": "hl4",
+          "target": "t4",
+          "color": "amber"
+        },
+        {
+          "op": "write",
+          "id": "orset",
+          "at": "#or",
+          "text": "b = −0.5  →  ?",
+          "x": 960,
+          "y": 320,
+          "size": 42,
+          "color": "coral"
+        }
+      ],
+      "check": "c2"
+    },
+    {
+      "id": "s6",
+      "say": "Now one input on is enough. That's OR. Here's the big idea: [#geo] picture the four input pairs as points on a plane. The neuron draws a [#line] straight line. Points on one side output one, and points on the other side output zero.",
+      "board": [
+        {
+          "op": "erase",
+          "target": "all"
+        },
+        {
+          "op": "axes",
+          "id": "plane",
+          "at": "#geo",
+          "x": 300,
+          "y": 160,
+          "w": 600,
+          "h": 600,
+          "xr": [
+            -0.25,
+            1.4
+          ],
+          "yr": [
+            -0.25,
+            1.4
+          ],
+          "xlabel": "x₁",
+          "ylabel": "x₂"
+        },
+        {
+          "op": "plot",
+          "id": "zeros",
+          "axes": "plane",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "style": "dots",
+          "color": "muted"
+        },
+        {
+          "op": "plot",
+          "id": "ones",
+          "axes": "plane",
+          "points": [
+            [
+              1,
+              1
+            ]
+          ],
+          "style": "dots",
+          "color": "amber"
+        },
+        {
+          "op": "plot",
+          "id": "boundary",
+          "at": "#line",
+          "axes": "plane",
+          "fn": "1.5 - x",
+          "color": "teal"
+        },
+        {
+          "op": "write",
+          "id": "andlab",
+          "text": "AND: x₁ + x₂ = 1.5",
+          "x": 980,
+          "y": 300,
+          "size": 36,
+          "color": "teal"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "say": "A puzzle for next time: [#xor] XOR, which is on when exactly one input is on. [#try] Drag the line. Can a single straight line separate the ones from the zeros?",
+      "board": [
+        {
+          "op": "fade",
+          "target": "boundary"
+        },
+        {
+          "op": "fade",
+          "target": "andlab"
+        },
+        {
+          "op": "write",
+          "id": "xorlab",
+          "at": "#xor",
+          "text": "XOR?",
+          "x": 980,
+          "y": 300,
+          "size": 48,
+          "color": "coral"
+        },
+        {
+          "op": "widget",
+          "id": "xor-play",
+          "at": "#try",
+          "kind": "perceptron-playground",
+          "props": {
+            "axes": "plane",
+            "ones": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "zeros": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        }
+      ],
+      "check": "c3"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "type": "numeric",
+      "prompt": "With w₁ = w₂ = 1 and b = −1.5, what is z when x₁ = 1 and x₂ = 1?",
+      "answer": 0.5,
+      "tolerance": 0.001,
+      "feedback": {
+        "correct": "1 + 1 − 1.5 = 0.5. That's above zero, so the output is 1.",
+        "hint": "Add w₁·x₁, then w₂·x₂, then b."
+      }
+    },
+    {
+      "id": "c2",
+      "type": "mcq",
+      "prompt": "With b = −0.5, what does the neuron output for x₁ = 1, x₂ = 0?",
+      "options": [
+        "0",
+        "1"
+      ],
+      "answer": 1,
+      "predict": true,
+      "feedback": [
+        "z = 1 + 0 − 0.5 = +0.5. Is that above zero?",
+        "Right: z = +0.5 > 0. One input is now enough, so it's OR."
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "mcq",
+      "prompt": "Can a single perceptron compute XOR?",
+      "options": [
+        "Yes, with the right weights",
+        "No. No single straight line separates XOR's outputs"
+      ],
+      "answer": 1,
+      "feedback": [
+        "Try it in the playground. Every line leaves a point on the wrong side.",
+        "Correct. Next lesson, a hidden layer draws two lines and solves it."
+      ]
+    }
+  ],
+  "socratic": {
+    "opening": "What would you have to change to turn an AND neuron into an OR neuron?",
+    "misconceptions": [
+      {
+        "pattern": "weight.*input|input.*weight",
+        "probe": "Which numbers come from the outside world, and which belong to the neuron itself?"
+      },
+      {
+        "pattern": "brain|biological",
+        "probe": "Which part of our neuron is like a real neuron, and which part is just arithmetic?"
+      },
+      {
+        "pattern": "curve|bend",
+        "probe": "z is a weighted sum. Can a weighted sum ever make the boundary bend?"
+      }
+    ]
+  }
+}

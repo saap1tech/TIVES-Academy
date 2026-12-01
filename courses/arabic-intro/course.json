@@ -1,0 +1,14 @@
+{
+  "id": "arabic-intro",
+  "status": "draft",
+  "title": "مدخل إلى تعلّم الآلة",
+  "subtitle": "درس قصير مع فهيم عن التنبؤ بالبيانات",
+  "teacher": "Fahim",
+  "level": "مبتدئ",
+  "hours": 0.1,
+  "language": "ar",
+  "outcomes": ["التمييز بين القيمة المقاسة والقيمة المتوقعة", "حساب الفرق بين القياس والتنبؤ"],
+  "modules": [{"id":"ar-m1","title":"البيانات والتنبؤ","lessons":[
+    {"id":"ar-1-1","title":"من القياس إلى التنبؤ","minutes":3,"file":"lessons/ar-1-1-prediction.json"}
+  ]}]
+}

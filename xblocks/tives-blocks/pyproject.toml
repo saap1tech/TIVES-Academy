@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tives-academy-xblocks"
+version = "0.1.0"
+description = "Open edX components for the TIVES Classroom and virtual lab"
+requires-python = ">=3.10"
+dependencies = ["XBlock", "web-fragments", "lxml"]
+
+[project.entry-points."xblock.v1"]
+tives-board = "tives_blocks.blocks:TivesBoard"
+tives-lab = "tives_blocks.blocks:TivesLab"
+tives-protocol = "tives_blocks.blocks:TivesProtocol"
+
+[tool.setuptools.package-data]
+tives_blocks = ["public/*"]

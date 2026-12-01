@@ -1,0 +1,28 @@
+[release]
+name = "Verawood"
+tag = "release/verawood.1"
+branch = "tives/verawood"
+tutor = ">=22,<23"
+
+[[repository]]
+upstream = "https://github.com/openedx/edx-platform.git"
+fork = "tives-edx-platform"
+path = "openedx/edx-platform"
+
+[[repository]]
+upstream = "https://github.com/openedx/frontend-app-learning.git"
+fork = "tives-frontend-app-learning"
+path = "openedx/frontend-app-learning"
+mfe = "learning"
+
+[[repository]]
+upstream = "https://github.com/openedx/frontend-app-learner-dashboard.git"
+fork = "tives-frontend-app-learner-dashboard"
+path = "openedx/frontend-app-learner-dashboard"
+mfe = "learner-dashboard"
+
+[[repository]]
+upstream = "https://github.com/openedx/frontend-app-authoring.git"
+fork = "tives-frontend-app-authoring"
+path = "openedx/frontend-app-authoring"
+mfe = "authoring"
