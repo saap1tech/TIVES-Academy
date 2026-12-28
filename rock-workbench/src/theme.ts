@@ -1,0 +1,32 @@
+export const THEME = {
+  colors: {
+    appBg: '#FFFFFF',
+    stageBg: '#FFFFFF',
+    surface: '#F5F5F7',
+    surfaceHover: '#ECECF0',
+    border: '#EAEAEF',
+    borderStrong: '#D8D8E0',
+    textPrimary: '#111114',
+    textMuted: '#71717A',
+    textSubtle: '#A1A1AA',
+    gridLine: '#F2F2F5',
+    axisLine: '#D4D4DC',
+    cobalt: '#00668B',
+    cobaltSoft: 'rgba(0, 102, 139, 0.075)',
+    orange: '#885400',
+    orangeSoft: 'rgba(136, 84, 0, 0.08)',
+    green: '#00786D',
+    greenSoft: 'rgba(0, 120, 109, 0.09)',
+    rose: '#B34335',
+    roseSoft: 'rgba(179, 67, 53, 0.07)',
+    teal: '#00786D',
+  },
+  fonts: {
+    ui: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    mono: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+  },
+  stage: {
+    width: 1920,
+    height: 1080,
+  },
+} as const;

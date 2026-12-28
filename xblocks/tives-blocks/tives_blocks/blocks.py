@@ -62,6 +62,7 @@ class TivesBoard(ContentBlock):
             return Fragment("<p>There is no scripted lesson in this unit.</p>")
         fragment = self.fragment('<div data-tives-board></div>', "block.js", "TivesBoardBlock", {
             "lesson": public_lesson(self.configuration),
+            "courseId": getattr(getattr(self.scope_ids.usage_id, "course_key", None), "course", ""),
             "revision": sha256(json.dumps(self.configuration, sort_keys=True, ensure_ascii=False).encode()).hexdigest(),
             "module": self.runtime.local_resource_url(self, "public/classroom.js"),
             "teacher": self.runtime.local_resource_url(self, "public/teacher.js"),
@@ -85,6 +86,7 @@ class TivesBoard(ContentBlock):
             )
         title = escape(self.configuration.get("title", self.display_name), quote=True)
         return self.fragment(
+            '<p class="tives-author-tools"><a href="http://127.0.0.1:8784/author.html" target="_blank" rel="noopener">Open TIVES course materials and AI authoring</a></p>'
             '<form data-tives-studio><label>Lesson title<input name="title" required maxlength="150" '
             f'value="{title}"></label>{"".join(rows)}<button type="submit">Save</button>'
             '<p role="status"></p></form>', "block.js", "TivesStudioBlock", {},
@@ -167,7 +169,50 @@ class TivesBoard(ContentBlock):
 
 class TivesLab(ContentBlock):
     evidence = Dict(default={}, scope=Scope.user_state)
+    player_progress = Dict(default={}, scope=Scope.user_state)
     completion_mode = "completable"
+    has_score = True
+
+    def studio_view(self, context=None):
+        config = self.configuration
+        mode = "rock" if config.get("player") == "rock" else "lab"
+        chapter = config.get("chapterId", "rock-chapter-1")
+        locale = config.get("locale", "en")
+        html = (
+            '<form data-tives-player-editor>'
+            f'<label>Player <select name="player"><option value="lab"{" selected" if mode == "lab" else ""}>Virtual lab</option>'
+            f'<option value="rock"{" selected" if mode == "rock" else ""}>Rock animated course</option></select></label>'
+            f'<label>Chapter <select name="chapter"><option value="rock-chapter-1"{" selected" if chapter == "rock-chapter-1" else ""}>The Problem</option>'
+            f'<option value="rock-chapter-2"{" selected" if chapter == "rock-chapter-2" else ""}>Inside a Neural Network</option>'
+            f'<option value="rock-chapter-3"{" selected" if chapter == "rock-chapter-3" else ""}>Hidden Space &amp; Learning</option></select></label>'
+            f'<label>Language <select name="locale"><option value="en"{" selected" if locale == "en" else ""}>English</option>'
+            f'<option value="fr"{" selected" if locale == "fr" else ""}>French</option></select></label>'
+            '<button type="submit">Save player settings</button><p role="status"></p></form>'
+        )
+        return self.fragment(html, "block.js", "TivesPlayerStudioBlock", {})
+
+    @XBlock.json_handler
+    def edit_player(self, data, suffix=""):
+        if not isinstance(data, dict) or data.get("player") not in ("lab", "rock"):
+            raise JsonHandlerError(400, "Choose a player.")
+        config = dict(self.configuration)
+        if data["player"] == "lab":
+            config.pop("player", None)
+            config.pop("unitId", None)
+            config.pop("chapterId", None)
+            config.pop("partId", None)
+            config.pop("locale", None)
+        else:
+            chapter = data.get("chapter")
+            locale = data.get("locale")
+            parts = {"rock-chapter-1": "rock-farm-problem", "rock-chapter-2": "rock-one-neuron",
+                     "rock-chapter-3": "rock-hidden-space"}
+            if chapter not in parts or locale not in ("en", "fr"):
+                raise JsonHandlerError(400, "Choose a valid Rock chapter and language.")
+            config.update({"player": "rock", "unitId": "neural-networks-from-farms",
+                           "chapterId": chapter, "partId": parts[chapter], "locale": locale})
+        self.configuration = config
+        return {"saved": True}
 
     def student_view(self, context=None):
         base = setting("TIVES_LAB_ORIGIN", "http://localhost:8784").rstrip("/")
@@ -175,6 +220,24 @@ class TivesLab(ContentBlock):
         if parsed.scheme not in ("https","http") or not parsed.netloc or parsed.path or parsed.username or parsed.query or parsed.fragment:
             return Fragment("<p>The lab origin is misconfigured.</p>")
         content = self.configuration
+        if content.get("player") == "rock":
+            course = content.get("unitId", "neural-networks-from-farms")
+            chapter = content.get("chapterId", "rock-chapter-1")
+            parts = {"rock-chapter-1": "rock-farm-problem", "rock-chapter-2": "rock-one-neuron",
+                     "rock-chapter-3": "rock-hidden-space"}
+            part = content.get("partId", parts.get(chapter))
+            locale = content.get("locale", "en")
+            if (course != "neural-networks-from-farms" or chapter not in parts or part != parts[chapter]
+                    or locale not in ("en", "fr")):
+                return Fragment("<p>The Rock player configuration is invalid.</p>")
+            source = escape(base + "/rock/?" + urlencode({"embed": "1", "chapter": chapter,
+                                                           "part": part, "lang": locale}), quote=True)
+            return self.fragment(
+                f'<iframe data-tives-academy-player src="{source}" title="{escape(self.display_name, quote=True)}" '
+                'style="width:100%;min-height:68vh;border:0" loading="lazy" allow="fullscreen"></iframe>'
+                '<p data-lab-feedback role="status"></p>',
+                "block.js", "TivesLabBlock", {"origin": base, "task": content, "evidence": self.evidence, "rock": True},
+            )
         query = {key: content[key] for key in ("station", "protocol") if content.get(key)}
         query["embed"] = "1"
         source = escape(base + "/?" + urlencode(query), quote=True)
@@ -187,6 +250,43 @@ class TivesLab(ContentBlock):
                 "evidence": self.evidence,
             },
         )
+
+    @XBlock.json_handler
+    def save_player_event(self, data, suffix=""):
+        course = self.configuration.get("unitId", "neural-networks-from-farms")
+        chapter = self.configuration.get("chapterId", "rock-chapter-1")
+        parts = {"rock-chapter-1": "rock-farm-problem", "rock-chapter-2": "rock-one-neuron",
+                 "rock-chapter-3": "rock-hidden-space"}
+        part = self.configuration.get("partId", parts.get(chapter))
+        if (self.configuration.get("player") != "rock" or not isinstance(data, dict)
+                or data.get("unitId") != course or data.get("chapterId") != chapter or data.get("partId") != part):
+            raise JsonHandlerError(400, "This player event does not match the configured lesson.")
+        kind = data.get("type")
+        if kind == "tives-academy:progress":
+            index, total, progress = data.get("beatIndex"), data.get("totalBeats"), data.get("progress")
+            if (type(index) is not int or type(total) is not int or not 0 <= index <= total <= 30
+                    or not number(progress) or not 0 <= progress <= 1):
+                raise JsonHandlerError(400, "Invalid player progress.")
+            self.player_progress = {**self.player_progress, "beatIndex": index, "totalBeats": total,
+                                    "progress": progress, "chapterId": chapter, "complete": index == total}
+        elif kind == "tives-academy:saveState":
+            value = data.get("value")
+            if not isinstance(value, dict) or len(json.dumps(value, ensure_ascii=False)) > 8000:
+                raise JsonHandlerError(400, "Invalid player save state.")
+            self.player_progress = {**self.player_progress, "saveState": value}
+        elif kind == "tives-academy:complete":
+            self.player_progress = {**self.player_progress, "complete": True, "chapterId": chapter}
+            self.runtime.publish(self, "completion", {"completion": 1.0})
+        elif kind == "tives-academy:score":
+            score, maximum = data.get("score"), data.get("maxScore")
+            if (type(score) not in (int, float) or type(maximum) not in (int, float)
+                    or not 0 <= score <= maximum <= 100):
+                raise JsonHandlerError(400, "Invalid player score.")
+            self.player_progress = {**self.player_progress, "score": score, "maxScore": maximum}
+            self.runtime.publish(self, "grade", {"value": score, "max_value": maximum})
+        else:
+            raise JsonHandlerError(400, "Unknown player event.")
+        return {"saved": True, "progress": self.player_progress}
 
     @XBlock.json_handler
     def save_lab(self, data, suffix=""):

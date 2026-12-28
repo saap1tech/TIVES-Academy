@@ -1,0 +1,163 @@
+{
+  "chapterId": "ch01-intro-ai",
+  "partId": "p1-what-is-ai",
+  "locale": "fr",
+  "source": "content/ch01-intro-ai/parts/p1-what-is-ai.fr.json",
+  "voice": "fr-FR-HenriNeural",
+  "rate": "+0%",
+  "updatedAt": "2026-12-20T11:05:15.433Z",
+  "cues": [
+    {
+      "id": "ch01-1.1-hook",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-hook.mp3",
+      "bytes": 153072,
+      "text": "Aujourd'hui, on dirait que tout le monde s'empresse de coller l'étiquette « IA » sur presque tout, de ChatGPT jusqu'aux brosses à dents connectées. Mais dès qu'on regarde au-delà du marketing, ces étiquettes n'ont plus aucun sens. Beaucoup d'objets astucieux qui ont l'air intelligents ne sont pas du tout de l'IA, tandis que de vrais outils d'IA que vous utilisez chaque jour n'en ont pas du tout l'air. Alors, que signifie vraiment « Intelligence Artificielle » ?",
+      "sha256": "e135937fbb38b8aad046a0e28f37e446f3bd34c26b8d0ab5210623acc5783eb3"
+    },
+    {
+      "id": "ch01-1.1-sort-prompt",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-sort-prompt.mp3",
+      "bytes": 97776,
+      "text": "Avant de poser une définition technique, testez votre propre intuition. Voici huit outils du quotidien : classez-les vous-même entre Logiciel ordinaire et Intelligence Artificielle. Si vous préférez passer, cliquez sur Passer et révéler pour voir directement la réponse.",
+      "sha256": "fd0511eb4d6c75d8410f977f36d8d4b7bb1567f9be5751bd378665cc1853a2a8"
+    },
+    {
+      "id": "ch01-1.1-react-strong",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-react-strong.mp3",
+      "bytes": 23904,
+      "text": "Excellente intuition, vous avez presque tout trouvé juste.",
+      "sha256": "7aa42977832a1d74310a54501e2274699d2f3f68c4535627a9108cc1ce8adeaa"
+    },
+    {
+      "id": "ch01-1.1-react-mixed",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-react-mixed.mp3",
+      "bytes": 14400,
+      "text": "Il y a eu quelques surprises.",
+      "sha256": "4464c41cc8bf467f5851ffd43672b910745979acebd55ce286f4bb23161ff663"
+    },
+    {
+      "id": "ch01-1.1-react-missed",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-react-missed.mp3",
+      "bytes": 46800,
+      "text": "La plupart ont changé de colonne — et c'est en fait très utile. Les voir côte à côte rend la vraie différence beaucoup plus claire.",
+      "sha256": "522a071a7b5945f86dcb47ca8bbded32e2fe256de7519c89349df74770a805d8"
+    },
+    {
+      "id": "ch01-1.1-react-skipped",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-react-skipped.mp3",
+      "bytes": 17712,
+      "text": "Voyons donc comment ils se répartissent.",
+      "sha256": "0f39288bc8ae0c1cc7393e5ac8dd7b6eeed958dcae1a12990eb7e4ca6ea1795b"
+    },
+    {
+      "id": "ch01-1.1-earn-label",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-earn-label.mp3",
+      "bytes": 177120,
+      "text": "Pour un logiciel ordinaire, chaque réponse vient d'un déclencheur fixe ou d'une formule exacte. Pour l'intelligence artificielle, en revanche, les entrées sont floues, imprévisibles et souvent humaines. Aucune formule unique ne peut tout couvrir. C'est cette différence qui définit vraiment l'Intelligence Artificielle. Ce n'est ni un robot, ni un produit magique. C'est un objectif large : créer des logiciels pour des tâches qui demandent habituellement perception, stratégie ou jugement humains.",
+      "sha256": "3e7f6da2da4b45ecc57f020ddf68164e40635f24ff107b665b35e1c7694bd383"
+    },
+    {
+      "id": "ch01-1.1-gps",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-gps.mp3",
+      "bytes": 207216,
+      "text": "Cela explique aussi pourquoi le mot « IA » prête à confusion. Quand une application d'IA fonctionne de manière fiable, on finit généralement par ne plus la percevoir comme de l'IA. Regardez un cas encore plus subtil : le GPS avec trafic en direct. Il peut calculer l'itinéraire le plus rapide avec des mathématiques classiques sans IA, mais il peut tout aussi bien utiliser le Machine Learning pour prévoir le trafic futur. À l'écran, c'est identique, mais à l'intérieur, le mécanisme diffère. Pour savoir si c'est vraiment de l'IA, il faut regarder comment ça fonctionne à l'intérieur.",
+      "sha256": "91376f1830d7615ca0ffe01a7b0cfa12a06f7d6c26dd1c4d209db680bc0ade5a"
+    },
+    {
+      "id": "ch01-1.1-handoff",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-handoff.mp3",
+      "bytes": 24048,
+      "text": "Maintenant, commençons à comprendre comment fonctionne l'IA.",
+      "sha256": "f4af4cdb5634b9238c0a41dbbe1967f6971bfe7e73866bcec739ac1a555b7d86"
+    },
+    {
+      "id": "ch01-1.2-problem",
+      "beatId": "b2-rules-break",
+      "file": "ch01-1.2-problem.mp3",
+      "bytes": 96912,
+      "text": "On peut commencer par un problème complexe que tout le monde connaît : le spam. Chaque jour, votre boîte de réception mélange de vrais messages — de collègues, d'amis, de votre famille — avec des arnaques. Vous voulez un filtre automatique capable de les séparer proprement.",
+      "sha256": "593226ec4b97dfe5c7befa5b55cee9330d3da98d3af313c172cae5f451a4c478"
+    },
+    {
+      "id": "ch01-1.2-rules-instinct",
+      "beatId": "b2-rules-break",
+      "file": "ch01-1.2-rules-instinct.mp3",
+      "bytes": 120384,
+      "text": "Si vous deviez concevoir un tel filtre anti-spam, comment vous y prendriez-vous ? Vous penseriez sans doute aux signes les plus évidents d'une arnaque : le mot « GRATUIT », un lien externe, ou « URGENT » tout en majuscules. Vous pourriez écrire ces règles et filtrer à partir d'elles. Cela paraît assez simple. Essayons.",
+      "sha256": "ba3ba0dd646b3015bc022f034cba2ea51c76389b5c524985fc52f90970a7afd2"
+    },
+    {
+      "id": "ch01-1.2-lab-prompt",
+      "beatId": "b2-rules-break",
+      "file": "ch01-1.2-lab-prompt.mp3",
+      "bytes": 63792,
+      "text": "Essayez d'activer et de désactiver ces trois règles sur ces six e-mails. Voyez si vous arrivez à bloquer toutes les arnaques sans perdre un vrai message, puis cliquez sur Continuer.",
+      "sha256": "0f5e85f2822fcd7efec1162cca894e0926932c9389588b0733adf2cea090ba61"
+    },
+    {
+      "id": "ch01-1.2-react",
+      "beatId": "b2-rules-break",
+      "file": "ch01-1.2-react.mp3",
+      "bytes": 45936,
+      "text": "Clairement, des règles strictes ne fonctionnent pas. Soit elles bloquent de vrais e-mails, soit elles laissent passer des arnaques.",
+      "sha256": "fbed63f9d03e86d81bef6fcfdefb0800fac3ba7014fbd2f31803fd161371b669"
+    },
+    {
+      "id": "ch01-1.2-explicit-spec",
+      "beatId": "b2-rules-break",
+      "file": "ch01-1.2-explicit-spec.mp3",
+      "bytes": 119088,
+      "text": "Vous venez d'atteindre la limite de la Spécification explicite : essayer d'écrire chaque règle à l'avance. Même si votre cerveau peut les trier en une fraction de seconde, impossible de formuler un ensemble de règles explicites. Les chercheurs appellent cela le paradoxe de Polanyi : nous savons bien plus que ce que nous pouvons écrire sous forme de règles.",
+      "sha256": "0a9069dcf76e80ae4de0557dd0e0f0ed0a29f88af7c4a9fdfd00458ed74c0ce2"
+    },
+    {
+      "id": "ch01-1.2-handoff",
+      "beatId": "b2-rules-break",
+      "file": "ch01-1.2-handoff.mp3",
+      "bytes": 97200,
+      "text": "Les règles explicites s'effondrent dès que le langage humain crée des exceptions à l'infini, mais elles fonctionnent à merveille dans des mondes clairs et fermés à la logique exacte. Un exemple célèbre est celui des échecs, où un système à base de règles a conduit à l'une des plus étranges ironies de l'histoire de l'IA.",
+      "sha256": "05a9dff5969cccc28d22c7a3be746901a2b4b977fbbd2065bd6c3db4a7866c82"
+    },
+    {
+      "id": "ch01-1.3-deep-blue",
+      "beatId": "b3-historical-pivot",
+      "file": "ch01-1.3-deep-blue.mp3",
+      "bytes": 211968,
+      "text": "En 1997, l'ordinateur Deep Blue d'IBM a battu le champion du monde d'échecs, Garry Kasparov. Ce n'était certainement pas un logiciel ordinaire comme une formule de tableur, car les échecs comptent plus de parties possibles que d'atomes dans l'univers observable. Deep Blue combinait des règles explicites écrites par des humains et des formules d'évaluation avec une immense recherche stratégique, examinant des millions de coups futurs chaque seconde pour trouver le meilleur. Pendant des décennies, cette approche, appelée l'IA symbolique, a défini le domaine : des règles exactes et de la logique maîtrisant des mondes clairs et fermés.",
+      "sha256": "7f15fb0d14ed17e82162893efdcbe09e6c330847d3993cc097aafe808095df21"
+    },
+    {
+      "id": "ch01-1.3-moravec",
+      "beatId": "b3-historical-pivot",
+      "file": "ch01-1.3-moravec.mp3",
+      "bytes": 197424,
+      "text": "Et voici l'ironie. L'année même où une machine battait le meilleur joueur d'échecs du monde, les ordinateurs les plus puissants de la planète n'arrivaient toujours pas à accomplir de façon fiable des tâches simples qu'un enfant de quatre ans fait sans effort : lire une écriture manuscrite, reconnaître un visage sous une lumière changeante, ou filtrer des e-mails frauduleux. Les chercheurs appellent cela le paradoxe de Moravec. Ce qui nous paraît difficile — comme les échecs — s'adapte bien aux règles. Ce qui nous paraît naturel — voir, entendre, le langage courant — résiste complètement aux règles fixes.",
+      "sha256": "9dc0a4c1cc1afff46c2a212d7b0c3736a585cd326b7590c68af939f92ea625d6"
+    },
+    {
+      "id": "ch01-1.3-statistical-induction",
+      "beatId": "b3-historical-pivot",
+      "file": "ch01-1.3-statistical-induction.mp3",
+      "bytes": 204912,
+      "text": "Pour dépasser ce mur, les ingénieurs ont inversé la méthode. Au lieu de la Spécification explicite, où l'humain écrit les règles exactes pour obtenir une réponse, ils ont utilisé l'Induction statistique. On donne à la machine de nombreux exemples et on la laisse apprendre par essais et erreurs grâce à des retours. L'algorithme cherche des schémas statistiques complexes. Il ne découvre jamais un ensemble de règles qui marche ; il construit plutôt une approximation probabiliste à partir des régularités présentes dans les données. Ce n'est pas si différent de la façon dont fonctionne notre propre cerveau.",
+      "sha256": "e91f2e396d87d1501efbe034903123344864c8e02f2ddb2fc523c5aa2f9927fc"
+    },
+    {
+      "id": "ch01-1.3-handoff",
+      "beatId": "b3-historical-pivot",
+      "file": "ch01-1.3-handoff.mp3",
+      "bytes": 100368,
+      "text": "Ce tournant dessine la grande séparation en IA : d'un côté les règles explicites et la recherche stratégique, de l'autre l'apprentissage statistique par exemples ou par retours. Dans la Partie 2, nous allons explorer toute la famille de l'IA — des moteurs d'échecs et filtres anti-spam jusqu'à ChatGPT.",
+      "sha256": "6101dc6deb785e430766e89d712f283711f60ecfbb31c01183b758c0cea78200"
+    }
+  ]
+}

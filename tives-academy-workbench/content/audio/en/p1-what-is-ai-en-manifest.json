@@ -1,0 +1,163 @@
+{
+  "chapterId": "ch01-intro-ai",
+  "partId": "p1-what-is-ai",
+  "locale": "en",
+  "source": "content/ch01-intro-ai/parts/p1-what-is-ai.en.json",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+0%",
+  "updatedAt": "2026-12-20T11:11:25.507Z",
+  "cues": [
+    {
+      "id": "ch01-1.1-hook",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-hook.mp3",
+      "bytes": 131616,
+      "text": "Nowadays, it seems like people are quick to put the \"AI\" label on almost everything, from ChatGPT to smart toothbrushes. When you look past the marketing though, the labels seem nonsensical. Many clever and smart feeling gadgets are not AI at all, while the actual AI tools you use every day don't seem like AI at all. So what does Artificial Intelligence actually mean?",
+      "sha256": "feb0e5a59c137be35e3d3a8ee5899bb5741a3489dd9920079d61b27e5126cc95"
+    },
+    {
+      "id": "ch01-1.1-sort-prompt",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-sort-prompt.mp3",
+      "bytes": 79920,
+      "text": "Before we give a technical definition, test your own intuition. Here are eight everyday tools, sort them into Ordinary Software or Artificial Intelligence yourself. If you'd rather not, click Skip and Reveal to see the answer right away.",
+      "sha256": "3239a47a2695d45ae0f15fe2564c0559497c41e740429adb629d1a6c5491e3db"
+    },
+    {
+      "id": "ch01-1.1-react-strong",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-react-strong.mp3",
+      "bytes": 18144,
+      "text": "Great intuition, you got almost all of them right.",
+      "sha256": "4dac938893680f161abf6644c80353119ba2d6bf0302420599b6bd9aa6c91cb0"
+    },
+    {
+      "id": "ch01-1.1-react-mixed",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-react-mixed.mp3",
+      "bytes": 12816,
+      "text": "There were a few surprises in there.",
+      "sha256": "c0edacaddfa880eaaaa3d96b53a21a37dd0232eeefa4eac2981d0a7be1bf1cd7"
+    },
+    {
+      "id": "ch01-1.1-react-missed",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-react-missed.mp3",
+      "bytes": 43488,
+      "text": "Most of those went to the other side—and that is actually helpful. Seeing them side by side makes the real difference much clearer.",
+      "sha256": "3b94a22b608c31e51fc09ee2a9a614b40e661342ec9c0df62a1a7bb6ee8462d6"
+    },
+    {
+      "id": "ch01-1.1-react-skipped",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-react-skipped.mp3",
+      "bytes": 11232,
+      "text": "Let's look at how they split then.",
+      "sha256": "f36d407acf9b97e35454494583771a16de11251f21d8ead36640bcdb79c32c79"
+    },
+    {
+      "id": "ch01-1.1-earn-label",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-earn-label.mp3",
+      "bytes": 158256,
+      "text": "For ordinary software, every answer comes from one fixed trigger or exact formula. For artificial intelligence, however, the inputs are messy, unpredictable, and often human. No single formula can cover them. That difference is what Artificial Intelligence really means. It is not a robot, and not a magic product. It is a broad goal: building software for tasks that normally need human perception, strategy, or judgment.",
+      "sha256": "50cc6aa35bb0c0fc501fc86c95e7d824db04318904a388dbcda80c20723a20e7"
+    },
+    {
+      "id": "ch01-1.1-gps",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-gps.mp3",
+      "bytes": 168912,
+      "text": "This also explains why the word \"AI\" feels confusing. When AI applications work reliably, people usually cease to perceive them as \"AI\". Now look at an even trickier case: live GPS traffic routing. It can find the fastest route using classic non-AI math, or it can very well utilize machine learning to predict future traffic. They look the same on your screen, but work differently inside. To know if something is really AI, you have to look at how it works inside.",
+      "sha256": "115c8e24a6a96f6381e1358597b0b1b5a02271f9760a10039d15dc196baec102"
+    },
+    {
+      "id": "ch01-1.1-handoff",
+      "beatId": "b1-meaning-of-ai",
+      "file": "ch01-1.1-handoff.mp3",
+      "bytes": 18720,
+      "text": "Now, let's start building up towards how AI works.",
+      "sha256": "45916c2527b8e1c13ccd2390a8e6ad684ec50bec47b8a83b30417776d5a8f060"
+    },
+    {
+      "id": "ch01-1.2-problem",
+      "beatId": "b2-rules-break",
+      "file": "ch01-1.2-problem.mp3",
+      "bytes": 82224,
+      "text": "We can begin with a messy problem everyone knows: email spam. Every day, your inbox mixes real messages—from coworkers, friends, and family—with scams. You want an automatic filter that separates them cleanly.",
+      "sha256": "582e2f683a151e16a919bb1733a8bfe82b4d9d9c41be9dee78d47be0897d4df9"
+    },
+    {
+      "id": "ch01-1.2-rules-instinct",
+      "beatId": "b2-rules-break",
+      "file": "ch01-1.2-rules-instinct.mp3",
+      "bytes": 114336,
+      "text": "If you had the task of designing such an email spam filter, how would you approach it? Well, you might think of the typical obvious signs of a scam, maybe the word \"FREE\", an external link, or \"URGENT\" in all capital letters. You could write those rules down and filter based on them. That sounds simple enough. Let's try it.",
+      "sha256": "709960d3ed8ff688423de6f7cf547f1ebb84a74e349b903044011efca03749be"
+    },
+    {
+      "id": "ch01-1.2-lab-prompt",
+      "beatId": "b2-rules-break",
+      "file": "ch01-1.2-lab-prompt.mp3",
+      "bytes": 50112,
+      "text": "Try turning those three rules on and off with these six emails. See if you can block every scam without losing a real message, then click Continue.",
+      "sha256": "aea407b9bf3bbab9d138cb5060cf6e39df41aeeb1a2d330e07d939d9d3cb5ed5"
+    },
+    {
+      "id": "ch01-1.2-react",
+      "beatId": "b2-rules-break",
+      "file": "ch01-1.2-react.mp3",
+      "bytes": 34560,
+      "text": "Clearly, strict rules don't work. They either block real emails, or let scams get through.",
+      "sha256": "539d72c071832617783bdfb16658779e714bc758c9d9de5405554bc65e419391"
+    },
+    {
+      "id": "ch01-1.2-explicit-spec",
+      "beatId": "b2-rules-break",
+      "file": "ch01-1.2-explicit-spec.mp3",
+      "bytes": 103104,
+      "text": "You just hit the limit of Explicit Specification, trying to write every rule in advance. Even though your brain could filter through them in a split second, you could not formulate an explicitly specified set of rules. Researchers call this Polanyi's paradox: we know much more than we can write down as rules.",
+      "sha256": "d8094b7c5a9af3fb337be2ae3b59b96606dc47604e7f64474e1429fcc2be6522"
+    },
+    {
+      "id": "ch01-1.2-handoff",
+      "beatId": "b2-rules-break",
+      "file": "ch01-1.2-handoff.mp3",
+      "bytes": 87984,
+      "text": "Explicit rules break down when real human language creates endless exceptions, but they work wonderfully in clear, closed worlds with exact logic. An infamous example is chess, where a rule-based system led to one of the strangest ironies in AI history.",
+      "sha256": "821e0ebee2e72d3419519035385d90a2c040802ef54325691bbffef677cdb8e7"
+    },
+    {
+      "id": "ch01-1.3-deep-blue",
+      "beatId": "b3-historical-pivot",
+      "file": "ch01-1.3-deep-blue.mp3",
+      "bytes": 193392,
+      "text": "In 1997, IBM's Deep Blue defeated the world chess champion, Garry Kasparov. It definitely was not ordinary software like a spreadsheet formula, as chess has more possible games than atoms in the observable universe. Deep Blue combined explicit human-written rules and board-scoring formulas with massive strategic search, checking millions of future moves every second for the best one. For decades, this approach, known as Symbolic AI, defined the field: exact rules and logic mastering clear, closed worlds.",
+      "sha256": "87b9ef69f385c7b31d08ed7d5a38b687d33cb327868cf05ba90083e8fdaaae67"
+    },
+    {
+      "id": "ch01-1.3-moravec",
+      "beatId": "b3-historical-pivot",
+      "file": "ch01-1.3-moravec.mp3",
+      "bytes": 174816,
+      "text": "And here is the irony. In the same year a machine beat the world's best chess player, the strongest computers on Earth still could not reliably do simple tasks that a four-year-old child does effortlessly: read messy handwriting, recognize a face in changing light, or filter scam emails. Researchers call this Moravec's paradox. Tasks that feel hard to humans—like chess—fit clear rules. Tasks that feel effortless to us—seeing, hearing, everyday language—break fixed rules completely.",
+      "sha256": "f75f5282e23cb22f42a2c9caae2d28d39481ead8c0fa33d144c11e216892ae58"
+    },
+    {
+      "id": "ch01-1.3-statistical-induction",
+      "beatId": "b3-historical-pivot",
+      "file": "ch01-1.3-statistical-induction.mp3",
+      "bytes": 166896,
+      "text": "To get past this wall, engineers turned the approach around. Instead of Explicit Specification, where humans write exact rules to produce answers, they used Statistical Induction. You give the machine many examples, and let it learn through trial-and-error feedback. The algorithm looks for complicated statistical patterns. It never discovers a set of rules that work; rather, it builds a probabilistic approximation from patterns in the data. This is not too dissimilar to how our own brains work.",
+      "sha256": "ca6253029418644bb3e67ce46607e6b714c059d255da699a5dfafa60d98a3bc3"
+    },
+    {
+      "id": "ch01-1.3-handoff",
+      "beatId": "b3-historical-pivot",
+      "file": "ch01-1.3-handoff.mp3",
+      "bytes": 102672,
+      "text": "That shift marks the great divide in AI: explicit rules and strategic search on one side, and statistical learning from examples or feedback on the other. Next, in Part 2, we will climb the full AI family tree—from chess engines and spam filters all the way up to ChatGPT.",
+      "sha256": "e3bcabce7c1ba8422e5e0e35a144832a8ee21eb7952cee3d9eef64759bb95f7e"
+    }
+  ]
+}

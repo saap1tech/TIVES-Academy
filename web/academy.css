@@ -21,7 +21,7 @@
 .academy-footer{border-bottom:0;border-top:1px solid var(--tives-border);background:#f7f9fa;color:var(--tives-muted);font-size:.83rem}
 .academy .tives-wordmark{color:var(--brand-ink)}
 .academy .tives-wordmark:hover{color:var(--brand-accent)}
-.academy-top nav,.academy-footer div{display:flex;flex-wrap:wrap;gap:1.1rem}
+.academy-top nav{display:flex;flex-wrap:wrap;gap:1.1rem}
 .academy-top nav a{font-size:.93rem}
 .academy-page{width:min(93%,70rem);margin:1.75rem auto 2.5rem;flex:1}
 .academy-page.academy-classroom{width:min(95%,79rem)}
@@ -36,13 +36,23 @@
 .academy .meta{font-size:.84rem;color:var(--tives-muted)}
 .academy a.primary,.academy a.secondary,.classroom a.primary{display:inline-block;padding:.48rem .7rem;border:1px solid var(--tives-primary,#00668b);border-radius:.25rem;text-decoration:none}
 .academy a.primary,.classroom a.primary{background:var(--tives-primary,#00668b);color:#fff}
-.academy a.secondary{margin-inline-start:.55rem}
+.academy-actions{display:flex;flex-wrap:wrap;gap:.55rem}
+.academy #knowledge-import{margin-block:1rem;padding:1rem;border:1px solid var(--tives-border);border-radius:.25rem;background:#fff}
+.academy #knowledge-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;max-width:52rem}
+.academy #knowledge-form label{display:grid;gap:.25rem}
+.academy #knowledge-form button{justify-self:start}
+.academy #knowledge-order{max-height:14rem;overflow:auto}
 .courses,.academy-record{padding-top:1rem}
+.courses-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.courses-heading h2,.courses-heading p{margin:.35rem 0}
+.course-section-title{margin:1.6rem 0 .7rem}
+.course-kicker{margin:0 0 .45rem;color:var(--tives-primary);font-size:.76rem;font-weight:700;letter-spacing:.075em;text-transform:uppercase}
+.featured-course{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;margin-top:.7rem;padding:1.2rem clamp(1rem,2.6vw,1.6rem);border:1px solid #e3e7e9;border-radius:.25rem;background:#fff}
+.featured-course h3{font-size:clamp(1.1rem,2vw,1.35rem);font-weight:600;line-height:1.3;margin:0;max-width:48ch}
+.featured-course .academy-actions{flex:none}
 .course-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
 .course-cards article,.path-group{border:1px solid var(--tives-border);border-radius:.25rem;padding:1rem}
 .course-cards article>*:first-child{margin-top:0}
-.academy-footer [data-state]::before{content:'';display:inline-block;width:.47rem;height:.47rem;background:#89969c;border-radius:50%;margin-inline-end:.35rem}
-.academy-footer [data-state=Ready]::before{background:#16874e}
 .course-path{display:grid;gap:.9rem;margin-top:1rem}
 .path-group ol{list-style:none;padding:0;margin:0}
 .path-item{display:flex;align-items:center;gap:.75rem;padding:.5rem 0;border-top:1px solid var(--tives-border)}
@@ -110,6 +120,9 @@
   .classroom .teacher-stage{min-height:6.25rem}
   .academy-top{gap:.55rem}
   .course-cards{grid-template-columns:minmax(0,1fr)}
+  .featured-course{align-items:flex-start}
+  .featured-course .academy-actions{width:100%}
+  .academy #knowledge-form{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:31rem){
   .classroom .teaching-stage{display:block;position:relative}
@@ -145,5 +158,82 @@
 #author button{cursor:pointer}
 #author button:disabled{opacity:.5;cursor:default}
 #author .studio-actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-block:1rem}
+#author .studio-panel{margin:1.25rem 0;padding:1rem 1.15rem;border:1px solid #d9e3e8;border-radius:.55rem;background:#fff}
+#author .studio-panel h2{margin:.1rem 0 .65rem}
+#author #lesson{display:block;width:min(100%,44rem)}
+#author .segment-editor-actions{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0}
+#author .segment-editor-actions button{font-size:.9rem;padding:.28rem .5rem}
+#author .segment-editor-actions button[data-segment-action="remove"]{margin-inline-start:auto}
 .academy-studio-link{margin-inline-start:.85rem}
 .classroom[dir=rtl] .board-ink{font-family:"Geeza Pro","Noto Sans Arabic",system-ui,sans-serif}
+
+/* ── Chapter Forge (Gamified 1-Click Automated Pipeline) ── */
+.forge-panel { border: 1px solid rgba(0, 120, 109, .35); border-radius: 14px; padding: 1.25rem; margin-bottom: 1.5rem; background: linear-gradient(180deg, rgba(0, 120, 109, .06), transparent); }
+.forge-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.forge-badge { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #00786d; background: rgba(0, 120, 109, .14); padding: .2rem .6rem; border-radius: 999px; margin-bottom: .3rem; }
+.forge-xp { font-weight: 700; font-size: .9rem; padding: .35rem .8rem; border-radius: 999px; background: #0f172a; color: #5eead4; border: 1px solid rgba(94, 234, 212, .35); }
+.forge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; margin: .75rem 0; }
+.part-adder { display: flex; gap: .5rem; margin-top: .35rem; }
+.part-adder input { flex: 1; }
+.forge-chip-list, .forge-file-list { list-style: none; padding: 0; margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.forge-chip-list li, .forge-file-list li { display: inline-flex; align-items: center; gap: .4rem; background: rgba(15, 23, 42, .08); border: 1px solid rgba(15, 23, 42, .16); border-radius: 999px; padding: .25rem .65rem; font-size: .86rem; }
+.chip-rm { background: none; border: none; color: #b91c1c; font-weight: 700; cursor: pointer; padding: 0 .15rem; font-size: 1rem; line-height: 1; }
+.forge-dropzone { border: 2px dashed rgba(0, 120, 109, .45); border-radius: 12px; padding: 1rem; text-align: center; margin: .9rem 0; transition: background .15s, border-color .15s; }
+.forge-dropzone.drag-over { background: rgba(0, 120, 109, .12); border-color: #00786d; }
+.link-btn { background: none; border: none; color: #00786d; text-decoration: underline; font-weight: 600; cursor: pointer; padding: 0; }
+.forge-launch-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: .75rem; }
+.forge-launch-btn { background: #00786d; color: #fff; border: none; border-radius: 10px; padding: .7rem 1.3rem; font-weight: 700; cursor: pointer; }
+.forge-launch-btn:disabled { opacity: .55; cursor: not-allowed; }
+.forge-tracker { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(15, 23, 42, .12); }
+.forge-progress-bar { height: 10px; border-radius: 999px; background: rgba(15, 23, 42, .12); overflow: hidden; }
+.forge-progress-fill { height: 100%; background: linear-gradient(90deg, #00786d, #14b8a6); transition: width .35s ease; }
+.forge-steps { list-style: none; padding: 0; margin: .85rem 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; text-align: center; font-size: .82rem; }
+.forge-steps li { padding: .45rem .3rem; border-radius: 8px; background: rgba(15, 23, 42, .05); opacity: .65; }
+.forge-steps li span { display: inline-block; width: 22px; height: 22px; line-height: 22px; border-radius: 50%; background: rgba(15, 23, 42, .15); margin-bottom: .2rem; font-weight: 700; }
+.forge-steps li.is-active { opacity: 1; background: rgba(0, 120, 109, .14); border: 1px solid #00786d; }
+.forge-steps li.is-active span { background: #00786d; color: #fff; }
+.forge-steps li.is-done { opacity: 1; background: rgba(16, 185, 129, .14); }
+.forge-steps li.is-done span { background: #059669; color: #fff; }
+.forge-steps li.is-error { opacity: 1; background: rgba(220, 38, 38, .12); border: 1px solid #dc2626; }
+.forge-radar { font-size: .85rem; font-weight: 600; color: #0f766e; background: rgba(20, 184, 166, .1); padding: .45rem .75rem; border-radius: 8px; margin: .5rem 0; }
+.forge-live-files, .forge-log { font-size: .84rem; margin: .5rem 0; padding-left: 1.1rem; }
+.forge-complete-actions { display: flex; gap: .75rem; margin-top: .75rem; flex-wrap: wrap; }
+.forge-done-link { display: inline-block; background: #0f172a; color: #fff; padding: .5rem .95rem; border-radius: 8px; text-decoration: none; font-weight: 600; }
+
+/* ── Persistent Ask Fahim + Quiz & Practical Exam Agents ── */
+.fahim-dock { margin-top: 2rem; padding: 1.25rem; border: 1px solid rgba(15, 23, 42, .14); border-radius: 12px; background: rgba(15, 23, 42, .03); }
+.fahim-ask-form { display: flex; gap: .6rem; margin-top: .6rem; }
+.fahim-ask-form input { flex: 1; padding: .6rem .8rem; border-radius: 8px; border: 1px solid rgba(15, 23, 42, .2); }
+.fahim-ask-form button, .fahim-exam-box button[type="submit"] { background: #00786d; color: #fff; border: none; border-radius: 8px; padding: .6rem 1.1rem; font-weight: 600; cursor: pointer; }
+.fahim-dock-answer { margin-top: .85rem; padding: .85rem 1rem; border-radius: 8px; background: #fff; border: 1px solid rgba(0, 120, 109, .25); }
+.fahim-assess { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid rgba(15, 23, 42, .1); }
+.fahim-assess-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.fahim-assess-actions button { padding: .55rem 1rem; border-radius: 8px; border: 1px solid #00786d; background: #fff; color: #00786d; font-weight: 600; cursor: pointer; }
+.fahim-assess-host { margin-top: 1rem; }
+.quiz-card { background: #fff; border: 1px solid rgba(15, 23, 42, .12); border-radius: 10px; padding: .9rem; margin-bottom: .75rem; }
+.quiz-prompt { font-weight: 600; margin-bottom: .5rem; }
+.quiz-options { display: grid; gap: .4rem; }
+.quiz-options button { text-align: left; padding: .5rem .75rem; border-radius: 8px; border: 1px solid rgba(15, 23, 42, .18); background: #f8fafc; cursor: pointer; }
+.quiz-options button.is-correct { background: rgba(16, 185, 129, .18); border-color: #059669; }
+.quiz-options button.is-wrong { background: rgba(220, 38, 38, .14); border-color: #dc2626; }
+.fahim-exam-box { background: #fff; border: 1px solid rgba(15, 23, 42, .12); border-radius: 10px; padding: 1rem; }
+.fahim-exam-box textarea { width: 100%; margin: .75rem 0; padding: .65rem; border-radius: 8px; border: 1px solid rgba(15, 23, 42, .2); }
+.exam-grade { margin-top: .85rem; }
+
+/* Studio: Manage all courses table */
+.manage-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem}
+.manage-table-wrap{overflow-x:auto}
+.manage-courses-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.manage-courses-table th,.manage-courses-table td{padding:.6rem .75rem;text-align:left;border-bottom:1px solid rgba(15,23,42,.12);vertical-align:middle}
+.manage-courses-table th{font-weight:600;color:#475569;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em}
+.manage-actions{display:flex;align-items:center;gap:.65rem;white-space:nowrap}
+.manage-open-link{color:#0d9488;font-weight:600;text-decoration:none}
+.manage-open-link:hover{text-decoration:underline}
+.manage-delete-btn{padding:.32rem .72rem;border-radius:6px;border:1px solid #dc2626;background:#fff;color:#dc2626;font-size:.84rem;font-weight:600;cursor:pointer}
+.manage-delete-btn.is-armed{background:#dc2626;color:#fff}
+.manage-delete-btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* Side-by-side featured interactive courses in Course pathways */
+.featured-courses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1.15rem;margin-bottom:1.25rem}
+.featured-courses-grid .featured-course{display:flex;flex-direction:column;justify-content:space-between;gap:.75rem;margin:0}
+.featured-courses-grid .featured-course .academy-actions{margin-top:auto}

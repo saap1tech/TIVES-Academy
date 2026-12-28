@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from dataclasses import replace
 from importlib.util import find_spec
 from pathlib import Path
 
@@ -69,6 +70,25 @@ class GatewayIntegrationTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/ai/status").status_code, 401)
         self.assertEqual(len(self.calls), 1)
 
+    def test_teaching_gateway_waits_for_qwen_and_reports_its_source(self):
+        def upstream(request):
+            if request.url.host != "tutor.test":
+                return self.upstream(request)
+            self.assertEqual(request.url.path, "/teach")
+            self.assertGreater(request.extensions["timeout"]["read"], 60)
+            return httpx.Response(200, json={
+                "answer": "Read the vertical gap.", "segment": "s1", "source": "model",
+                "cite": ["ai-2-2#s1"],
+            })
+
+        app = create_app(replace(self.cfg, tutor_url="http://tutor.test"),
+                         transport=httpx.MockTransport(upstream))
+        with TestClient(app, cookies=self.client.cookies) as client:
+            response = client.post("/api/tutor/teach", headers={"Origin": "https://tives.test"},
+                                   json={"lesson": "ai-2-2", "segment": "s1", "question": "What is a residual?"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["source"], "model")
+
     def test_stream_voice_and_health_round_trip(self):
         health = self.client.get("/api/ai/status")
         self.assertEqual(health.json(), {
@@ -86,6 +106,34 @@ class GatewayIntegrationTests(unittest.TestCase):
             self.assertEqual(audio.headers["content-type"], "audio/wav")
             self.assertEqual(audio.content, wav_sample())
         self.assertEqual(sum(call.url.path == "/tts" for call in self.calls), 1)
+
+    def test_rock_routes_reuse_learner_auth_and_local_narrator(self):
+        def upstream(request):
+            if request.url.host != "tutor.test":
+                if request.url.path == "/tts":
+                    self.assertEqual(json.loads(request.content)["voice"], self.cfg.tts_voice)
+                return self.upstream(request)
+            if request.url.path == "/rock-health":
+                return httpx.Response(200, json={"status": "ok", "rag": True})
+            if request.url.path == "/ask":
+                self.assertEqual(json.loads(request.content)["courseId"], "intro-ai-rag")
+                return httpx.Response(200, json={"replyText": "Use the board.", "source": "pdf-rag"})
+            return httpx.Response(200, json={"spokenText": "Good.", "actions": []})
+
+        app = create_app(replace(self.cfg, tutor_url="http://tutor.test"),
+                         transport=httpx.MockTransport(upstream))
+        with TestClient(app) as client:
+            self.assertEqual(client.get("/api/health").status_code, 401)
+            client.cookies = self.client.cookies
+            self.assertTrue(client.get("/api/health").json()["rag"])
+            context = {"courseId": "intro-ai-rag", "lessonId": "intro-1", "beatId": "s1"}
+            headers = {"Origin": "https://tives.test"}
+            response = client.post("/api/tutor/ask", json={**context, "question": "Why?"}, headers=headers)
+            self.assertEqual(response.json()["source"], "pdf-rag")
+            response = client.post("/api/tutor/react", json={**context, "trigger": "milestone"}, headers=headers)
+            self.assertEqual(response.json()["spokenText"], "Good.")
+            audio = client.post("/api/tts", json={"text": "Hello", "voice": "narrator"}, headers=headers)
+            self.assertEqual(audio.headers["content-type"], "audio/wav")
 
     def test_processing_errors_and_cross_origin_posts(self):
         response = self.client.post("/api/tts/speak", json={"text": "Hello"}, headers={"Origin": "https://other.test"})

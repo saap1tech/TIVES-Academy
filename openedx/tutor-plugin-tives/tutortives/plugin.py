@@ -88,7 +88,7 @@ tives-gateway:
 """.replace("{{ scheme }}", SCHEME)
 
 ROUTE = """
-@tivesGateway path /api/ai/* /api/llm/* /api/tts/* /api/tutor/teach /api/academy/media/*
+@tivesGateway path /api/health /api/ai/* /api/llm/* /api/tts /api/tts/* /api/tutor/teach /api/tutor/ask /api/tutor/react /api/academy/media/*
 handle @tivesGateway {
     request_body {
         max_size 12KB
@@ -109,11 +109,20 @@ if "MFE_CONFIG" in globals():
     })
 """.replace("{{ scheme }}", SCHEME)
 
+# Optional private deployment home. The native learner dashboard remains available after sign-in.
+hooks.Filters.CONFIG_DEFAULTS.add_item(("TIVES_RAG_ENTRY_PATH", ""))
+RAG_ENTRY = """
+{% if TIVES_RAG_ENTRY_PATH %}
+@tivesCourseHome path / /courses /courses/
+redir @tivesCourseHome {{ TIVES_RAG_ENTRY_PATH | tojson }} 302
+{% endif %}
+"""
+
 hooks.Filters.ENV_PATCHES.add_items([
     ("local-docker-compose-services", SERVICE.strip()),
     ("openedx-lms-common-settings", 'TIVES_TUTOR_URL = {{ TIVES_TUTOR_URL | tojson }}\nTIVES_LAB_ORIGIN = {{ TIVES_LAB_ORIGIN | tojson }}'),
     ("openedx-lms-production-settings", MFE_WORDMARK.strip()),
     ("openedx-lms-development-settings", MFE_WORDMARK.strip()),
-    ("caddyfile-lms", ROUTE.strip()),
+    ("caddyfile-lms", (RAG_ENTRY + ROUTE).strip()),
     ("caddyfile-mfe-proxy", ROUTE.strip()),
 ])

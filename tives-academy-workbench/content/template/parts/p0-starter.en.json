@@ -1,0 +1,86 @@
+{
+  "locale": "en",
+  "ttsVoice": "en-US-AndrewNeural",
+  "chapterId": "template",
+  "partId": "p0-starter",
+  "title": "Engine Starter",
+  "strings": {
+    "stage.kicker": "TIVES ACADEMY · ENGINE STARTER",
+    "stage.headline": "Minimal interactive stage, ready to build.",
+    "stage.subhead": "Pure 16:9 SVG canvas with pause-aware narration and modular beats.",
+    "stage.node.unit": "Unit",
+    "stage.node.chapter": "Chapter",
+    "stage.node.part": "Part",
+    "stage.node.beat": "Beat",
+    "stage.interactive.title": "Try the interactive cue",
+    "stage.interactive.hint": "Toggle the switch below to complete this starter beat.",
+    "stage.toggle.off": "Switch is off",
+    "stage.toggle.on": "Switch is active",
+    "stage.cta.complete": "Complete Starter",
+    "stage.cta.done": "Completed"
+  },
+  "beats": [
+    {
+      "id": "b1-welcome",
+      "code": "0.1",
+      "title": "Welcome",
+      "enabled": true,
+      "type": "narrative",
+      "cues": [
+        {
+          "id": "tpl-0.1-intro",
+          "text": "[[title]]Welcome to Tives Academy. [[cards]]Every interactive lesson is built from clean, modular beats inside a responsive sixteen-by-nine stage.",
+          "visual": "Fade in Gallery Minimal title and reveal Unit -> Chapter -> Part -> Beat diagram.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "tpl-0.1-flow",
+          "text": "[[connect]]Narration, vector motion, and pause-aware timing stay synchronized automatically across languages.",
+          "visual": "Pulse the flow connectors across the four hierarchy nodes.",
+          "pauseAfterMs": 500
+        }
+      ],
+      "stageSurface": {
+        "targets": [
+          { "id": "hierarchy-diagram", "description": "Unit -> Chapter -> Part -> Beat hierarchy diagram on stage." }
+        ],
+        "params": [],
+        "demos": []
+      }
+    },
+    {
+      "id": "b2-interactive",
+      "code": "0.2",
+      "title": "Interactive Cue",
+      "enabled": true,
+      "type": "interactive",
+      "checkpoint": {
+        "goalDescription": "Learner flips the interactive toggle pill on the SVG stage and clicks Complete Starter."
+      },
+      "cues": [
+        {
+          "id": "tpl-0.2-prompt",
+          "text": "[[aurora]]When a beat invites your input, the aurora rim lights up around the workspace. [[toggle]]Flip the toggle on stage, [[complete]]then mark this starter complete.",
+          "visual": "Activate Aurora Rim waiting cue and reveal clickable SVG toggle and Complete button.",
+          "pauseAfterMs": 300
+        },
+        {
+          "id": "tpl-0.2-done",
+          "text": "[[done]]All set. Progress and completion signals are now wired cleanly for both standalone play and Open edX embeds.",
+          "visual": "Settle Aurora Rim and show completion check state.",
+          "pauseAfterMs": 300
+        }
+      ],
+      "stageSurface": {
+        "targets": [
+          { "id": "starter-toggle", "description": "Clickable SVG toggle switch in the center of the stage." },
+          { "id": "complete-btn", "description": "Complete Starter pill button." }
+        ],
+        "params": [
+          { "id": "toggled", "type": "boolean", "description": "Whether the starter switch is toggled on." }
+        ],
+        "demos": []
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 from collections import Counter
 from functools import lru_cache
 import json
+import logging
 from math import isfinite
 import os
 from re import compile, UNICODE
@@ -13,9 +14,14 @@ from zlib import crc32
 from .catalog import browse, lesson
 from .services import opener
 
+logger = logging.getLogger(__name__)
 WORD=compile(r"[^\W_]{2,}",UNICODE)
 MARKER=compile(r"\[#[-\w]+\]")
-STOP={"about","and","does","fahim","for","from","that","the","this","what","with","would","you"}
+STOP={
+    "about","and","does","fahim","for","from","that","the","this","what","with","would","you",
+    "avec","dans","des","est","les","par","pour","que","qui","sur","une",
+    "في","من","على","إلى","عن","مع","هذا","هذه","التي","الذي",
+}
 EMBED=os.environ.get("TIVES_EMBEDDING_URL","").rstrip("/")
 RERANK=os.environ.get("TIVES_RERANK_URL","").rstrip("/")
 QDRANT=os.environ.get("TIVES_QDRANT_URL","").rstrip("/")
@@ -52,7 +58,8 @@ def passages():
 
 
 def vectorize(texts):
-    body=http(EMBED,"/v1/embeddings",{
+    embed_url = os.environ.get("TIVES_EMBEDDING_URL", EMBED).rstrip("/")
+    body=http(embed_url,"/v1/embeddings",{
         "model":os.environ.get("TIVES_EMBEDDING_MODEL","BAAI/bge-m3"),"input":texts},timeout=15)
     rows=sorted(body["data"],key=lambda x:x["index"])
     if len(rows)!=len(texts) or any(not isinstance(row.get("embedding"),list) or not row["embedding"] or
@@ -72,7 +79,8 @@ def sparse(text, row):
 
 def qdrant(path,data=None,method=None):
     key=os.environ.get("TIVES_QDRANT_API_KEY")
-    return http(QDRANT,path,data,method,{"api-key":key} if key else None,timeout=10)
+    qdrant_url=os.environ.get("TIVES_QDRANT_URL",QDRANT).rstrip("/")
+    return http(qdrant_url,path,data,method,{"api-key":key} if key else None,timeout=10)
 
 
 def index():
@@ -97,7 +105,7 @@ def index():
     return len(rows)
 
 
-def retrieve(question,*,lesson=None,course=None,language=None,current=None,objective=None,limit=4):
+def retrieve(question,*,lesson=None,course=None,language=None,current=None,objective=None,limit=4,stage="explain",bkt_mastery=None):
     allowed=[chunk for chunk in passages() if (not lesson or chunk["lesson"]==lesson)
           and (not course or chunk["course"]==course) and (not language or chunk["language"]==language)
           and (not objective or objective in chunk["objectives"])]
@@ -108,7 +116,10 @@ def retrieve(question,*,lesson=None,course=None,language=None,current=None,objec
         return (len(query&set(terms(chunk["text"])))+2*len(query&set(terms(chunk["ink"]))),
                 chunk["segment"]==current)
     ranked=sorted(allowed,key=score,reverse=True)
-    if QDRANT and EMBED and query:
+    qdrant_url=os.environ.get("TIVES_QDRANT_URL",QDRANT).rstrip("/")
+    embed_url=os.environ.get("TIVES_EMBEDDING_URL",EMBED).rstrip("/")
+    rerank_url=os.environ.get("TIVES_RERANK_URL",RERANK).rstrip("/")
+    if qdrant_url and embed_url and query:
         try:
             row=vectorize([question])[0]
             filters=[{"key":key,"match":{"value":value}} for key,value in
@@ -124,13 +135,27 @@ def retrieve(question,*,lesson=None,course=None,language=None,current=None,objec
                 {"prefetch":prefetch,"query":{"fusion":"rrf"},"limit":12,"with_payload":True})["result"]["points"]
             matches=[by_id[key] for entry in points if (key:=entry.get("payload",{}).get("cite")) in by_id]
             ranked=list({item["cite"]:item for item in matches+ranked}.values())
-        except (OSError,ValueError,TypeError,KeyError,IndexError):pass
-    if RERANK:
+        except (OSError,ValueError,TypeError,KeyError,IndexError) as error:
+            logger.warning("Qdrant hybrid retrieval fallback (%s)", type(error).__name__)
+    if rerank_url:
         try:
             top=ranked[:12]
-            response=http(RERANK,"/v1/rerank",{"model":os.environ.get("TIVES_RERANK_MODEL","BAAI/bge-reranker-v2-m3"),
-                "query":question,"documents":[row["text"] for row in top],"top_n":limit},timeout=5)
+            docs=[(row["text"]+" "+row.get("ink","")).strip() for row in top]
+            response=http(rerank_url,"/v1/rerank",{"model":os.environ.get("TIVES_RERANK_MODEL","BAAI/bge-reranker-v2-m3"),
+                "query":question,"documents":docs,"top_n":min(len(top),max(limit,8))},timeout=5)
             matches=[top[row["index"]] for row in response["results"]]
             ranked=list({item["cite"]:item for item in matches+ranked}.values())
-        except (OSError,ValueError,TypeError,KeyError,IndexError):pass
+        except (OSError,ValueError,TypeError,KeyError,IndexError) as error:
+            logger.warning("Reranker fallback (%s)", type(error).__name__)
+    if embed_url and len(ranked)>limit:
+        try:
+            from . import sadl_rag
+            pool=ranked[:min(12,len(ranked))]
+            vecs=[r["embedding"] for r in vectorize([(c["text"]+" "+c.get("ink","")).strip() for c in pool])]
+            rel=[1.0/(1.0+0.25*idx) for idx in range(len(pool))]
+            q_target=sadl_rag.pedagogical_demand(stage=stage,bkt_mastery=bkt_mastery)
+            chosen=sadl_rag.spectral_select(vecs,rel,limit,q_target=q_target)
+            return [pool[i] for i in chosen]
+        except (OSError,ValueError,TypeError,KeyError,IndexError) as error:
+            logger.warning("SADL spectral selection fallback (%s)", type(error).__name__)
     return ranked[:limit]

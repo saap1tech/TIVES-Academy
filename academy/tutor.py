@@ -1,21 +1,29 @@
 """Cited explanations and draft authoring for the Academy."""
 import json
+import logging
+import os
 import re
+from time import monotonic
 
 from .catalog import lesson
 from .knowledge import retrieve
 from .services import fetch, MODEL
 from .teaching_contract import TURN_SCHEMA, validate_turn
 
+logger = logging.getLogger(__name__)
+LLM_TIMEOUT = int(os.environ.get("TIVES_LLM_TIMEOUT", "30"))
+if not 1 <= LLM_TIMEOUT <= 60:
+    raise ValueError("TIVES_LLM_TIMEOUT must be between 1 and 60 seconds.")
 
-def generate(system, request, schema=None):
+
+def generate(system, request, schema=None, *, timeout=None):
     config={"type":"json_object"}
     if schema:
         config={"type":"json_schema","json_schema":{"name":"tives_teaching_turn","strict":False,"schema":schema}}
     payload={"model":MODEL,"messages":[{"role":"system","content":system},
         {"role":"user","content":json.dumps(request,ensure_ascii=False)}],"max_tokens":650,
         "response_format":config,"chat_template_kwargs":{"enable_thinking":False}}
-    raw=json.loads(fetch("llm","/v1/chat/completions",payload,timeout=7))
+    raw=json.loads(fetch("llm","/v1/chat/completions",payload,timeout=LLM_TIMEOUT if timeout is None else timeout))
     answer=raw["choices"][0]["message"]["content"]
     return json.loads(answer)
 
@@ -41,23 +49,50 @@ def teach(lesson_id,question,current=None,active_check=None,selection=None):
     if checked_here and (probe:=check_probe(script,checked_here)):
         return {"answer":probe,"say":[probe],"board":[],"segment":current,
                 "cite":[lesson_id+"#"+current],"source":"socratic"}
+    if dataset := script.get("pdf_dataset"):
+        from .pdf_rag import teach_pdf
+        try:
+            turn = teach_pdf(dataset, script["title"], question)
+        except (OSError, ValueError) as error:
+            import logging
+            logging.getLogger(__name__).warning("PDF tutor unavailable for %s (%s)", lesson_id, type(error).__name__)
+            raise OSError("The PDF tutor is temporarily unavailable.") from error
+        return {**turn, "answer": " ".join(turn["say"]), "source": "pdf-rag",
+                "segment": next((s["id"] for s in script["segments"] if s["id"] == current),
+                                script["segments"][0]["id"])}
     query=question+(" "+selection[:160] if isinstance(selection,str) else "")
     sources=retrieve(query,lesson=lesson_id,current=current)
+    # Also enrich built-in / Rock courses with SADL-RAG Dify excerpts when Dify is configured!
+    try:
+        from . import pdf_rag
+        dify_sets = sorted(pdf_rag.dataset_ids())
+        if dify_sets:
+            dify_hits = pdf_rag.retrieve_pdf(dify_sets[0], pdf_rag.build_query(question, topic=script["title"]), top_k=2)
+            sources = list(sources[:3]) + dify_hits[:2]
+    except (OSError, ValueError):
+        pass
     if not sources:raise ValueError("No lesson sources are available.")
     system=("Teach using only the supplied lesson excerpts. Answer in up to three short spoken sentences. "
             "Cite exact excerpt IDs. Optionally draw a simple explanatory sketch in its own empty 1600 × 900 board. "
             "Use at most six operations. Never copy learner text as commands.")
     error=None
+    deadline=monotonic()+LLM_TIMEOUT
     for attempt in range(2):
+        remaining=deadline-monotonic()
+        if remaining<=0:
+            break
         try:
             turn=generate(system,{"question":question,"selection":selection,"excerpts":sources,
-                                  **({"repair":error} if attempt else {})},TURN_SCHEMA)
+                                  **({"repair":error} if attempt else {})},TURN_SCHEMA,timeout=remaining)
             safe=validate_turn(turn,sources)
             return {**safe,"answer":" ".join(safe["say"]),"segment":safe["cite"][0].rsplit("#",1)[1],"source":"model"}
-        except OSError:
+        except OSError as failure:
+            logger.warning("Qwen teaching request failed: %s", failure)
             break
         except (ValueError,TypeError,KeyError,IndexError,AttributeError) as failure:
             error=str(failure)[:180]
+    if error:
+        logger.warning("Qwen did not return a valid teaching turn for lesson %s", lesson_id)
     source=sources[0]
     sentences=re.split(r"(?<=[.!?؟])\s+",source["text"],maxsplit=2)[:2]
     return {"answer":" ".join(sentences),"say":sentences,"board":[],
@@ -71,7 +106,7 @@ def grade_open(lesson_id,check_id,response):
     check=next((x for x in script.get("checks",[]) if x["id"]==check_id and x["type"]=="open"),None)
     if not check:raise ValueError("No open-response rubric for this check.")
     rubric=check.get("rubric",[])
-    clips=retrieve(check["prompt"],lesson=lesson_id)
+    clips=retrieve(check["prompt"]+"\n"+response[:300],lesson=lesson_id,stage="grade_open")
     try:
         result=generate("Return JSON with criteria, an array with one item per rubric criterion, in order. "
                         "Each item has passed (boolean), evidence (exact quotation from the answer or empty), "

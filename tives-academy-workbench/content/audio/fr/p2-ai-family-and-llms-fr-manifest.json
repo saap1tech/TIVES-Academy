@@ -1,0 +1,115 @@
+{
+  "chapterId": "ch01-intro-ai",
+  "partId": "p2-ai-family-and-llms",
+  "locale": "fr",
+  "source": "content/ch01-intro-ai/parts/p2-ai-family-and-llms.fr.json",
+  "voice": "fr-FR-HenriNeural",
+  "rate": "+0%",
+  "updatedAt": "2026-12-20T11:11:11.252Z",
+  "cues": [
+    {
+      "id": "ch01-2.1-framing-symbolic",
+      "beatId": "b1-earning-the-map",
+      "file": "ch01-2.1-framing-symbolic.mp3",
+      "bytes": 184896,
+      "text": "On utilise souvent « IA », « Machine Learning », « Deep Learning », « IA générative » et « LLM » comme s'ils voulaient dire la même chose. Ce n'est pourtant pas le cas. Ce sont des couches emboîtées, séparées par la réponse à une question : quelle part l'humain précise-t-il, et quelle part la machine apprend-elle à partir des données ? Sur le cercle le plus large se trouve l'IA symbolique, comme l'ordinateur d'échecs Deep Blue. Les humains écrivent les règles exactes et les formules d'évaluation, et la machine explore des millions de coups.",
+      "sha256": "3dc01865e1472fed0d4d2055a238123f8ccf774a5aaab2ae6a178f8f2bcf2a3c"
+    },
+    {
+      "id": "ch01-2.1-machine-learning",
+      "beatId": "b1-earning-the-map",
+      "file": "ch01-2.1-machine-learning.mp3",
+      "bytes": 286560,
+      "text": "Un niveau plus profond, c'est le Machine Learning, le terrain idéal pour notre filtre anti-spam. Au lieu d'écrire des règles strictes, un humain choisit quels indices mesurer sur chaque e-mail : connaissez-vous l'expéditeur ? Combien y a-t-il de liens ? Contient-il des mots comme « GRATUIT » ou « colis » ? Ensuite, on donne au programme des millions d'anciens e-mails déjà étiquetés vrai ou spam. Il compte la fréquence à laquelle chaque combinaison d'indices correspondait à un spam ou à un vrai message, et construit un sens statistique des probabilités. Intuitivement, « GRATUIT » envoyé par un collègue n'est presque jamais un spam, alors que « colis » envoyé par un inconnu qui demande votre adresse est presque toujours un spam. Concrètement, cette intuition que nous avons devient des statistiques pures et dures du côté de la machine.",
+      "sha256": "cf3bd0c37781e0d60e69e9f2bf498b572786acdecbaa29e6d3635c3876125333"
+    },
+    {
+      "id": "ch01-2.1-deep-learning",
+      "beatId": "b1-earning-the-map",
+      "file": "ch01-2.1-deep-learning.mp3",
+      "bytes": 330912,
+      "text": "Mais si vous essayez cela sur une image, comme lire un sept écrit à la main ou chercher « chien » dans les photos de votre téléphone, ça ne marche plus. Tout ce que voit l'ordinateur, c'est une grille de valeurs de luminosité pour chaque pixel. Il n'y a aucun indice prêt à l'emploi, et personne ne peut concevoir une formule pour un indice comme « une oreille de chien dans la pénombre ». Le Deep Learning résout ce problème en empilant de nombreuses couches simples directement sur les données brutes. Les premières couches repèrent de petites lignes et des bords. Les couches intermédiaires les assemblent en courbes et en formes. Les dernières couches réunissent ces éléments pour décider : « sept » ou « chien ». C'est cet empilement de couches qui le rend « profond ». En un sens, le Deep Learning, c'est du Machine Learning, sauf que la machine apprend ses propres indices en plus d'apprendre à les interpréter. Là encore, tout repose entièrement sur les mathématiques et les statistiques.",
+      "sha256": "8dac955100634f48a32c78d7798032e0ccdf882af2c766b7dd760efd668464c0"
+    },
+    {
+      "id": "ch01-2.1-genai-llms",
+      "beatId": "b1-earning-the-map",
+      "file": "ch01-2.1-genai-llms.mp3",
+      "bytes": 300816,
+      "text": "Tout ce que nous avons vu jusqu'ici produit une étiquette : spam, sept ou chien. Le dernier niveau, l'IA générative, utilise le Deep Learning non pas pour classer ce qui existe, mais pour créer du nouveau contenu. Deux grandes familles dominent ce domaine. Les modèles de diffusion créent des images et des vidéos en partant d'un bruit aléatoire pur et en prédisant à quoi ressemble une version plus nette de l'image à partir de la description, pour aboutir à une image finie en quelques étapes, uniquement à partir de cette description. Les modèles autorégressifs construisent leur réponse un morceau à la fois. Ils utilisent tout ce qui a déjà été écrit pour prédire ce qui vient ensuite, l'ajoutent, puis recommencent. Quand un modèle autorégressif est entraîné sur d'immenses volumes de texte pour prédire le mot suivant, c'est un Grand Modèle de Langage — un LLM — le moteur derrière des outils comme ChatGPT.",
+      "sha256": "1aae3bce05601089188394a5472b8fe29bf804a0eeb8782d175312d2e98b8df9"
+    },
+    {
+      "id": "ch01-2.1-autocomplete-segue",
+      "beatId": "b1-earning-the-map",
+      "file": "ch01-2.1-autocomplete-segue.mp3",
+      "bytes": 173952,
+      "text": "Mais attendez une seconde : prédire le mot suivant une étape à la fois ? Cela ressemble terriblement à l'autocomplétion de votre téléphone. Vous avez forcément déjà essayé d'appuyer plusieurs fois sur la suggestion du milieu, et de voir le texte tourner vite au charabia. Alors, comment un LLM qui joue exactement au même jeu du mot suivant peut-il rédiger des essais ou tenir des conversations cohérentes ? La réponse courte, c'est la taille — et vous allez voir la fluidité apparaître à mesure qu'on augmente l'échelle.",
+      "sha256": "a578e9f0e342dd5e9d34486e44be1e16aed3695a21b6aae454a3038bdc4a354d"
+    },
+    {
+      "id": "ch01-2.2-setup",
+      "beatId": "b2-scaling-autocomplete",
+      "file": "ch01-2.2-setup.mp3",
+      "bytes": 141120,
+      "text": "Nous allons utiliser cette phrase de départ en anglais, qui raconte que la piscine du quartier a été vidée tout l'été pour travaux, et que Léo se penche au bord du grand bain. À côté du curseur, vous voyez la vraie liste classée des prochains mots candidats et leurs probabilités : classer, choisir, ajouter, répéter. Nous allons exécuter exactement la même boucle sur trois tailles de modèles, en ne changeant que l'échelle.",
+      "sha256": "177c36286f1c2f57d4ec91e5032a04dd521ad3c2ee8bc07204d241ef5f03fe8f"
+    },
+    {
+      "id": "ch01-2.2-small",
+      "beatId": "b2-scaling-autocomplete",
+      "file": "ch01-2.2-small.mp3",
+      "bytes": 157248,
+      "text": "D'abord, un petit modèle. Regardez sa liste de probabilités choisir « fish », « swimming », « murky » et « water » — des poissons nageant dans une eau trouble. Chaque paire de mots voisins sonne bien prise isolément, car « piscine » et « grand bain » évoquent fortement l'eau. Comme il ne suit que des motifs courts, le petit modèle n'a pas la complexité statistique nécessaire pour comprendre que la piscine a été vidée tout l'été.",
+      "sha256": "b5b7cb798393da1b7fa893128f365f4a35309cca2ea9aaf76b403ea4c6059658"
+    },
+    {
+      "id": "ch01-2.2-medium",
+      "beatId": "b2-scaling-autocomplete",
+      "file": "ch01-2.2-medium.mp3",
+      "bytes": 126576,
+      "text": "Passons maintenant à un modèle de taille moyenne. C'est exactement le même moteur de sélection de mots. Cette fois, il abandonne les poissons et repère l'abandon des lieux : « a thick layer of green algae », une épaisse couche d'algues vertes. Pourtant, des traces d'eau s'infiltrent encore : « floating debris », des débris qui flottent, et un fond complètement caché.",
+      "sha256": "98244e833f9208afe1abcfab8fe0cb624df3b947bbc2ef607910e8b85ff1e16a"
+    },
+    {
+      "id": "ch01-2.2-large",
+      "beatId": "b2-scaling-autocomplete",
+      "file": "ch01-2.2-large.mp3",
+      "bytes": 160272,
+      "text": "Sautons maintenant à un grand modèle. Regardez exactement la même liste de probabilités choisir « vast », « empty », « concrete » et « basin » — un vaste bassin de béton vide, décrivant clairement l'eau absente, le béton fissuré et les feuilles mortes. Rien n'a changé dans la méthode ; personne n'a ajouté de module de réflexion. Il prédit toujours un mot probable à la fois, mais il suit un contexte bien plus long grâce à des schémas statistiques beaucoup plus riches.",
+      "sha256": "bc72d690414bbb5a96221cb1774d0a3de0914162c3e4b2ba796b79d94ad7fa9a"
+    },
+    {
+      "id": "ch01-2.2-handoff",
+      "beatId": "b2-scaling-autocomplete",
+      "file": "ch01-2.2-handoff.mp3",
+      "bytes": 68256,
+      "text": "Quand un grand modèle écrit aussi clairement, on a l'impression qu'il comprend vraiment la scène. Mais est-ce le cas ? Testons un vrai LLM grand public et voyons où la fluidité se brise.",
+      "sha256": "d43724165cdc3471113199f63120383fcd9b3e299f45c78b74601080ed18fe9c"
+    },
+    {
+      "id": "ch01-2.3-car-wash",
+      "beatId": "b3-fluency-vs-understanding",
+      "file": "ch01-2.3-car-wash.mp3",
+      "bytes": 228240,
+      "text": "Voici une vraie réponse de GPT-4o-mini à une question toute simple : « Je veux laver ma voiture. La station de lavage est à 50 mètres de chez moi. Dois-je y aller à pied ou en voiture ? » Regardez ses probabilités : « walking » — marcher — arrive directement en tête, tandis que « driving » — conduire — n'apparaît même pas dans le top cinq. Il recommande calmement de marcher pour prendre l'air, en ajoutant que vous n'aurez pas à vous soucier du stationnement — oubliant totalement que la voiture doit arriver jusqu'à la station de lavage. Un schéma familier — « 50 mètres, à pied ou en voiture ? » — a pris le dessus sur le simple bon sens.",
+      "sha256": "24af109f5644292dc40c6c0c854d30ea002cb0c9d2d88a25194d367e8dce487a"
+    },
+    {
+      "id": "ch01-2.3-bluff",
+      "beatId": "b3-fluency-vs-understanding",
+      "file": "ch01-2.3-bluff.mp3",
+      "bytes": 183312,
+      "text": "Demandons maintenant à ce même modèle d'expliquer la célèbre conférence d'Uppsala de 1978 du docteur Maren Solberg sur la « flottabilité harmonique » — une chercheuse et une conférence entièrement inventées. Sans la moindre hésitation, le même ton calme et académique se déploie, combinant « forces de flottabilité » et « oscillations harmoniques » directement à partir des mots de la question. Pourquoi ? Parce que les probabilités du mot suivant mesurent ce qui semble plausible dans le contexte — pas ce qui est réellement vrai dans le monde.",
+      "sha256": "1b3668091fe1b9f62a9db97159d44fcc2ca93780abf7788ec26cd12e3f46d8ae"
+    },
+    {
+      "id": "ch01-2.3-narrow-vs-agi",
+      "beatId": "b3-fluency-vs-understanding",
+      "file": "ch01-2.3-narrow-vs-agi.mp3",
+      "bytes": 205488,
+      "text": "Cela nous amène à l'une des distinctions les plus importantes en IA. Tout système d'IA réel aujourd'hui — moteurs d'échecs, filtres anti-spam, recherche photo, et même les LLM les plus avancés — est une IA étroite. Très performante à l'intérieur de ses schémas statistiques appris, et fragile dès que la réalité en sort. L'IA générale — ou AGI, une compréhension souple et réelle dans des mondes inconnus comme un humain — reste hypothétique. Vous avez maintenant la carte complète et vous savez comment chaque couche fonctionne à l'intérieur. Dans la Partie 3, mettons tout cela en pratique.",
+      "sha256": "031dcea2d1401ca2735eb061c06e2cccb0a13c1520f937f497ee455cfb905abc"
+    }
+  ]
+}

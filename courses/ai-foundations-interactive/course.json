@@ -1,0 +1,28 @@
+{
+  "id": "ai-foundations-interactive",
+  "status": "published",
+  "featured": true,
+  "badge": "Interactive course · EN/FR",
+  "title": "AI Foundations — Introduction to AI",
+  "subtitle": "Interactive Chapter 1 experience: what AI is and why rules break, the AI family from clues to autocomplete, and drawing the line.",
+  "teacher": "Fahim",
+  "level": "Beginner",
+  "hours": 0.4,
+  "prerequisites": [],
+  "outcomes": [
+    "Distinguish explicit rule-based software from learning systems and explain why brittle rules fail",
+    "Map the AI family: symbolic AI, machine learning, deep learning, and large language models",
+    "Identify real capabilities and limits of narrow AI systems versus human judgment"
+  ],
+  "modules": [
+    {
+      "id": "ch01-intro-ai",
+      "title": "01 · Introduction to AI",
+      "lessons": [
+        { "id": "p1-what-is-ai", "title": "What AI Is, and Why Rules Break", "minutes": 8, "file": "lessons/p0-starter.json" },
+        { "id": "p2-ai-family-and-llms", "title": "The AI Family: From Clues to Autocomplete", "minutes": 10, "file": "lessons/p0-starter.json" },
+        { "id": "p3-drawing-the-line", "title": "Drawing the Line", "minutes": 6, "file": "lessons/p0-starter.json" }
+      ]
+    }
+  ]
+}

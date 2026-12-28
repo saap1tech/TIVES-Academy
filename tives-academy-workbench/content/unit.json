@@ -1,0 +1,76 @@
+{
+  "unitId": "ai-foundations",
+  "title": "Tives Academy — AI Foundations",
+  "defaultLocale": "en",
+  "supportedLocales": ["en", "fr"],
+  "defaultChapter": "ch01-intro-ai",
+  "defaultPart": "p1-what-is-ai",
+  "chapters": [
+    {
+      "id": "ch01-intro-ai",
+      "order": 1,
+      "title": "Introduction to AI",
+      "description": "What artificial intelligence is, how rule-based systems differ from learning systems, and where AI appears in everyday tools.",
+      "parts": [
+        {
+          "id": "p1-what-is-ai",
+          "code": "1.1",
+          "title": "What AI Is, and Why Rules Break",
+          "estimatedMinutes": 8,
+          "locales": ["en", "fr"]
+        },
+        {
+          "id": "p2-ai-family-and-llms",
+          "code": "1.2",
+          "title": "The AI Family: From Clues to Autocomplete",
+          "estimatedMinutes": 10,
+          "locales": ["en", "fr"]
+        },
+        {
+          "id": "p3-drawing-the-line",
+          "code": "1.3",
+          "title": "Drawing the Line",
+          "estimatedMinutes": 6,
+          "locales": ["en", "fr"]
+        }
+      ]
+    },
+    {
+      "id": "ch02-how-machines-learn",
+      "order": 2,
+      "title": "How Does a Machine Learn?",
+      "description": "Data, features, training loops, error feedback, and generalization from examples.",
+      "parts": []
+    },
+    {
+      "id": "ch03-generative-ai",
+      "order": 3,
+      "title": "Generative AI",
+      "description": "How modern generative models predict tokens, synthesize text and media, and where their strengths and limits lie.",
+      "parts": []
+    },
+    {
+      "id": "ch04-prompt-engineering",
+      "order": 4,
+      "title": "Prompt Engineering",
+      "description": "Structuring context, constraints, examples, and iterative verification to get reliable outputs from language models.",
+      "parts": []
+    },
+    {
+      "id": "template",
+      "order": 0,
+      "title": "Starter Template",
+      "description": "Minimal 2-beat engine verification part demonstrating Gallery Minimal visuals, localized stage text, Aurora Rim waiting cue, and HostBridge completion.",
+      "template": true,
+      "parts": [
+        {
+          "id": "p0-starter",
+          "code": "0.0",
+          "title": "Engine Starter",
+          "estimatedMinutes": 1,
+          "locales": ["en", "fr"]
+        }
+      ]
+    }
+  ]
+}

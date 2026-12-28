@@ -1,0 +1,41 @@
+{
+  "id": "neural-networks-from-farms",
+  "status": "published",
+  "featured": true,
+  "badge": "New · Interactive course",
+  "title": "Neural Networks: From Farm Data to Hidden Space",
+  "subtitle": "Follow an animated farm-yield problem from a first straight-line rule to a network that can learn a more complex pattern.",
+  "teacher": "Fahim",
+  "level": "Beginner",
+  "hours": 0.6,
+  "prerequisites": [],
+  "outcomes": [
+    "Read a two-feature map and explain what a classifier learns from examples",
+    "Describe a perceptron as a weighted sum and a straight decision boundary",
+    "Explain why activation functions let a network represent curved or folded patterns",
+    "Connect training to reducing prediction error and check a learned pattern on new examples"
+  ],
+  "modules": [
+    {
+      "id": "rock-chapter-1",
+      "title": "01 · The problem",
+      "lessons": [
+        {"id": "rock-farm-problem", "title": "The farm-yield puzzle", "minutes": 10, "file": "lessons/rock-farm-problem.json"}
+      ]
+    },
+    {
+      "id": "rock-chapter-2",
+      "title": "02 · Inside a neural network",
+      "lessons": [
+        {"id": "rock-one-neuron", "title": "One neuron, one straight cut", "minutes": 12, "file": "lessons/rock-one-neuron.json"}
+      ]
+    },
+    {
+      "id": "rock-chapter-3",
+      "title": "03 · Hidden space and learning",
+      "lessons": [
+        {"id": "rock-hidden-space", "title": "Fold the map and learn", "minutes": 12, "file": "lessons/rock-hidden-space.json"}
+      ]
+    }
+  ]
+}

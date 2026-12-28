@@ -1,0 +1,115 @@
+{
+  "chapterId": "ch01-intro-ai",
+  "partId": "p2-ai-family-and-llms",
+  "locale": "en",
+  "source": "content/ch01-intro-ai/parts/p2-ai-family-and-llms.en.json",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+0%",
+  "updatedAt": "2026-12-20T11:08:05.422Z",
+  "cues": [
+    {
+      "id": "ch01-2.1-framing-symbolic",
+      "beatId": "b1-earning-the-map",
+      "file": "ch01-2.1-framing-symbolic.mp3",
+      "bytes": 164448,
+      "text": "People often use \"AI,\" \"Machine Learning,\" \"Deep Learning,\" \"Generative AI,\" and \"LLMs\" as if they meant the same thing. They don't, however. They are nested layers, separated by the answer to the question: how much does the human specify, and how much does the machine learn from data? On the widest ring sits Symbolic AI, like the Deep Blue chess computer. Humans write the exact rules and scoring formulas, and the machine searches through millions of moves.",
+      "sha256": "18ec09f6440046e6375499285e4da905b755271a7da228728abbe8343a5e21b2"
+    },
+    {
+      "id": "ch01-2.1-machine-learning",
+      "beatId": "b1-earning-the-map",
+      "file": "ch01-2.1-machine-learning.mp3",
+      "bytes": 244512,
+      "text": "One level deeper is Machine Learning, which is prime territory for the email spam filter. Instead of writing strict rules, a human chooses which clues to measure on each email: Do you know the sender? How many links are inside? Does it use words like \"FREE\" or \"parcel\"? Then you give the program millions of past emails already labeled real or spam. It counts how often each combination of clues turned out to be spam or real, building a statistical sense of the odds. Intuitively, \"FREE\" from a coworker is almost never spam, while \"Parcel\" from a stranger asking for your address is almost always spam. And concretely, that intuition we have turns into cold hard statistics on the machine's side.",
+      "sha256": "2e917af46d252b7423d94aa8b5cd0e640cc1257ff83111532be5d70e0546de80"
+    },
+    {
+      "id": "ch01-2.1-deep-learning",
+      "beatId": "b1-earning-the-map",
+      "file": "ch01-2.1-deep-learning.mp3",
+      "bytes": 275472,
+      "text": "If you try that on an image, however, like reading a handwritten seven, or searching your phone photos for \"dog\", it breaks down. All the computer sees is a grid of pixel brightness numbers. There are no ready-made clues, and no one can design a formula for a clue like \"a dog's ear in dim light\". Deep Learning solves this by stacking many simple layers directly on top of the raw data. Early layers detect tiny lines and edges. Middle layers combine them into curves and shapes. Final layers put those pieces together to decide: \"seven\" or \"dog.\" That stack of layers is why we call it \"deep\". In a sense, Deep Learning is Machine Learning, but the machine learns its own clues as well as learning how to interpret those clues. Once again, this is completely rooted in mathematics and statistics.",
+      "sha256": "6d5f07ef0101dc5894a8959b1ee10b8abfb1660ce5aace1d31e827cf272c20e3"
+    },
+    {
+      "id": "ch01-2.1-genai-llms",
+      "beatId": "b1-earning-the-map",
+      "file": "ch01-2.1-genai-llms.mp3",
+      "bytes": 263808,
+      "text": "Everything we discussed so far outputs a label, spam, seven, or dog. The last tier, Generative AI, uses Deep Learning not to label existing things, but to create new ones. Two main families lead this field. Diffusion models create images and video by starting from pure random noise and predicting what a clearer version of the picture looks like based on the description, creating a finished picture after a few steps from just the description. Autoregressive models build output one piece at a time. They use everything written so far to predict what comes next, add it on, then repeat. When an autoregressive model is trained on vast amounts of text to predict the next word, it is a Large Language Model—an LLM—the engine behind tools like ChatGPT.",
+      "sha256": "8daa6528864dc6fffc6799ce5fe9ac755d65f52b336d7bb649690bb2eecf9020"
+    },
+    {
+      "id": "ch01-2.1-autocomplete-segue",
+      "beatId": "b1-earning-the-map",
+      "file": "ch01-2.1-autocomplete-segue.mp3",
+      "bytes": 137376,
+      "text": "But hold on a second, predicting the next word one step at a time? That sounds an awful lot like your phone's autocomplete. You must've once tried to tap the middle suggestion repeatedly, and watched it quickly turn into nonsense. So how can an LLM play the exact same next-word game and write essays or hold clear conversations? The short answer is size—and you can watch fluency appear as we increase the scale.",
+      "sha256": "f5528a7e89094261968e106bd1bebe8201dcb3a3ffcdf1a4a47a31d9e79b1234"
+    },
+    {
+      "id": "ch01-2.2-setup",
+      "beatId": "b2-scaling-autocomplete",
+      "file": "ch01-2.2-setup.mp3",
+      "bytes": 134928,
+      "text": "We'll utilize this prompt: \"The neighborhood swimming pool had been drained for repairs all summer, so when Leo leaned over the edge and looked down into the deep end...\" Beside the cursor, you can see the model's real ranked list of candidate next tokens and their probabilities: rank, pick, append, repeat. We will run the exact same loop across three model sizes, changing only scale.",
+      "sha256": "7487bcbf10f5d199fdd48c5da9ed2731bf996c5db67fe217a01d849568da02d9"
+    },
+    {
+      "id": "ch01-2.2-small",
+      "beatId": "b2-scaling-autocomplete",
+      "file": "ch01-2.2-small.mp3",
+      "bytes": 127584,
+      "text": "First, a small model. Watch its probability list pick \"fish,\" \"swimming,\" \"murky,\" and \"water.\" Every pair of neighboring words sounds smooth on its own—because \"swimming pool\" and \"deep end\" strongly suggest water. Because it only tracks short patterns, the small model does not have the statistical complexity to realize the pool was drained all summer.",
+      "sha256": "c0f529a3dbb04cb241bc2f8c6c6b9da629f15cd15846141574d180277fcdf74f"
+    },
+    {
+      "id": "ch01-2.2-medium",
+      "beatId": "b2-scaling-autocomplete",
+      "file": "ch01-2.2-medium.mp3",
+      "bytes": 101808,
+      "text": "Now move up to a medium sized model. It uses the exact same token-picking engine. This time, it drops the fish and notices neglect: \"a thick layer of green algae.\" Even so, subtle signs of water still slip in: \"floating debris,\" and \"the bottom was completely obscured.\"",
+      "sha256": "df3c6030091ae4c8b2dc2a30495fc345374ae21c727ea6d0e43485df4eed7213"
+    },
+    {
+      "id": "ch01-2.2-large",
+      "beatId": "b2-scaling-autocomplete",
+      "file": "ch01-2.2-large.mp3",
+      "bytes": 138528,
+      "text": "Now jump to a large model. Watch the exact same probability list pick \"vast,\" \"empty,\" \"concrete,\" and \"basin\"—clearly describing the missing water, cracked concrete, and scattered leaves. Nothing changed in the method; nobody added a separate thinking module. It is still predicting one likely next token at a time—just tracking much longer context through far richer statistical patterns.",
+      "sha256": "d871b8913d602cc2c85870aa2482dd1d375ffa5cd8bcd4396f3c54bb17a3b84b"
+    },
+    {
+      "id": "ch01-2.2-handoff",
+      "beatId": "b2-scaling-autocomplete",
+      "file": "ch01-2.2-handoff.mp3",
+      "bytes": 56880,
+      "text": "When a large model writes that clearly, it feels like it truly understands the scene. But does it? Let's test a real mainstream LLM and watch where fluency breaks.",
+      "sha256": "f691610c9bc5287f4b517c0fb7a8750d0584b720269cb457b76b7fe5f128f780"
+    },
+    {
+      "id": "ch01-2.3-car-wash",
+      "beatId": "b3-fluency-vs-understanding",
+      "file": "ch01-2.3-car-wash.mp3",
+      "bytes": 193104,
+      "text": "Here is a real answer from GPT-4o-mini to a simple everyday question: \"I want to wash my car. The car wash is 50 meters away from my house. Should I walk or drive?\" Look at its probabilities: \"walking\" jumps straight to the top, while \"driving\" does not even appear in the top five. It smoothly recommends walking for fresh air, and adds that you \"won't have to worry about parking\"—completely missing the fact that the car has to get to the car wash. A familiar pattern—\"50 meters away, walk or drive?\"—overrode simple common sense.",
+      "sha256": "64a70872c3d35d587b9ec3b87555d2186b6c9ed3496edcf764529083ee96392e"
+    },
+    {
+      "id": "ch01-2.3-bluff",
+      "beatId": "b3-fluency-vs-understanding",
+      "file": "ch01-2.3-bluff.mp3",
+      "bytes": 160848,
+      "text": "Now ask that exact same model to explain Dr. Maren Solberg's famous 1978 Uppsala lecture on \"Harmonic Buoyancy\"—a scholar and lecture we completely invented. Without any hesitation, the exact same calm, textbook tone rolls out, combining \"buoyancy forces\" and \"harmonic oscillations\" straight from the prompt words. Why? Because next-token probabilities measure what sounds likely in context—not what is actually true in the real world.",
+      "sha256": "6c2f7adf044710664f5bb624de69edc23c9e61a1f72ef336ad56824d54540e6b"
+    },
+    {
+      "id": "ch01-2.3-narrow-vs-agi",
+      "beatId": "b3-fluency-vs-understanding",
+      "file": "ch01-2.3-narrow-vs-agi.mp3",
+      "bytes": 195264,
+      "text": "That brings us to one of the most important ideas in AI. Every real AI system today—chess engines, spam filters, photo search, and even the most advanced LLMs—is Narrow AI. It is highly capable inside its learned statistical patterns, and fragile the moment reality steps outside them. General AI—or AGI, meaning flexible, real understanding across unfamiliar worlds like a human—remains hypothetical. Now you have the full map and know how every layer works inside. In Part 3, let's put it to work.",
+      "sha256": "3b4e1802d366146de4814fd865dd1571abc164b329312ac8a9400416a9187a0d"
+    }
+  ]
+}

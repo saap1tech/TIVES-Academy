@@ -4,3 +4,5 @@ __pycache__/
 .DS_Store
 .venv-tives/
 dist/
+/board/Tives.Board/bin/
+/board/Tives.Board/obj/

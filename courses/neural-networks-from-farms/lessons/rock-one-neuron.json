@@ -1,0 +1,88 @@
+{
+  "id": "rock-one-neuron",
+  "title": "One neuron, one straight cut",
+  "language": "en",
+  "objectives": [
+    "Interpret inputs, weights and bias in a perceptron",
+    "Explain a threshold decision as a straight boundary",
+    "Recognize a pattern a single perceptron cannot separate"
+  ],
+  "segments": [
+    {
+      "id": "s1",
+      "say": "A neuron starts with the two clues: temperature and rainfall. [#inputs] It multiplies each clue by a weight, adds a bias, then turns that score into an output.",
+      "board": [
+        {"op": "erase", "target": "all"},
+        {"op": "write", "id": "neuron-title", "at": "#inputs", "text": "Inside one neuron", "x": 170, "y": 150, "size": 48, "color": "teal"},
+        {"op": "write", "id": "input-temp", "text": "Temperature", "x": 200, "y": 330, "size": 38},
+        {"op": "write", "id": "input-rain", "text": "Rainfall", "x": 200, "y": 450, "size": 38},
+        {"op": "arrow", "id": "weight-temp", "from": [440, 335], "to": [680, 385], "color": "teal"},
+        {"op": "arrow", "id": "weight-rain", "from": [440, 455], "to": [680, 405], "color": "teal"},
+        {"op": "circle", "id": "neuron", "x": 740, "y": 395, "r": 62, "color": "amber"},
+        {"op": "arrow", "id": "neuron-output", "from": [810, 395], "to": [1080, 395]},
+        {"op": "write", "id": "output-label", "text": "Good or Poor", "x": 1100, "y": 410, "size": 36}
+      ]
+    },
+    {
+      "id": "s2",
+      "say": "Here is the score: [#sum] z equals the temperature weight times temperature, plus the rainfall weight times rainfall, plus a bias. The weights say which clues matter and how strongly.",
+      "board": [
+        {"op": "write", "id": "weighted-sum", "at": "#sum", "text": "z = w₁T + w₂R + b", "x": 230, "y": 270, "size": 54, "color": "teal"},
+        {"op": "write", "id": "weights-note", "text": "weights · importance and direction", "x": 260, "y": 390, "size": 31},
+        {"op": "write", "id": "bias-note", "text": "bias · shifts the decision", "x": 260, "y": 465, "size": 31, "color": "amber"},
+        {"op": "ring", "id": "bias-ring", "target": "bias-note", "color": "amber"}
+      ]
+    },
+    {
+      "id": "s3",
+      "say": "The neuron makes a threshold decision. [#threshold] If its score is above zero, it predicts one class; otherwise, it predicts the other. On a two-feature map, that threshold becomes a straight line.",
+      "board": [
+        {"op": "erase", "target": "all"},
+        {"op": "write", "id": "threshold-rule", "at": "#threshold", "text": "z > 0  →  Good", "x": 250, "y": 250, "size": 52, "color": "teal"},
+        {"op": "write", "id": "threshold-other", "text": "z ≤ 0  →  Poor", "x": 250, "y": 340, "size": 52, "color": "coral"},
+        {"op": "axes", "id": "neuron-axes", "x": 760, "y": 190, "w": 570, "h": 430, "xr": [-1, 2], "yr": [-1, 2], "xlabel": "input 1", "ylabel": "input 2"},
+        {"op": "line", "id": "neuron-cut", "from": [760, 620], "to": [1330, 190], "color": "amber"},
+        {"op": "write", "id": "straight-boundary", "text": "one straight cut", "x": 900, "y": 690, "size": 32}
+      ]
+    },
+    {
+      "id": "s4",
+      "say": "Move the line through this four-example toy pattern. [#try] Can one straight boundary separate the two labels? Try to get every point onto the correct side, then compare what the line can and cannot do.",
+      "board": [
+        {"op": "erase", "target": "all"},
+        {"op": "axes", "id": "toy-axes", "at": "#try", "x": 220, "y": 180, "w": 760, "h": 500, "xr": [-0.5, 1.5], "yr": [-0.5, 1.5], "xlabel": "temperature clue", "ylabel": "rainfall clue"},
+        {"op": "plot", "id": "toy-good", "axes": "toy-axes", "segments": [[[1, 0], [0, 1]]], "style": "dots", "color": "teal"},
+        {"op": "plot", "id": "toy-poor", "axes": "toy-axes", "segments": [[[0, 0], [1, 1]]], "style": "dots", "color": "coral"},
+        {"op": "write", "id": "toy-note", "text": "toy pattern · alternate labels", "x": 300, "y": 750, "size": 31, "color": "muted"},
+        {"op": "widget", "id": "perceptron-widget", "kind": "perceptron-playground", "props": {"axes": "toy-axes", "ones": [[1, 0], [0, 1]], "zeros": [[0, 0], [1, 1]]}}
+      ],
+      "check": "c1"
+    },
+    {
+      "id": "s5",
+      "say": "This is the straight-line ceiling: some useful patterns cannot be separated by one neuron. [#next] A network adds hidden neurons, but something else must let their combined map bend.",
+      "board": [
+        {"op": "write", "id": "ceiling-note", "at": "#next", "text": "one neuron → one straight cut", "x": 200, "y": 820, "size": 36, "color": "amber"},
+        {"op": "write", "id": "network-tease", "text": "Next: hidden layers + activation", "x": 830, "y": 820, "size": 32, "color": "teal"}
+      ],
+      "keep": ["toy-axes", "toy-good", "toy-poor", "toy-note", "perceptron-widget"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "type": "mcq",
+      "prompt": "What can one perceptron draw as its decision boundary in a two-feature map?",
+      "options": ["One straight line", "Any closed curve", "A separate rule for every point"],
+      "answer": 0,
+      "feedback": ["Correct: a weighted sum and threshold make a straight boundary.", "A single threshold cannot draw an arbitrary closed curve.", "The perceptron shares one rule across the map."]
+    }
+  ],
+  "socratic": {
+    "opening": "Which side of the line would you expect a new example to land on?",
+    "misconceptions": [
+      {"pattern": "(?i)more neurons|more layers", "probe": "If every layer only makes straight transformations, what new shape can the network create?"},
+      {"pattern": "(?i)bias.*weight|weight.*bias", "probe": "Which term changes the line's tilt, and which shifts its position?"}
+    ]
+  }
+}

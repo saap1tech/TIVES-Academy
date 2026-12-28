@@ -28,9 +28,9 @@ const guides=new Map(labs.map(l=>[l.id,new Socratic(l.id)]))
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const welcome='Where would you like to experiment?'
 let space='home',room=null,home=null,lab=null,instrument=null,guide=null
-let notes=migrateRuns(storage.read('runs',[])),gemini=false,spoken=storage.read('spoken',false)
+let notes=migrateRuns(storage.read('runs',[])),spoken=storage.read('spoken',false)
 let messages=[{role:'guide',text:welcome}],threads=new Map(),lastQuestion=welcome
-let voice='IDLE',recognition=null,busy=false,requestId=0,request=null,modal=''
+let voice='IDLE',recognition=null,modal=''
 let sheet='',predictionDraft=[],probe=null,analysisMode='',markers=[],drag=null
 let last=performance.now(),paintAge=0,observedAt=0,observedRun=0,clipboardKey=''
 let skipDone=null,skipDeadline=0
@@ -65,18 +65,42 @@ function setVoice(mode) {
   displayState(mode)
   updateBraceletPreview()
   room?.voice(mode);home?.voice(mode)
-  $('guide-state').textContent={LISTEN:'Listening',THINK:'Thinking',TALK:'Speaking'}[mode]||(gemini?'Gemini':'Built-in tutor')
+  $('guide-state').textContent={LISTEN:'Listening',THINK:'Thinking',TALK:'Speaking'}[mode]||'Built-in tutor'
 }
 function soundUI() {$('sound').setAttribute('aria-pressed',String(spoken))}
-function say(text) {
-  if(!spoken||!window.speechSynthesis) return
-  speechSynthesis.cancel()
-  const u=new SpeechSynthesisUtterance(text),id=requestId
-  u.rate=1
-  u.onstart=()=>{if(id===requestId) setVoice('TALK')}
-  u.onboundary=()=>{if(id===requestId) {room?.beat();home?.beat()}}
-  u.onend=u.onerror=()=>{if(id===requestId) setVoice('IDLE')}
-  speechSynthesis.speak(u)
+let narration=null
+function stopNarration() {
+  narration?.abort()
+  narration=null
+}
+async function say(text) {
+  stopNarration()
+  if(!spoken)return
+  const controller=new AbortController()
+  narration=controller
+  let audio,url
+  try{
+    const response=await fetch('/api/tts',{method:'POST',signal:controller.signal,
+      headers:{'Content-Type':'application/json'},body:JSON.stringify({text,voice:'narrator'})})
+    if(!response.ok)throw Error('Voice unavailable')
+    const clip=await response.blob()
+    if(controller.signal.aborted)return
+    url=URL.createObjectURL(clip)
+    audio=new Audio(url)
+    controller.signal.addEventListener('abort',()=>audio.pause(),{once:true})
+    audio.onplaying=()=>{setVoice('TALK');room?.beat();home?.beat()}
+    await audio.play()
+    await new Promise(resolve=>{
+      audio.onended=audio.onerror=resolve
+      controller.signal.addEventListener('abort',resolve,{once:true})
+      if(controller.signal.aborted||audio.ended)resolve()
+    })
+  }catch{
+    if(!controller.signal.aborted)$('voice-info').textContent='Local voice unavailable'
+  }finally{
+    if(url)URL.revokeObjectURL(url)
+    if(narration===controller){narration=null;setVoice('IDLE')}
+  }
 }
 function stopListen() {
   if(recognition) {
@@ -85,11 +109,8 @@ function stopListen() {
   $('talk').lastElementChild.textContent='Use microphone'
 }
 function cancel() {
-  ++requestId
-  request?.abort();busy=false
-  $('talkform').lastElementChild.disabled=false
   stopListen()
-  window.speechSynthesis?.cancel()
+  stopNarration()
   setVoice('IDLE')
 }
 function renderChat() {
@@ -599,55 +620,32 @@ function loop(now) {
 }
 requestAnimationFrame(loop)
 
-function shortAnswer(value) {
-  const s=String(value||'').trim()
-  const question=(s.match(/[^.?!]*\?/g)||[]).at(-1)?.trim()
-  const concise=question?.split(/\s+/).length<=12
-  return concise?question:''
-}
 async function ask(input) {
   const question=String(input||'').trim().slice(0,900)
-  if(!question||busy||protocol.quiet) return
+  if(!question||protocol.quiet) return
   const target=labs.find(l=>question.toLowerCase().includes(l.id)||question.toLowerCase().includes(l.name.toLowerCase()))
   if(target&&/\b(?:go|take me|visit|open)\b/i.test(question)) {go(target.id);return}
-  stopListen();window.speechSynthesis?.cancel()
+  stopListen();stopNarration()
   messages.push({role:'user',text:question});renderChat();$('message').value=''
   const next=instrument?.checklist().find(c=>!c.done)?.text
   const result=guide?.reply(question,instrument.run,instrument.previous,next)??{answer:welcome,local:true}
   if(result.judgment==='supports') room?.react(guide.attempts>1?'Celebrate':'Nod')
   if(result.judgment==='contradicts') room?.react('Shake')
-  if(!gemini||result.local||!guide) {setVoice('IDLE');line(result.answer);return}
-  busy=true;setVoice('THINK')
-  $('talkform').lastElementChild.disabled=true
-  const token=++requestId
-  request=new AbortController()
-  let answer=result.answer
-  const payload={question,...guide.send(instrument.run,instrument.previous),protocolDeviations:protocol.deviations,history:messages.slice(-6,-1).map(m=>({...m,text:m.text.slice(0,400)}))}
-  try {
-    const response=await fetch('/api/guide',{method:'POST',signal:request.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-    if(!response.ok) throw Error('provider')
-    const data=await response.json()
-    answer=shortAnswer(data.answer)||answer
-  } catch {
-    if(token===requestId) $('voice-info').textContent='Using built-in tutor'
-  } finally {
-    if(token===requestId) {
-      busy=false;$('talkform').lastElementChild.disabled=false
-      setVoice('IDLE');line(answer)
-    }
-  }
+  setVoice('IDLE');line(result.answer)
 }
 $('talkform').onsubmit=e=>{e.preventDefault();void ask($('message').value)}
 $('hint').onclick=()=>ask('Give me a hint')
 $('next').onclick=()=>ask('Next question')
 $('tell').onclick=()=>ask('Tell me the answer')
 function microphone() {
-  if(busy) return
   if(recognition) {stopListen();setVoice('IDLE');return}
   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
   if(!Recognition) {$('voice-info').textContent='Type to talk with Fahim';$('message').focus();return}
-  window.speechSynthesis?.cancel()
-  const r=recognition=new Recognition()
+  stopNarration()
+  const r=new Recognition()
+  if(!('processLocally' in r)){$('voice-info').textContent='Type to talk with Fahim';$('message').focus();return}
+  r.processLocally=true
+  recognition=r
   r.lang=navigator.language||'en-US';r.interimResults=false
   r.onresult=e=>{
     const text=e.results[0][0].transcript
@@ -665,7 +663,7 @@ $('talk').onclick=microphone
 $('sound').onclick=()=>{
   spoken=!spoken;storage.write('spoken',spoken);soundUI()
   if(spoken) say(lastQuestion)
-  else {window.speechSynthesis?.cancel();setVoice('IDLE')}
+  else {stopNarration();setVoice('IDLE')}
 }
 function updateCount() {$('count').textContent=notes.length}
 $('save').onclick=()=>{
@@ -761,7 +759,6 @@ device.onSlide=gesture=>{
 }
 updateCount();renderChat();soundUI();setVoice('IDLE');displayLicence(Object.keys(protocol.licences).at(-1)?.toUpperCase()??'')
 if(notes.length) storage.write('runs',notes)
-fetch('/api/status').then(r=>r.json()).then(v=>{gemini=Boolean(v.gemini);if(voice==='IDLE')setVoice('IDLE')}).catch(()=>{})
 if(welcomeMode){
   route('home')
   $('home').setAttribute('aria-label','TIVES Academy welcome')

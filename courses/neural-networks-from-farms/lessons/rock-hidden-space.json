@@ -1,0 +1,99 @@
+{
+  "id": "rock-hidden-space",
+  "title": "Fold the map and learn",
+  "language": "en",
+  "objectives": [
+    "Describe a hidden layer as a new representation of the inputs",
+    "Compare Linear, ReLU and tanh activation functions",
+    "Explain how training reduces error and why new examples matter"
+  ],
+  "segments": [
+    {
+      "id": "s1",
+      "say": "A hidden layer gives each farm new coordinates. [#space] Two hidden neurons compute two scores, and those scores become a new map called hidden space. The output neuron can then draw a straight cut on that transformed map.",
+      "board": [
+        {"op": "erase", "target": "all"},
+        {"op": "write", "id": "input-space-title", "at": "#space", "text": "Temperature × Rainfall", "x": 150, "y": 220, "size": 38},
+        {"op": "graph", "id": "hidden-network", "nodes": [{"id": "i1", "x": 280, "y": 390, "label": "T"}, {"id": "i2", "x": 280, "y": 560, "label": "R"}, {"id": "h1", "x": 700, "y": 350, "label": "h₁"}, {"id": "h2", "x": 700, "y": 580, "label": "h₂"}, {"id": "out", "x": 1120, "y": 465, "label": "Good / Poor"}], "edges": [["i1", "h1"], ["i1", "h2"], ["i2", "h1"], ["i2", "h2"], ["h1", "out"], ["h2", "out"]], "color": "teal"},
+        {"op": "write", "id": "hidden-space-label", "text": "hidden space", "x": 620, "y": 730, "size": 36, "color": "amber"},
+        {"op": "arrow", "id": "space-map-arrow", "from": [425, 265], "to": [640, 265], "color": "amber"}
+      ]
+    },
+    {
+      "id": "s2",
+      "say": "If those hidden neurons only pass straight values through, stacking them still produces a straight transformation. [#linear] The extra layer has not solved the pocket problem yet. We need a step that reshapes each hidden score.",
+      "board": [
+        {"op": "write", "id": "linear-only", "at": "#linear", "text": "Linear → Linear → Linear", "x": 240, "y": 300, "size": 48},
+        {"op": "arrow", "id": "linear-arrow", "from": [410, 385], "to": [1120, 385]},
+        {"op": "write", "id": "still-line", "text": "still one straight cut", "x": 430, "y": 490, "size": 42, "color": "coral"},
+        {"op": "ring", "id": "still-line-ring", "target": "still-line", "color": "coral"},
+        {"op": "write", "id": "need-activation", "text": "add an activation function", "x": 440, "y": 600, "size": 38, "color": "teal"}
+      ]
+    },
+    {
+      "id": "s3",
+      "say": "Try the three activation rules. [#functions] Linear leaves the input unchanged. ReLU flattens negative values at zero; tanh bends smoothly and keeps outputs between minus one and one. Move the probe and switch functions to compare their shapes.",
+      "board": [
+        {"op": "erase", "target": "all"},
+        {"op": "axes", "id": "activation-axes", "at": "#functions", "x": 210, "y": 170, "w": 820, "h": 510, "xr": [-3, 3], "yr": [-3, 3], "xlabel": "input x", "ylabel": "output f(x)"},
+        {"op": "line", "id": "linear-reference", "from": [210, 680], "to": [1030, 170], "color": "muted"},
+        {"op": "write", "id": "activation-label", "text": "Choose a function and move x", "x": 280, "y": 760, "size": 34, "color": "teal"},
+        {"op": "widget", "id": "activation-widget", "kind": "activation-lab", "props": {"axes": "activation-axes", "activation": "relu", "x": -1.5}}
+      ]
+    },
+    {
+      "id": "s4",
+      "say": "Now each activation can crease or bend the map before the output neuron makes its cut. [#fold] With several hidden units, different pieces of the map can line up in a simpler hidden space, so the final boundary can solve a pattern one line could not.",
+      "board": [
+        {"op": "erase", "target": "all"},
+        {"op": "write", "id": "fold-title", "at": "#fold", "text": "fold the map", "x": 230, "y": 220, "size": 48, "color": "amber"},
+        {"op": "axes", "id": "fold-axes", "x": 260, "y": 300, "w": 780, "h": 390, "xr": [0, 10], "yr": [0, 10], "xlabel": "input feature 1", "ylabel": "input feature 2"},
+        {"op": "plot", "id": "fold-poor", "axes": "fold-axes", "segments": [[[1, 2], [2, 8], [8, 8], [9, 2], [2, 1], [8, 1]]], "style": "dots", "color": "coral"},
+        {"op": "plot", "id": "fold-good", "axes": "fold-axes", "segments": [[[4, 5], [5, 6], [6, 5], [5, 4]]], "style": "dots", "color": "teal"},
+        {"op": "write", "id": "fold-sequence", "text": "input  →  hidden representation  →  output", "x": 250, "y": 770, "size": 34}
+      ]
+    },
+    {
+      "id": "s5",
+      "say": "Training can find useful weights instead of asking us to drag every line. [#learn] The model measures its prediction error, then nudges its weights to reduce that error. We still check the result on examples it did not train on.",
+      "board": [
+        {"op": "erase", "target": "all"},
+        {"op": "write", "id": "training-title", "at": "#learn", "text": "How learning moves", "x": 190, "y": 170, "size": 48, "color": "teal"},
+        {"op": "write", "id": "step-data", "text": "examples", "x": 180, "y": 390, "size": 38},
+        {"op": "arrow", "id": "step-a", "from": [390, 400], "to": [520, 400], "color": "teal"},
+        {"op": "write", "id": "step-prediction", "text": "prediction", "x": 540, "y": 390, "size": 38},
+        {"op": "arrow", "id": "step-b", "from": [735, 400], "to": [870, 400], "color": "teal"},
+        {"op": "write", "id": "step-error", "text": "error", "x": 900, "y": 390, "size": 38, "color": "coral"},
+        {"op": "arrow", "id": "step-c", "from": [1010, 470], "to": [660, 610], "color": "amber"},
+        {"op": "write", "id": "step-update", "text": "update weights · repeat", "x": 440, "y": 680, "size": 36, "color": "amber"},
+        {"op": "write", "id": "test-note", "text": "then check new examples", "x": 900, "y": 730, "size": 31, "color": "teal"}
+      ]
+    },
+    {
+      "id": "s6",
+      "say": "Let's make the whole idea stick. [#check] Which part allows a network to bend or fold its representation instead of staying one big straight transformation?",
+      "board": [
+        {"op": "write", "id": "wrap-prompt", "at": "#check", "text": "What makes the hidden representation bend?", "x": 210, "y": 820, "size": 36, "color": "amber"}
+      ],
+      "check": "c1",
+      "keep": ["training-title", "step-data", "step-a", "step-prediction", "step-b", "step-error", "step-c", "step-update", "test-note"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "type": "mcq",
+      "prompt": "What lets hidden layers create a non-linear representation?",
+      "options": ["An activation function such as ReLU or tanh", "Adding more linear layers only", "Removing the training examples"],
+      "answer": 0,
+      "feedback": ["Correct: activations reshape hidden scores between layers.", "Linear layers composed together still make a linear transformation.", "Training examples guide the model; removing them does not add non-linearity."]
+    }
+  ],
+  "socratic": {
+    "opening": "Which activation shape did you notice around zero?",
+    "misconceptions": [
+      {"pattern": "(?i)more layers|more neurons", "probe": "What happens if every added layer remains Linear?"},
+      {"pattern": "(?i)test.*train|training.*test", "probe": "Why should we keep some examples aside until after the model learns?"}
+    ]
+  }
+}

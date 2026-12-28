@@ -40,6 +40,11 @@ export class Fahim {
   private aimAxis=new T.Vector3()
   private aimRotation=new T.Quaternion()
   private rollRotation=new T.Quaternion()
+  private headObj:T.Object3D|undefined
+  private headRestScale=new T.Vector3(1,1,1)
+  private speechEnergy=0
+  private targetEnergy=0
+  private speakPhase=0
   constructor(asset:GLTF, public reduced:boolean) {
     const model=asset.scene.clone(true)
     const b=new T.Box3().setFromObject(model)
@@ -62,6 +67,8 @@ export class Fahim {
     this.neck=model.getObjectByName('Neck_pivot')??model.getObjectByName('Neck pivot')
     this.arm=model.getObjectByName('Wave_pivot')??model.getObjectByName('Wave pivot')
     this.otherArm=model.getObjectByName('Hip_arm_pivot')??model.getObjectByName('Hip arm pivot')
+    this.headObj=model.getObjectByName('Head')
+    if(this.headObj)this.headRestScale.copy(this.headObj.scale)
     if(this.arm)this.rightHand=rigHand(this.arm,true)
     if(this.otherArm)this.leftHand=rigHand(this.otherArm,false)
     if(this.arm && this.rightHand) {
@@ -101,6 +108,9 @@ export class Fahim {
     this.point=target
   }
   beat() {this.syllable=1}
+  setSpeech(energy:number) {
+    this.targetEnergy=limit(energy, 0, 1)
+  }
   head() {
     return this.neck?.getWorldPosition(new T.Vector3()).add(new T.Vector3(0,.57,0))
       ??this.root.position.clone().add(new T.Vector3(0,1.28,0))
@@ -138,15 +148,29 @@ export class Fahim {
     }
 
     const aim=note?this.clipboard.getWorldPosition(new T.Vector3()):this.point??target
+    this.speechEnergy+=(this.targetEnergy-this.speechEnergy)*(1-Math.exp(-dt*16))
+    if(this.speechEnergy>0.04)this.speakPhase+=dt*(6.5+this.speechEnergy*5.0)
     if(this.neck?.parent) {
       const direction=this.neck.parent.worldToLocal(aim.clone()).sub(this.neck.position)
-      const yaw=limit(normalAngle(Math.atan2(direction.x,direction.z)),-.55,.55)
-      const pitch=limit(-Math.atan2(direction.y,Math.hypot(direction.x,direction.z)),-.26,.26)
-      this.gaze.set(pitch-this.syllable*.045+(watching?.09:0),yaw,listening?.13:0,'YXZ')
+      const talkYaw=!this.reduced&&this.speechEnergy>0.04?Math.sin(this.speakPhase*0.65)*0.11*this.speechEnergy:0
+      const talkPitch=!this.reduced&&this.speechEnergy>0.04?Math.sin(this.speakPhase*1.3)*0.09*this.speechEnergy:0
+      const talkRoll=!this.reduced&&this.speechEnergy>0.04?Math.cos(this.speakPhase*0.85)*0.08*this.speechEnergy:0
+      const yaw=limit(normalAngle(Math.atan2(direction.x,direction.z))+talkYaw,-.55,.55)
+      const pitch=limit(-Math.atan2(direction.y,Math.hypot(direction.x,direction.z))+talkPitch,-.30,.30)
+      this.gaze.set(pitch-this.syllable*.075+(watching?.09:0),yaw,(listening?.14:0)+talkRoll,'YXZ')
       const animated=!this.reduced&&this.clips.get(action)?.getClip().tracks.some(t=>t.name.startsWith(this.neck!.name+'.'))
       const desired=(animated?this.neck.quaternion:this.neckRest).clone().multiply(new T.Quaternion().setFromEuler(this.gaze))
       this.neckPose.slerp(desired,1-Math.exp(-dt*11))
       this.neck.quaternion.copy(this.neckPose)
+    }
+    if(this.headObj&&!this.reduced) {
+      // Subtle expressive squash-and-stretch on the head synced to voice cadence (no glued-on mouth)
+      const pulse=this.speechEnergy*0.032*Math.sin(this.speakPhase*1.5)
+      this.headObj.scale.set(
+        this.headRestScale.x*(1-pulse*0.45),
+        this.headRestScale.y*(1+pulse),
+        this.headRestScale.z*(1-pulse*0.35)
+      )
     }
     if(this.arm?.parent && this.point) {
       const desired=this.arm.parent.worldToLocal(this.point.clone()).sub(this.arm.position).normalize()

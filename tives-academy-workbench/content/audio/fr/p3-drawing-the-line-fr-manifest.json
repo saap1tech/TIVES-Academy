@@ -1,0 +1,43 @@
+{
+  "chapterId": "ch01-intro-ai",
+  "partId": "p3-drawing-the-line",
+  "locale": "fr",
+  "source": "content/ch01-intro-ai/parts/p3-drawing-the-line.fr.json",
+  "voice": "fr-FR-HenriNeural",
+  "rate": "+0%",
+  "updatedAt": "2026-12-20T11:11:11.420Z",
+  "cues": [
+    {
+      "id": "ch01-3.1-setup",
+      "beatId": "b1-ai-or-not",
+      "file": "ch01-3.1-setup.mp3",
+      "bytes": 115200,
+      "text": "Au début de ce chapitre, nous avons classé des outils à l'instinct. Vous avez maintenant la carte complète — du Logiciel ordinaire et de l'IA symbolique jusqu'au Machine Learning, au Deep Learning et à l'IA générative. Placez chacun de ces systèmes du quotidien dans la bonne zone selon son fonctionnement interne, pas selon son apparence intelligente.",
+      "sha256": "5425b871c6da5e21f632e81b8959760ac815554c101fef7ebcf5a4e172f93e7f"
+    },
+    {
+      "id": "ch01-3.1-curveball-landing",
+      "beatId": "b1-ai-or-not",
+      "file": "ch01-3.1-curveball-landing.mp3",
+      "bytes": 113040,
+      "text": "Cette dernière carte — le GPS avec trafic en direct — est la leçon la plus utile de tout le chapitre. Les vrais produits combinent souvent ingénierie classique et apprentissage automatique, et un logiciel sans IA peut être tout aussi efficace qu'une IA. L'utilité seule ne fait pas l'IA : c'est le mécanisme qui tourne à l'intérieur qui décide.",
+      "sha256": "46c9b2174b818952da704b9211ab22d62a9238d074c5f88f32842db8a7d92a57"
+    },
+    {
+      "id": "ch01-3.1-chapter-close",
+      "beatId": "b1-ai-or-not",
+      "file": "ch01-3.1-chapter-close.mp3",
+      "bytes": 65232,
+      "text": "Désormais, chaque fois que quelqu'un colle l'étiquette « IA » sur un produit ou un titre d'article, vous avez les clés pour voir au-delà du battage — et demander comment cela fonctionne vraiment à l'intérieur.",
+      "sha256": "07f7a6a5869eff9e066687347da3272753a3b464161a11da5d518244a238aed2"
+    },
+    {
+      "id": "ch01-3.2-recap-placeholder",
+      "beatId": "b2-recap",
+      "file": "ch01-3.2-recap-placeholder.mp3",
+      "bytes": 31248,
+      "text": "Ignoré volontairement — le Chapitre 01 se termine sur l'atelier du Temps 3.1.",
+      "sha256": "e006742edd5a684adff7493ee47b88e57a69ee2d6f780145393518cbded6f521"
+    }
+  ]
+}

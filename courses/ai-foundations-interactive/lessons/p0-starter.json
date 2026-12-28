@@ -1,0 +1,45 @@
+{
+  "id": "p0-starter",
+  "title": "Engine Starter",
+  "chapter": "00 · Starter Template",
+  "language": "en",
+  "objectives": [
+    "Explore the Unit -> Chapter -> Part -> Beat interactive stage",
+    "Complete the Aurora Rim interactive toggle checkpoint"
+  ],
+  "checks": [],
+  "segments": [
+    {
+      "id": "b1-welcome",
+      "say": "Welcome to Tives Academy. Every interactive lesson is built from clean, modular beats inside a responsive sixteen-by-nine stage. Narration, vector motion, and pause-aware timing stay synchronized automatically across languages.",
+      "board": [
+        {"op": "write", "id": "hierarchy-diagram", "text": "Unit -> Chapter -> Part -> Beat", "x": 120, "y": 240, "size": 48, "color": "ink"}
+      ],
+      "stageSurface": {
+        "targets": [
+          {"id": "hierarchy-diagram", "description": "Unit -> Chapter -> Part -> Beat hierarchy diagram on stage."}
+        ],
+        "params": [],
+        "demos": []
+      }
+    },
+    {
+      "id": "b2-interactive",
+      "say": "When a beat invites your input, the aurora rim lights up around the workspace. Flip the toggle on stage, then mark this starter complete.",
+      "board": [
+        {"op": "rect", "id": "starter-toggle", "x": 620, "y": 380, "w": 260, "h": 90, "color": "teal"},
+        {"op": "rect", "id": "complete-btn", "x": 620, "y": 510, "w": 260, "h": 72, "color": "ink"}
+      ],
+      "stageSurface": {
+        "targets": [
+          {"id": "starter-toggle", "description": "Clickable SVG toggle switch in the center of the stage."},
+          {"id": "complete-btn", "description": "Complete Starter pill button."}
+        ],
+        "params": [
+          {"id": "toggled", "type": "boolean", "description": "Whether the starter switch is toggled on."}
+        ],
+        "demos": []
+      }
+    }
+  ]
+}

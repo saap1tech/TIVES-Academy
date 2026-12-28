@@ -1,0 +1,146 @@
+{
+  "chapter": 2,
+  "chapterId": "ch2-inside-a-neural-network",
+  "source": "content/chapter-02.json",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+0%",
+  "updatedAt": "2026-12-10T23:28:29.644Z",
+  "cues": [
+    {
+      "id": "2.1-neuron-intro",
+      "beatId": "beat-2.1",
+      "file": "2.1-neuron-intro.mp3",
+      "bytes": 80784,
+      "text": "The basic building block of a neural network is a single neuron. Each incoming connection carries a weight — w1 and w2 — that scales how strongly its input pulls, and the neuron carries its own bias, a built-in offset.",
+      "sha256": "0e2b9710d4fb08ce98cebbf4997ec726b373396ae761340237cb231a2653d0b6"
+    },
+    {
+      "id": "2.1-sum",
+      "beatId": "beat-2.1",
+      "file": "2.1-sum.mp3",
+      "bytes": 60480,
+      "text": "For this farm at twenty-four degrees and seventy millimeters, the neuron multiplies each input by its weight, sums them inside sigma, and adds the bias — giving plus four.",
+      "sha256": "68d3d7dbfb1b1004df79ba3afe4f333088624d6ec39f87fc0e3064cafd48cb05"
+    },
+    {
+      "id": "2.1-output",
+      "beatId": "beat-2.1",
+      "file": "2.1-output.mp3",
+      "bytes": 44640,
+      "text": "Finally, it checks that score against zero — above zero predicts a good harvest, and zero or below predicts a poor one.",
+      "sha256": "c74937b19f6113dc3a05889266594e349304b918fef1da163774147f32e81ba6"
+    },
+    {
+      "id": "2.2-formula",
+      "beatId": "beat-2.2",
+      "file": "2.2-formula.mp3",
+      "bytes": 57456,
+      "text": "Everything this single neuron computes fits into one short formula: w1 times T, plus w2 times R, plus b, greater than zero.",
+      "sha256": "cb2cc4b8fecd037973533d37c87dae2161ab5c0ab57efee384e918b149c2dac3"
+    },
+    {
+      "id": "2.2-dock",
+      "beatId": "beat-2.2",
+      "file": "2.2-dock.mp3",
+      "bytes": 26352,
+      "text": "Let's tuck the neuron on the right and lay down our temperature and rainfall axes.",
+      "sha256": "c5528b1bfba48d86553fd5091feb2ec87538940500f53c7f9b82440ab611172f"
+    },
+    {
+      "id": "2.2-line-intro",
+      "beatId": "beat-2.2",
+      "file": "2.2-line-intro.mp3",
+      "bytes": 33120,
+      "text": "On this temperature-rainfall map, setting that formula to zero describes a single straight line.",
+      "sha256": "2f7aab57dda152cd41bf66cf7225eca56cba5ef3c8f2410e633c377d035d04d6"
+    },
+    {
+      "id": "2.2-line-slope",
+      "beatId": "beat-2.2",
+      "file": "2.2-line-slope.mp3",
+      "bytes": 69696,
+      "text": "The two weights set its tilt — specifically their ratio. Change their ratio and the line rotates, and a negative weight turns its ribbon dashed. Double both weights together, and the tilt doesn't budge.",
+      "sha256": "69d363b9ab893624c664386cc2571b6b6e6e667ed348f82f602895ddb57adfbd"
+    },
+    {
+      "id": "2.2-line-bias",
+      "beatId": "beat-2.2",
+      "file": "2.2-line-bias.mp3",
+      "bytes": 26496,
+      "text": "The bias slides the whole line across the map without changing its tilt at all.",
+      "sha256": "804c6706bf64bbd0a5de8891371c86b92c73fc02925e31fa3d8971de1b1631b3"
+    },
+    {
+      "id": "2.2-line-sides",
+      "beatId": "beat-2.2",
+      "file": "2.2-line-sides.mp3",
+      "bytes": 44352,
+      "text": "And that line splits the map in two — zero or below on one side for a poor harvest, above zero on the other for a good one.",
+      "sha256": "c16537d66023090e108e737036a3f93d18435d7a06d4656439a9abe285833295"
+    },
+    {
+      "id": "2.2-train-prompt",
+      "beatId": "beat-2.2",
+      "file": "2.2-train-prompt.mp3",
+      "bytes": 56736,
+      "text": "Now let's drop our diagonal farms in. Try training this neuron yourself — drag the line on the map or tweak the weights and bias on the right until every farm lights up.",
+      "sha256": "0b1751bb4464ab078e9bb3b8467c7c1f2f7d3a84b23eceffb7d18f83ed547efe"
+    },
+    {
+      "id": "2.3-generalize-intro",
+      "beatId": "beat-2.3",
+      "file": "2.3-generalize-intro.mp3",
+      "bytes": 52128,
+      "text": "That's what training really boils down to — finding the weights and bias that fit the farms we have, so the neuron can predict farms it has never seen before.",
+      "sha256": "9e126601f20bbc7fb29e94ca042d5110b0a39bccdda236e6b192e9196295fa64"
+    },
+    {
+      "id": "2.3-unseen-farms",
+      "beatId": "beat-2.3",
+      "file": "2.3-unseen-farms.mp3",
+      "bytes": 40176,
+      "text": "Drop two brand-new farms onto the map, and whichever side of the line they land on gives us the neuron's prediction right away.",
+      "sha256": "51b7935b16b2e4d1b634263ff22bb18e79a0a7cd97c3351b0ffdb28b03557c9d"
+    },
+    {
+      "id": "2.3-complex-limit",
+      "beatId": "beat-2.3",
+      "file": "2.3-complex-limit.mp3",
+      "bytes": 68112,
+      "text": "That works nicely for a clean diagonal split. Back on our full farm map, though, no matter how we tilt or slide a single straight line, huge pockets of farms are still misclassified.",
+      "sha256": "daa513a56313d202ec4e7097502c113b171a37d9235081b8f47212ee4b41bb92"
+    },
+    {
+      "id": "2.3-limit-bridge",
+      "beatId": "beat-2.3",
+      "file": "2.3-limit-bridge.mp3",
+      "bytes": 46656,
+      "text": "One neuron can only draw one straight line. To handle shapes like this, we start by wiring many neurons together into layers.",
+      "sha256": "97959b5b18bb20b5889906022df982c9fb8bd5cd3e612b51b954dc732df4e576"
+    },
+    {
+      "id": "2.4-expand-layers",
+      "beatId": "beat-2.4",
+      "file": "2.4-expand-layers.mp3",
+      "bytes": 59472,
+      "text": "When we wire many neurons into layers, nothing fundamentally changes inside each unit — the exact same weight, bias, and sum rule just repeats across the network.",
+      "sha256": "591e25f35e5e77ca3bca45ec152aed3601ac4f31c25048848c27bb6b0b8e8f13"
+    },
+    {
+      "id": "2.4-propagate-layers",
+      "beatId": "beat-2.4",
+      "file": "2.4-propagate-layers.mp3",
+      "bytes": 62208,
+      "text": "For our twenty-four-degree, seventy-millimeter farm, each neuron computes its score and passes it forward to become the next layer's input, all the way to the final harvest prediction.",
+      "sha256": "c80e62db572f494c4a790ed4f0545770d49c599bc5aa09132d74dfe392efd3d6"
+    },
+    {
+      "id": "2.4-qa-handoff",
+      "beatId": "beat-2.4",
+      "file": "2.4-qa-handoff.mp3",
+      "bytes": 90144,
+      "text": "Wiring layers together is step one — in Chapter 3, we'll see what a hidden layer actually does to space, and the one extra twist it needs to curve around our full farm map. Ask me anything about how a network computes right here, or click Chapter 3 whenever you're ready.",
+      "sha256": "70844f41e753f2e07f9911d53ec3ed8111f99381fc01aa3a1cbce801dddbdb28"
+    }
+  ]
+}

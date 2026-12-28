@@ -1,0 +1,127 @@
+{
+  "locale": "en",
+  "ttsVoice": "en-US-AndrewNeural",
+  "chapterId": "ch01-intro-ai",
+  "partId": "p3-drawing-the-line",
+  "title": "Drawing the Line",
+  "strings": {
+    "part.kicker": "CHAPTER 01 · PART 1.3",
+    "b1.title": "\"AI or Not?\" Categorization Lab",
+    "b1.setup.prompt": "5 zones · 11 everyday systems · sort by mechanism, not hype",
+    "b1.zone.notAi": "Not AI · Ordinary Software",
+    "b1.zone.symbolic": "Symbolic AI",
+    "b1.zone.ml": "Machine Learning",
+    "b1.zone.dl": "Deep Learning",
+    "b1.zone.genai": "Generative AI",
+    "b1.zone.blurry": "Blurry Boundary · Depends Inside",
+    "b1.lab.pickHint": "Choose a zone below  ·  or press keys 1 – 5",
+    "b1.lab.straddleLabel": "Not AI  ↔  Machine Learning",
+    "b1.lab.systemPrefix": "SYSTEM",
+    "b1.lab.finalSystem": "FINAL SYSTEM · #11",
+    "b1.lab.youPicked": "YOU PICKED:",
+    "b1.lab.straddlesBoth": "IT FITS BOTH SIDES",
+    "b1.cta.skipToCurveball": "Skip to Curveball →",
+
+    "b1.card.slidingDoor": "Automatic sliding door",
+    "b1.card.slidingDoor.why": "Fixed deterministic motion trigger—no search, perception, or learning.",
+    "b1.card.spreadsheetSum": "Spreadsheet SUM formula",
+    "b1.card.spreadsheetSum.why": "Explicit deterministic calculation: same numbers, exact same formula every time.",
+    "b1.card.deepBlue": "1997 Deep Blue chess computer",
+    "b1.card.deepBlue.why": "Explicit human rules + massive strategic search—inside AI, outside Machine Learning.",
+    "b1.card.expertSystem": "Rule-based medical expert system",
+    "b1.card.expertSystem.why": "Uses human-written if-then logic rules and decision trees to reason through symptoms—no learning from data.",
+    "b1.card.spamFilter": "Email spam filter",
+    "b1.card.spamFilter.why": "Humans pick measurable clues (sender, links, words); ML learns statistical odds from past mail.",
+    "b1.card.fraudScorer": "Credit-card fraud scorer",
+    "b1.card.fraudScorer.why": "Classical ML weighing chosen transaction clues (location, amount, merchant history) from past cases.",
+    "b1.card.photoSearch": "Phone photo search / face unlock",
+    "b1.card.photoSearch.why": "Deep Learning: stacked neural layers turning raw pixels into edges, shapes, and faces.",
+    "b1.card.digitReader": "Check-deposit handwritten digit reader (0–9)",
+    "b1.card.digitReader.why": "Deep Learning learning visual building blocks directly from raw handwritten pixels.",
+    "b1.card.imageGen": "AI image generator (e.g., Midjourney)",
+    "b1.card.imageGen.why": "Generative AI (Diffusion): Deep Learning shaping random noise into new images.",
+    "b1.card.chatgpt": "ChatGPT / LLM assistant",
+    "b1.card.chatgpt.why": "Generative AI (Autoregressive LLM): scaled next-token prediction—fluent, still Narrow AI.",
+    "b1.card.gpsRouting": "Live GPS traffic routing",
+    "b1.card.gpsRouting.whyNotAi": "Half right! Classical shortest-path math over live road speeds isn't AI at all—and many modern maps also layer ML traffic forecasting on top.",
+    "b1.card.gpsRouting.whyAi": "Half right! Many modern maps layer ML to forecast traffic—yet pure non-AI shortest-path math over live speeds can do live routing too.",
+    "b1.card.gpsRouting.summary": "Blurry boundary: usefulness alone does not make something AI—how it works inside decides.",
+
+    "b1.payoff.notAiSub": "Deterministic shortest-path math over live road speeds",
+    "b1.payoff.mlSub": "Learns rush-hour patterns to forecast future delays",
+    "b1.close.headline": "Look past the label.",
+    "b1.close.subline": "Ask how it actually works inside.",
+    "b1.close.badge": "CHAPTER 01 · COMPLETE",
+
+    "b1.cta.nextCard": "Next Card",
+    "b1.cta.finish": "Finish Lab",
+
+    "b2.title": "Chapter Recap (Skipped)"
+  },
+  "beats": [
+    {
+      "id": "b1-ai-or-not",
+      "code": "3.1",
+      "title": "\"AI or Not?\" Categorization Lab",
+      "enabled": true,
+      "type": "interactive",
+      "checkpoint": {
+        "goalDescription": "Learner categorizes 10 everyday systems across the 5 Part 1.2 map zones (2 per zone) and resolves the surprise 11th GPS live traffic routing curveball."
+      },
+      "cues": [
+        {
+          "id": "ch01-3.1-setup",
+          "text": "[[intro]]Back at the start of this chapter, we sorted tools using our first instinct. Now you have the full map—from [[notAi]]Ordinary Software and [[symbolic]]Symbolic AI all the way through [[ml]]Machine Learning, [[dl]]Deep Learning, and [[genai]]Generative AI. [[prompt]]Place each of these everyday systems where it belongs based on how it works inside, not how smart it looks from the outside.",
+          "visual": "Act 1 (S1-B): Nested AI > ML > DL > GenAI rings beside Not AI island; transitions into interactive 11-card lab with Aurora Rim.",
+          "pauseAfterMs": 220
+        }
+      ],
+      "outroCues": [
+        {
+          "id": "ch01-3.1-curveball-landing",
+          "text": "[[header]]That final card—live GPS traffic routing—is the most useful real-world lesson in the whole chapter. Real products often combine [[notAiPanel]]classic engineering with [[mlPanel]]machine learning, [[bridge]]and non-AI software can be just as effective as AI. [[verdict]]Usefulness alone does not make something AI; the mechanism working inside does.",
+          "visual": "Act 3a (S3-B): Side-by-side under-the-hood split contrasting deterministic shortest-path math with ML rush-hour forecasting.",
+          "pauseAfterMs": 380
+        },
+        {
+          "id": "ch01-3.1-chapter-close",
+          "text": "[[close]]And now, whenever someone puts the \"AI\" label on a product or a headline, [[horizon]]you have the tools to look past the hype—and ask how it actually works inside.",
+          "visual": "Act 3b (S3-B): Clean horizon close ('Look past the label. Ask what's actually running under the hood.') and Chapter 01 completion.",
+          "pauseAfterMs": 450
+        }
+      ],
+      "stageSurface": {
+        "targets": [
+          { "id": "categorization-map", "description": "5-zone interactive map (Not AI, Symbolic AI, Machine Learning, Deep Learning, Generative AI) plus dynamic Blurry Boundary reveal." },
+          { "id": "active-card", "description": "Current everyday system card being placed (11 items total, ending on GPS routing curveball)." }
+        ],
+        "params": [
+          { "id": "cardsPlaced", "type": "number", "range": [0, 11], "description": "Number of cards placed by the learner." },
+          { "id": "score", "type": "number", "range": [0, 10], "description": "Number of non-curveball cards classified accurately on first try." },
+          { "id": "gpsPick", "type": "string", "values": ["none", "not-ai", "ai"], "description": "Which side the learner picked for the GPS curveball before the blurry-boundary reveal." }
+        ],
+        "demos": []
+      }
+    },
+    {
+      "id": "b2-recap",
+      "code": "3.2",
+      "title": "Chapter Recap",
+      "enabled": false,
+      "type": "narrative",
+      "cues": [
+        {
+          "id": "ch01-3.2-recap-placeholder",
+          "text": "Skipped by design — Chapter 01 closes on the Beat 3.1 categorization lab.",
+          "visual": "Disabled.",
+          "pauseAfterMs": 300
+        }
+      ],
+      "stageSurface": {
+        "targets": [],
+        "params": [],
+        "demos": []
+      }
+    }
+  ]
+}

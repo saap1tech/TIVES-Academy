@@ -1,0 +1,80 @@
+{
+  "name": "Gallery Minimal",
+  "mode": "light",
+  "colors": {
+    "appBg": "#FFFFFF",
+    "stageBg": "#FFFFFF",
+    "surface": "#F5F5F7",
+    "surfaceHover": "#ECECF0",
+    "border": "#EAEAEF",
+    "borderStrong": "#D8D8E0",
+    "textPrimary": "#111114",
+    "textMuted": "#71717A",
+    "textSubtle": "#A1A1AA",
+    "gridLine": "#F2F2F5",
+    "axisLine": "#D4D4DC",
+    "primaryAccent": "#0066FF",
+    "primaryAccentHover": "#0052CC",
+    "primaryAccentText": "#FFFFFF",
+    "interactiveAccent": "#0066FF",
+    "tutorAccent": "#0D9488",
+    "tutorSurface": "#F0FDFA",
+    "tutorBorder": "#CCFBF1",
+    "startOverlayBg": "rgba(255, 255, 255, 0.985)",
+    "hudPillBg": "rgba(17, 17, 20, 0.88)",
+    "hudPillText": "#FFFFFF",
+    "statusGood": "#16A34A",
+    "statusWarning": "#EA580C",
+    "statusError": "#E11D48",
+    "aurora": {
+      "bgGradient": "linear-gradient(158deg, #E5F5F4 0%, #EFFAF9 48%, #E8F5FA 100%)",
+      "cloudA": "rgba(13, 148, 136, 0.165)",
+      "cloudB": "rgba(6, 182, 212, 0.14)",
+      "clearingCenter": "rgba(255, 255, 255, 0.90)",
+      "clearingMid": "rgba(255, 255, 255, 0.60)",
+      "topbarBg": "rgba(238, 250, 248, 0.80)",
+      "topbarBorder": "rgba(13, 148, 136, 0.16)",
+      "captionBg": "#FFFFFF",
+      "captionBorder": "#7CE4D6",
+      "captionGlow": "rgba(13, 148, 136, 0.09)",
+      "badgeBg": "#0D9488",
+      "badgeText": "#FFFFFF",
+      "rimPrimary": "#0D9488",
+      "rimSecondary": "#06B6D4",
+      "rimSoft": "#2DD4BF",
+      "rimHighlight": "#ECFEFF",
+      "rimMist": "#CCFBF1"
+    },
+    "series": {
+      "positive": "#16A34A",
+      "positiveFill": "rgba(22, 163, 74, 0.09)",
+      "warning": "#EA580C",
+      "negative": "#E11D48",
+      "negativeFill": "rgba(225, 29, 72, 0.05)",
+      "accentPrimary": "#0066FF",
+      "accentSecondary": "#9333EA",
+      "neutralInk": "#111114",
+      "highlight": "#0D9488",
+      "handleFill": "#FFFFFF"
+    }
+  },
+  "typography": {
+    "ui": "'Instrument Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif",
+    "display": "'Instrument Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif",
+    "mono": "'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+    "math": "KaTeX_Main, 'Times New Roman', serif"
+  },
+  "radii": {
+    "plot": 10,
+    "panel": 12,
+    "pill": 999
+  },
+  "motion": {
+    "easeDefault": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "easePop": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+    "fastMs": 160,
+    "revealMs": 480,
+    "warpMs": 550,
+    "staggerMs": 24
+  }
+}

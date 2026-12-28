@@ -1,0 +1,243 @@
+{
+  "locale": "en",
+  "ttsVoice": "en-US-AndrewNeural",
+  "chapterId": "ch01-intro-ai",
+  "partId": "p2-ai-family-and-llms",
+  "title": "The AI Family: From Clues to Autocomplete",
+  "strings": {
+    "part.kicker": "CHAPTER 01 · PART 1.2",
+    "b1.title": "Climbing the Layers: The AI Family Map",
+    "b1.ring.ai": "Artificial Intelligence",
+    "b1.ring.symbolic": "Symbolic AI",
+    "b1.ring.ml": "Machine Learning",
+    "b1.ring.dl": "Deep Learning",
+    "b1.ring.genai": "Generative AI",
+    "b1.ring.diffusion": "Diffusion (images / video)",
+    "b1.ring.autoregressive": "Autoregressive → LLMs (text)",
+    "b1.axis.human": "Human specifies",
+    "b1.axis.machine": "Machine infers",
+    "b1.s1.cluesLabel": "1 · Human picks clues",
+    "b1.s1.clueSender": "Known sender?",
+    "b1.s1.clueLinks": "Link count",
+    "b1.s1.clueWords": "\"FREE\" / \"parcel\"",
+    "b1.s1.pastLabel": "2 · Machine counts odds across millions of past emails",
+    "b1.s1.exCoworker": "\"FREE\"  +  coworker",
+    "b1.s1.exCoworkerOdds": "2% spam · almost always real",
+    "b1.s1.exStranger": "\"parcel\"  +  stranger",
+    "b1.s1.exStrangerOdds": "97% spam · almost always spam",
+    "b1.dl.stage.pixels": "Raw pixels",
+    "b1.dl.stage.edges": "Lines & edges",
+    "b1.dl.stage.shapes": "Curves & shapes",
+    "b1.dl.stage.object": "\"7\" or \"dog\"",
+    "b1.s2.autoFeatures": "Machine learns its own features layer by layer",
+    "b1.s2.digitSeven": "7",
+    "b1.s3.diffCaption": "Random noise → shaped into an image",
+    "b1.s3.llmBadge": "LLM",
+    "b1.s3.contextWords": "\"Once upon a\"",
+    "b1.s3.nextWord": "\"time\"",
+    "b1.s3.arCaption": "One word at a time · fed back in (ChatGPT)",
+    "b1.segue.phone": "Phone keyboard autocomplete vs. LLM",
+    "b1.s3.phoneChain": "\"I am not sure if you have a good time to be a...\"",
+    "b1.s3.phoneShort": "Phone keyboard · tiny scale → nonsense",
+    "b1.s3.vs": "vs.",
+    "b1.s3.llmChain": "Same next-word game · essays & conversation",
+    "b1.s3.dialUp": "Watch fluency appear as we increase the size →",
+
+    "b2.title": "Scaling Up Autocomplete",
+    "b2.prompt.label": "Prompt",
+    "b2.prompt.drainedPool": "The neighborhood swimming pool had been drained for repairs all summer, so when Leo leaned over the edge and looked down into the deep end,",
+    "b2.tier.small": "Small · 3B (Llama 3.2 3B)",
+    "b2.tier.medium": "Medium · 9B (Qwen 3.5 9B)",
+    "b2.tier.large": "Large · 70B (Llama 3.3 70B)",
+    "b2.panel.nextToken": "Next-token odds",
+    "b2.loop.rank": "1 · Rank",
+    "b2.loop.pick": "2 · Pick",
+    "b2.loop.append": "3 · Append",
+    "b2.loop.repeat": "4 · Repeat",
+    "b2.diag.smallShort": "Forgets the pool was drained",
+    "b2.diag.mediumShort": "Drops fish — still assumes water",
+    "b2.ladder.title": "SCALE PROGRESSION",
+    "b2.scale.smallShort": "3B",
+    "b2.ladder.smallName": "Llama 3.2 3B",
+    "b2.ladder.smallTag": "Forgets drained pool",
+    "b2.scale.medShort": "9B",
+    "b2.ladder.medName": "Qwen 3.5 9B",
+    "b2.ladder.medTag": "Still assumes water",
+    "b2.scale.largeShort": "70B",
+    "b2.ladder.largeName": "Llama 3.3 70B",
+    "b2.ladder.largeTag": "Tracks full scene",
+    "b2.callout.sameEngine": "Exact same next-token probability engine — only size changed",
+    "b2.engine.coreLabel": "SAME CORE LOOP",
+
+    "b3.title": "Where Fluency Breaks: Narrow AI vs. General AI",
+    "b3.model.badge": "Real capture · openai/gpt-4o-mini",
+    "b3.probe1.title": "Probe 1 · Familiar-Pattern Trap",
+    "b3.probe1.prompt": "I want to wash my car. The car wash is 50 meters away from my house. Should I walk or drive?",
+    "b3.carwash.drivingMissing": "' driving' — not in top 5",
+    "b3.carwash.home": "HOME",
+    "b3.carwash.dist": "50 m",
+    "b3.carwash.wash": "CAR WASH",
+    "b3.carwash.stranded": "CAR LEFT HERE?",
+    "b3.probe2.title": "Probe 2 · The Confident Bluff",
+    "b3.probe2.prompt": "In two sentences, explain the main argument of Dr. Maren Solberg's famous 1978 Uppsala lecture on 'Harmonic Buoyancy.'",
+    "b3.probe2.badge": "100% fictional scholar & lecture",
+    "b3.bluff.subjectTag": "INVENTED SUBJECT · 1978 UPPSALA LECTURE",
+    "b3.bluff.stepArgues": "NEXT-TOKEN ODDS · ' argues' (50.4%)",
+    "b3.bluff.stepInterplay": "NEXT-TOKEN ODDS · ' interplay' (42.5%)",
+    "b3.bluff.zeroRecords": "0 records found · Invented",
+    "b3.bluff.takeawayShort": "Likely next words can sound completely confident — even when the subject does not exist.",
+    "b3.eliza.title": "ELIZA (1966) · Joseph Weizenbaum, MIT",
+    "b3.eliza.termHeader": "MAC TIME-SHARING · DOCTOR SCRIPT (1966)",
+    "b3.eliza.ruleNote": "Symbolic rule: \"I'm [X]\"  →  \"Why are you [X]?\" · Zero understanding",
+    "b3.eliza.effectLine": "The ELIZA effect — human brains automatically project mind onto fluent text.",
+    "b3.mitchell.quote": "“Competence without comprehension.”",
+    "b3.eliza.citation": "Weizenbaum (1966), Communications of the ACM · Mitchell (2019), competence without comprehension",
+    "b3.narrow.badge": "EVERY REAL AI TODAY",
+    "b3.narrow.title": "Narrow AI",
+    "b3.narrow.ex1": "Chess",
+    "b3.narrow.ex2": "Spam Filters",
+    "b3.narrow.ex3": "Photo Search",
+    "b3.narrow.ex4": "Frontier LLMs",
+    "b3.narrow.desc": "Strong inside learned patterns; fragile outside them. Every real AI today.",
+    "b3.narrow.descLine1": "Strong inside learned patterns;",
+    "b3.narrow.descLine2": "fragile the moment reality steps outside them.",
+    "b3.agi.badge": "STILL HYPOTHETICAL",
+    "b3.agi.title": "General AI (AGI)",
+    "b3.agi.horizonTag": "Open world · unbuilt",
+    "b3.agi.desc": "Flexible, real understanding across unfamiliar worlds. Still hypothetical.",
+    "b3.agi.descLine1": "Flexible, real understanding across",
+    "b3.agi.descLine2": "unfamiliar worlds — like a human."
+  },
+  "beats": [
+    {
+      "id": "b1-earning-the-map",
+      "code": "2.1",
+      "title": "Climbing the Layers: Earning the Map",
+      "enabled": true,
+      "type": "narrative",
+      "cues": [
+        {
+          "id": "ch01-2.1-framing-symbolic",
+          "text": "People often use \"AI,\" \"Machine Learning,\" \"Deep Learning,\" \"Generative AI,\" and \"LLMs\" as if they meant the same thing. They don't, however. [[axis]]They are nested layers, separated by the answer to the question: how much does the human specify, and how much does the machine learn from data? [[symbolic]]On the widest ring sits Symbolic AI, like the Deep Blue chess computer. Humans write the exact rules and scoring formulas, and the machine searches through millions of moves.",
+          "visual": "Act 1a (S1-A): Outer Artificial Intelligence ring + Symbolic AI chess knight anchored outside ML, with Human specifies <-> Machine infers axis.",
+          "pauseAfterMs": 380
+        },
+        {
+          "id": "ch01-2.1-machine-learning",
+          "text": "[[mlRing]]One level deeper is Machine Learning, which is prime territory for the email spam filter. [[clues]]Instead of writing strict rules, a human chooses which clues to measure on each email: [[clueSender]]Do you know the sender? [[clueLinks]]How many links are inside? [[clueWords]]Does it use words like \"FREE\" or \"parcel\"? [[pastEmails]]Then you give the program millions of past emails already labeled real or spam. It counts how often each combination of clues turned out to be spam or real, building a statistical sense of the odds. [[exCoworker]]Intuitively, \"FREE\" from a coworker is almost never spam, [[exStranger]]while \"Parcel\" from a stranger asking for your address is almost always spam. And concretely, that intuition we have turns into cold hard statistics on the machine's side.",
+          "visual": "Act 1b (S1-A): Machine Learning ring inside AI, 3 human-picked clue pills, labeled email dot field, and 2% vs. 97% odds bars.",
+          "pauseAfterMs": 400
+        },
+        {
+          "id": "ch01-2.1-deep-learning",
+          "text": "If you try that on an image, however, like reading a handwritten seven, or searching your phone photos for \"dog\", it breaks down. [[pixels]]All the computer sees is a grid of pixel brightness numbers. There are no ready-made clues, and no one can design a formula for a clue like \"a dog's ear in dim light\". [[stackTitle]]Deep Learning solves this by stacking many simple layers directly on top of the raw data. [[edges]]Early layers detect tiny lines and edges. [[shapes]]Middle layers combine them into curves and shapes. [[decision]]Final layers put those pieces together to decide: \"seven\" or \"dog.\" [[deep]]That stack of layers is why we call it \"deep\". In a sense, Deep Learning is Machine Learning, but the machine learns its own clues as well as learning how to interpret those clues. Once again, this is completely rooted in mathematics and statistics.",
+          "visual": "Act 2 (S2-B): Raw pixel grid flowing through 4 slanted depth layers (edges -> shapes -> decision) to output '7'.",
+          "pauseAfterMs": 420
+        },
+        {
+          "id": "ch01-2.1-genai-llms",
+          "text": "Everything we discussed so far outputs a label, spam, seven, or dog. [[breadcrumb]]The last tier, Generative AI, uses Deep Learning not to label existing things, but to create new ones. Two main families lead this field. [[diffStart]]Diffusion models create images and video by starting from pure random noise [[diffClear]]and predicting what a clearer version of the picture looks like based on the description, [[diffDone]]creating a finished picture after a few steps from just the description. [[arStart]]Autoregressive models build output one piece at a time. [[arNext]]They use everything written so far to predict what comes next, [[arLoop]]add it on, then repeat. When an autoregressive model is trained on vast amounts of text to predict the next word, it is a Large Language Model—an LLM—the engine behind tools like ChatGPT.",
+          "visual": "Act 3a (S3-B): Earned AI > ML > DL > GenAI breadcrumb; Diffusion live denoising on left; Autoregressive LLM next-word loop on right.",
+          "pauseAfterMs": 420
+        },
+        {
+          "id": "ch01-2.1-autocomplete-segue",
+          "text": "But hold on a second, predicting the next word one step at a time? [[segue]]That sounds an awful lot like your phone's autocomplete. You must've once tried to tap the middle suggestion repeatedly, and watched it quickly turn into nonsense. So how can an LLM play the exact same next-word game and write essays or hold clear conversations? The short answer is size—and you can watch fluency appear as we increase the scale.",
+          "visual": "Act 3b (S3-B): Phone keyboard autocomplete gibberish vs. LLM scale segue into Beat 2.2.",
+          "pauseAfterMs": 450
+        }
+      ],
+      "stageSurface": {
+        "targets": [
+          { "id": "ai-family-map", "description": "Nested AI -> ML -> DL -> Generative AI (Diffusion / Autoregressive LLMs) map with Symbolic AI in the outer ring." },
+          { "id": "dl-pipeline", "description": "Stacked Deep Learning pipeline from raw pixels to edges, shapes, and final label." }
+        ],
+        "params": [],
+        "demos": []
+      }
+    },
+    {
+      "id": "b2-scaling-autocomplete",
+      "code": "2.2",
+      "title": "Scaling Up Autocomplete",
+      "enabled": true,
+      "type": "narrative",
+      "cues": [
+        {
+          "id": "ch01-2.2-setup",
+          "text": "[[prompt]]We'll utilize this prompt: \"The neighborhood swimming pool had been drained for repairs all summer, so when Leo leaned over the edge and looked down into the deep end...\" [[panel]]Beside the cursor, you can see the model's real ranked list of candidate next tokens and their probabilities: [[loop]]rank, pick, append, repeat. We will run the exact same loop across three model sizes, changing only scale.",
+          "visual": "Act 1 (S1-A): Floating ranked next-token probability dropdown gliding under the cursor across 8 real tokens with 4-step loop strip.",
+          "pauseAfterMs": 350
+        },
+        {
+          "id": "ch01-2.2-small",
+          "text": "[[smallStart]]First, a small model. [[smallStream]]Watch its probability list pick \"fish,\" \"swimming,\" \"murky,\" and \"water.\" Every pair of neighboring words sounds smooth on its own—because \"swimming pool\" and \"deep end\" strongly suggest water. [[smallVerdict]]Because it only tracks short patterns, the small model does not have the statistical complexity to realize the pool was drained all summer.",
+          "visual": "Act 2a (S2-B, top band): Real Llama 3.2 3B completion + live probability panel spotlighting fish, swimming, murky, water.",
+          "pauseAfterMs": 380
+        },
+        {
+          "id": "ch01-2.2-medium",
+          "text": "[[medStart]]Now move up to a medium sized model. It uses the exact same token-picking engine. [[medStream]]This time, it drops the fish and notices neglect: \"a thick layer of green algae.\" [[medVerdict]]Even so, subtle signs of water still slip in: \"floating debris,\" and \"the bottom was completely obscured.\"",
+          "visual": "Act 2b (S2-B, bottom band): Real Qwen 3.5 9B completion + live probability panel spotlighting green, algae, floating, debris.",
+          "pauseAfterMs": 380
+        },
+        {
+          "id": "ch01-2.2-large",
+          "text": "[[ladder]]Now jump to a large model. [[stream]]Watch the exact same probability list pick \"vast,\" \"empty,\" \"concrete,\" and \"basin\"—clearly describing the missing water, cracked concrete, and scattered leaves. [[sameEngine]]Nothing changed in the method; nobody added a separate thinking module. It is still predicting one likely next token at a time—just tracking much longer context through far richer statistical patterns.",
+          "visual": "Act 3 (S3-B): Left 3B -> 9B -> 70B proportional scale ladder + live Llama 3.3 70B stream spotlighting vast, empty, concrete, basin, replaced.",
+          "pauseAfterMs": 420
+        },
+        {
+          "id": "ch01-2.2-handoff",
+          "text": "When a large model writes that clearly, it feels like it truly understands the scene. But does it? Let's test a real mainstream LLM and watch where fluency breaks.",
+          "visual": "Act 3 settle: Hold scale ladder & takeaway bar cleanly into Beat 2.3.",
+          "pauseAfterMs": 450
+        }
+      ],
+      "stageSurface": {
+        "targets": [
+          { "id": "autocomplete-stage", "description": "Prompt + streaming completion panel with ranked next-token probability list." },
+          { "id": "scale-indicator", "description": "Small (3B) -> Medium (9B) -> Large (70B) scale progression indicator." }
+        ],
+        "params": [],
+        "demos": []
+      }
+    },
+    {
+      "id": "b3-fluency-vs-understanding",
+      "code": "2.3",
+      "title": "Where Fluency Breaks: Narrow AI vs. General AI",
+      "enabled": true,
+      "type": "narrative",
+      "cues": [
+        {
+          "id": "ch01-2.3-car-wash",
+          "text": "[[prompt]]Here is a real answer from GPT-4o-mini to a simple everyday question: \"I want to wash my car. The car wash is 50 meters away from my house. Should I walk or drive?\" [[odds]]Look at its probabilities: \"walking\" jumps straight to the top, [[missing]]while \"driving\" does not even appear in the top five. [[streamWalk]]It smoothly recommends walking for fresh air, [[punchline]]and adds that you \"won't have to worry about parking\"—[[stranded]]completely missing the fact that the car has to get to the car wash. A familiar pattern—\"50 meters away, walk or drive?\"—overrode simple common sense.",
+          "visual": "Act 1 (S1-A): Real GPT-4o-mini Car Wash 50m capture + top-4 probability bars + 50m road vignette with stranded car.",
+          "pauseAfterMs": 420
+        },
+        {
+          "id": "ch01-2.3-bluff",
+          "text": "[[intro]]Now ask that exact same model to explain Dr. Maren Solberg's famous 1978 Uppsala lecture on \"Harmonic Buoyancy\"—a scholar and lecture we completely invented. [[stream]]Without any hesitation, the exact same calm, textbook tone rolls out, [[interplay]]combining \"buoyancy forces\" and \"harmonic oscillations\" straight from the prompt words. [[fluency]]Why? Because next-token probabilities measure what sounds likely in context—[[grounding]]not what is actually true in the real world.",
+          "visual": "Act 2 (S2-B): Real GPT-4o-mini Solberg 1978 bluff + live odds ('argues' 50.4%, 'interplay' 42.5%) + 96% Fluency vs. 0% Grounding.",
+          "pauseAfterMs": 420
+        },
+        {
+          "id": "ch01-2.3-narrow-vs-agi",
+          "text": "That brings us to one of the most important ideas in AI. [[narrow]]Every real AI system today—chess engines, spam filters, photo search, and even the most advanced LLMs—is Narrow AI. It is highly capable inside its learned statistical patterns, and fragile the moment reality steps outside them. [[agi]]General AI—or AGI, meaning flexible, real understanding across unfamiliar worlds like a human—remains hypothetical. [[close]]Now you have the full map and know how every layer works inside. In Part 3, let's put it to work.",
+          "visual": "Act 3 (S3-A): Narrow AI (solid cobalt, every real AI today) vs. General AI / AGI (dashed open horizon, hypothetical).",
+          "pauseAfterMs": 450
+        }
+      ],
+      "stageSurface": {
+        "targets": [
+          { "id": "probe-car-wash", "description": "Real GPT-4o-mini Car Wash 50m trap panel." },
+          { "id": "probe-bluff", "description": "Real GPT-4o-mini Dr. Maren Solberg 1978 Harmonic Buoyancy bluff panel." },
+          { "id": "narrow-vs-agi", "description": "Narrow AI vs. General AI (AGI) comparison." }
+        ],
+        "params": [],
+        "demos": []
+      }
+    }
+  ]
+}

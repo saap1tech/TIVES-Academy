@@ -4,8 +4,9 @@ const PALETTE = new Set(['ink', 'teal', 'amber', 'coral', 'muted'])
 const DEFAULT_SECONDS = Object.freeze({
   write: 0.65, math: 0.7, line: 0.3, arrow: 0.4,
   circle: 0.5, rect: 0.5, path: 0.6, axes: 0.7, plot: 0.55, graph: 0.7,
+  bars: 0.75, callout: 0.55,
   highlight: 0.3, ring: 0.35, move: 0.4, fade: 0.35, erase: 0.35,
-  camera: 0.45, point: 0.25, widget: 0
+  camera: 0.55, point: 0.25, widget: 0
 })
 const WITHOUT_ID = new Set(['move', 'fade', 'erase', 'camera', 'point'])
 const REQUIRED_TARGET = new Set(['point', 'ring', 'highlight', 'fade', 'move', 'erase'])
@@ -51,7 +52,7 @@ function range(value) {
 
 function validateGeometry(op, fail) {
   const {x, y, r, w, h} = op
-  if (['write', 'math', 'circle', 'rect', 'axes', 'camera'].includes(op.op) && !point([x, y])) {
+  if (['write', 'math', 'circle', 'rect', 'axes', 'camera', 'bars', 'callout'].includes(op.op) && !point([x, y])) {
     fail('Origin must be on the 1600 × 900 board')
   }
   if (['line', 'arrow'].includes(op.op) && (!point(op.from) || !point(op.to))) {
@@ -60,8 +61,14 @@ function validateGeometry(op, fail) {
   if (op.op === 'circle' && (!finite(r) || r <= 0 || !point([x - r, y - r]) || !point([x + r, y + r]))) {
     fail('Circle must fit on the board')
   }
-  if (['rect', 'axes'].includes(op.op) && (!finite(w) || !finite(h) || w <= 0 || h <= 0 || !point([x + w, y + h]))) {
+  if (['rect', 'axes', 'bars', 'callout'].includes(op.op) && (!finite(w) || !finite(h) || w <= 0 || h <= 0 || !point([x + w, y + h]))) {
     fail('Rectangle must fit on the board')
+  }
+  if (op.op === 'bars' && (!Array.isArray(op.items) || !op.items.length || op.items.length > 8)) {
+    fail('Bars need 1–8 items')
+  }
+  if (op.op === 'callout' && (typeof op.title !== 'string' || !op.title.trim())) {
+    fail('Callout needs a title')
   }
   if (op.op === 'axes' && (!range(op.xr) || !range(op.yr))) fail('Axes need increasing finite bounds')
   if (op.op === 'write' && (typeof op.text !== 'string' || !op.text.trim() || op.text.length > 180)) {

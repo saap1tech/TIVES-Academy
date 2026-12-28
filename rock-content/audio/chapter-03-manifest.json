@@ -1,0 +1,178 @@
+{
+  "chapter": 3,
+  "chapterId": "ch3-hidden-space-and-learning",
+  "source": "content/chapter-03.json",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+0%",
+  "updatedAt": "2026-12-10T23:30:56.177Z",
+  "cues": [
+    {
+      "id": "3.1-band",
+      "beatId": "beat-3.1",
+      "file": "3.1-band.mp3",
+      "bytes": 57888,
+      "text": "Before going back to our full farm map, let's look at the simplest pattern one straight line still can't solve — a diagonal band of good farms trapped between two poor corners.",
+      "sha256": "4281c5dc6fde4fd53856e9033a38485328ba49a78257dc198709f630eefba0e4"
+    },
+    {
+      "id": "3.1-expand",
+      "beatId": "beat-3.1",
+      "file": "3.1-expand.mp3",
+      "bytes": 41328,
+      "text": "Let's bring back our single neuron from Chapter 2, and give it a hidden layer of two neurons — h1 and h2.",
+      "sha256": "e46e7db314bac8f55ed9e2404318342022bfab2bed253b4128070ed6443d8097"
+    },
+    {
+      "id": "3.1-two-lines",
+      "beatId": "beat-3.1",
+      "file": "3.1-two-lines.mp3",
+      "bytes": 58752,
+      "text": "Think of the network in two halves. First, h1 and h2 each look at temperature and rainfall and draw their own straight line — two separate cuts across the farm map.",
+      "sha256": "a52f26df1a6b6177b4fa924063d649a005fa35381f1b836e6bccc05d2bc00ac8"
+    },
+    {
+      "id": "3.1-hidden-space",
+      "beatId": "beat-3.1",
+      "file": "3.1-hidden-space.mp3",
+      "bytes": 57168,
+      "text": "Now look at the second half. The output neuron never sees temperature or rainfall directly — it only receives those two scores, h1 and h2.",
+      "sha256": "e7fa0b82a94874db9915128edbb8648ab61e372d2020e7c91b2ef42273d99cb6"
+    },
+    {
+      "id": "3.1-output-line",
+      "beatId": "beat-3.1",
+      "file": "3.1-output-line.mp3",
+      "bytes": 50256,
+      "text": "Those two numbers become coordinates in a brand-new map, called hidden space. Inside it, the output neuron still just draws one straight cut.",
+      "sha256": "9b80fb8b5cf977074e2694afd7a4bf00892d0bee45de4169b245615e68ea2bbf"
+    },
+    {
+      "id": "3.1-walk-point",
+      "beatId": "beat-3.1",
+      "file": "3.1-walk-point.mp3",
+      "bytes": 58320,
+      "text": "Let's follow one single farm. Its score from h1 sets how far across it goes, and its score from h2 sets how high — landing it at one spot in hidden space.",
+      "sha256": "ac59650052dcd771162a166e702a0bd771d197d08005755486cdaab8760f2fd7"
+    },
+    {
+      "id": "3.1-grid-bloom",
+      "beatId": "beat-3.1",
+      "file": "3.1-grid-bloom.mp3",
+      "bytes": 38880,
+      "text": "Do that across the whole temperature and rainfall map, and the entire plane transforms into hidden space at once.",
+      "sha256": "1140ca38a6868cb5a8b8bdef52b4902b8adb36fab276883085204b5d34608ba8"
+    },
+    {
+      "id": "3.1-explore",
+      "beatId": "beat-3.1",
+      "file": "3.1-explore.mp3",
+      "bytes": 58176,
+      "text": "Try dragging the h1 and h2 cuts around, or switch between dots and sheet, to feel how moving the cuts reshapes hidden space. Click continue when you're ready.",
+      "sha256": "fde15dddc86df18ca4a79a1f42e1a09534d75f7ae4e4a5e4b4af2a074216516c"
+    },
+    {
+      "id": "3.2-linear-wall",
+      "beatId": "beat-3.2",
+      "file": "3.2-linear-wall.mp3",
+      "bytes": 68544,
+      "text": "Let's put this hidden layer to work on the balance band right now. Drag the two cuts on the left and the output line on the right to try separating all 150 farms — click continue once you spot the catch.",
+      "sha256": "8e3682ed161f56f0ec92a5dc38bffab2de2ad35692cbd82a40f0fb3d937534a3"
+    },
+    {
+      "id": "3.2-linear-payoff",
+      "beatId": "beat-3.2",
+      "file": "3.2-linear-payoff.mp3",
+      "bytes": 56736,
+      "text": "No matter how we move the cuts, straight linear math can only tilt, stretch, or shear the map — so the whole hidden layer collapses right back into one straight line.",
+      "sha256": "3b9c6e0e4a836aae8056fb57d6d140c08cee6d0f703ebdd38b0911b0cd6e2b05"
+    },
+    {
+      "id": "3.2-what-is",
+      "beatId": "beat-3.2",
+      "file": "3.2-what-is.mp3",
+      "bytes": 50400,
+      "text": "To actually bend or fold space, we add one simple step right after each hidden neuron's sum: an activation function that reshapes its output.",
+      "sha256": "f1793494e16cdb7b09dc4387908756064fd830bad9342923bc8be8467b321e61"
+    },
+    {
+      "id": "3.2-linear",
+      "beatId": "beat-3.2",
+      "file": "3.2-linear.mp3",
+      "bytes": 40608,
+      "text": "What we just tried is Linear — y equals x. Every input passes straight through untouched, with no bend at all.",
+      "sha256": "41b16a63dedcef6d7227d3f0cfd47f556a450a1d973c605872a5b65575797b5a"
+    },
+    {
+      "id": "3.2-relu",
+      "beatId": "beat-3.2",
+      "file": "3.2-relu.mp3",
+      "bytes": 51408,
+      "text": "Next is ReLU. Positive values pass straight through, while negative values snap flat to zero — creating a sharp crease right at zero.",
+      "sha256": "7fea5d4c68ad0042e99df31008ea9094afe221f7c313ce07b3a059b25084048f"
+    },
+    {
+      "id": "3.2-tanh",
+      "beatId": "beat-3.2",
+      "file": "3.2-tanh.mp3",
+      "bytes": 41184,
+      "text": "And finally, tanh — a smooth S-curve that gently bends and tucks every output between minus one and plus one.",
+      "sha256": "2b1a156058d0de5f03bbec8a329364adf8ddfa971fdad4c5131a98ad2d27b9b3"
+    },
+    {
+      "id": "3.2-fold-explore",
+      "beatId": "beat-3.2",
+      "file": "3.2-fold-explore.mp3",
+      "bytes": 60336,
+      "text": "Now watch what those three rules do to hidden space. Switch between Linear, ReLU, and tanh, and drag the cuts to see the map sharply fold or smoothly bend.",
+      "sha256": "9a138e60792a26e564943faad328959abee0299b68b5e55990d452c475d489ce"
+    },
+    {
+      "id": "3.3-relu",
+      "beatId": "beat-3.3",
+      "file": "3.3-relu.mp3",
+      "bytes": 56448,
+      "text": "Now let's return to the balance band with ReLU turned on. Drag the hidden cuts on the left to crease the map, then move the output line on the right to separate every farm.",
+      "sha256": "4ee8fa25f5b99a37c34a1c855e52d9ca7b0f1047caeb0e4257a372dd60f2e8f4"
+    },
+    {
+      "id": "3.3-tanh",
+      "beatId": "beat-3.3",
+      "file": "3.3-tanh.mp3",
+      "bytes": 36864,
+      "text": "Now try the exact same farms with tanh — watch how it curves the band smoothly instead of creasing it flat.",
+      "sha256": "bb1ef93f2602153775ae2bbb25e4c4fb977ebb43266eaafab4175215a10bb189"
+    },
+    {
+      "id": "3.4-auto-train-solved",
+      "beatId": "beat-3.4",
+      "file": "3.4-auto-train-solved.mp3",
+      "bytes": 94320,
+      "text": "You just folded space by hand. Real networks don't wait for a human to drag cuts — they measure how wrong their predictions are as an error score, then nudge every weight downhill to shrink it. Press Train to watch learning find a fold on its own, or Scramble to try from scratch.",
+      "sha256": "a66397109b2f9441beaa151d9b56094ba81dd759c255dff16ee87b51c0fddb57"
+    },
+    {
+      "id": "3.4-auto-train-skipped",
+      "beatId": "beat-3.4",
+      "file": "3.4-auto-train-skipped.mp3",
+      "bytes": 94752,
+      "text": "Folding space by hand works for two neurons, but real networks don't rely on dragging cuts — they measure how wrong their predictions are as an error score, then nudge every weight downhill to shrink it. Press Train to watch learning find a fold on its own, or Scramble to try from scratch.",
+      "sha256": "3c3724a36085425f74e5b5d14b36a33b310be005c575500dc78ba1ea49429733"
+    },
+    {
+      "id": "3.5-scale-up",
+      "beatId": "beat-3.5",
+      "file": "3.5-scale-up.mp3",
+      "bytes": 92160,
+      "text": "Two hidden neurons folded space enough to solve the balance band. Now let's scale that exact idea up to two hidden layers of sixteen neurons — and bring back our full farm map from Chapter 1. Press Train and watch it carve out every pocket, curve, and hole on its own.",
+      "sha256": "1f47f63e00632a4c56725878446ad0a816964007f4ea7b97002e253386c94230"
+    },
+    {
+      "id": "3.5-close",
+      "beatId": "beat-3.5",
+      "file": "3.5-close.mp3",
+      "bytes": 67536,
+      "text": "From one straight line to bent, folded pockets — these exact building blocks, scaled wider and deeper, are how modern neural networks learn complex patterns no hand-written rule could ever capture.",
+      "sha256": "ee3f500e974dc549af0a327bfa56bc409014409f0c9c0076ff7a3eb81d23057e"
+    }
+  ]
+}

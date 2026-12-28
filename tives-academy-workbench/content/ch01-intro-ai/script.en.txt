@@ -1,0 +1,199 @@
+# Chapter 01 — Introduction to AI (English Voiceover Script)
+#
+# How to edit:
+# - Rewrite the spoken text under each [cue-id] freely in your own voice.
+# - Keep the [cue-id] headers intact so we can map every line back cleanly.
+# - Lines starting with `#` are visual/structural notes (not spoken).
+# - Note: Beat 3.2 (Chapter Recap) is disabled by design and omitted here.
+
+
+================================================================================
+PART 1.1 — What AI Is, and Why Rules Break
+(content/ch01-intro-ai/parts/p1-what-is-ai.en.json)
+================================================================================
+
+--- Beat 1.1: What Does "AI" Actually Mean? (Interactive) ---
+
+[ch01-1.1-hook]
+# Visual: Act 1: Sticker Paradox (ChatGPT & smart toothbrush stamped AI -> Google Translate & spam filter fading to monochrome -> Title reveal).
+Nowadays, it seems like people are quick to put the "AI" label on almost everything, from ChatGPT to smart toothbrushes. When you look past the marketing though, the labels seem nonsensical. Many clever and smart feeling gadgets are not AI at all, while the actual AI tools you use every day don't seem like AI at all. So what does Artificial Intelligence actually mean?
+
+[ch01-1.1-sort-prompt]
+# Visual: Act 2: Open Triage Deck with Aurora Rim active; 8 cards, two zones, Skip & Reveal + Undo.
+Before we give a technical definition, test your own intuition. Here are eight everyday tools, sort them into Ordinary Software or Artificial Intelligence yourself. If you'd rather not, click Skip and Reveal to see the answer right away.
+
+# --- Interactive Checkpoint: Learner sorts 8 items or clicks Skip & Reveal ---
+# (Only ONE of the four [react-*] cues below plays depending on the learner's result.)
+
+[ch01-1.1-react-strong]
+# Branch: learner got most/all right
+# Visual: Act 3a: Columns appear with learner's accurate sort settling into the 4 vs. 4 split.
+Great intuition, you got almost all of them right.
+
+[ch01-1.1-react-mixed]
+# Branch: learner got a mix
+# Visual: Act 3a: Mismatched items gently curve across to their true column.
+There were a few surprises in there.
+
+[ch01-1.1-react-missed]
+# Branch: learner missed most
+# Visual: Act 3a: Flipped items curve cleanly into Ordinary Software vs. AI.
+Most of those went to the other side—and that is actually helpful. Seeing them side by side makes the real difference much clearer.
+
+[ch01-1.1-react-skipped]
+# Branch: learner clicked Skip & Reveal
+# Visual: Act 3a: Reveal the clean 4 vs. 4 split directly.
+Let's look at how they split then.
+
+# (Both cues below always play after the reaction branch.)
+
+[ch01-1.1-earn-label]
+# Visual: Act 3b: Straight A->B arrow vs. messy wave -> Umbrella canopy arch with perception, strategy, judgment.
+For ordinary software, every answer comes from one fixed trigger or exact formula. For artificla intelligence, however, the inputs are messy, unpredictable, and often human. No single formula can cover them. That difference is what Artificial Intelligence really means. It is not a robot, and not a magic product. It is a broad goal: building software for tasks that normally need human perception, strategy, or judgment.
+
+[ch01-1.1-gps]
+# Visual: Act 4: Translation fades to 'just software' -> GPS route lifts to reveal Classic Math vs. Learning -> closing question.
+This also explains why the word "AI" feels confusing. When AI applications work reliably, people usually cease to perceive them as "AI". Now look at an even trickier case: live GPS traffic routing. It can find the fastest route using classic non-AI math, or it can very well utilize machine learning to predict future traffic. They look the same on your screen, but work differently inside. To know if something is really AI, you have to look at how it works inside.
+
+[ch01-1.1-handoff]
+Now, let's start building up towards how AI works.
+
+--- Beat 1.2: Explicit Specification Hits a Wall (Interactive) ---
+
+[ch01-1.2-problem]
+# Visual: Act 1a: Six realistic emails glide into a clean mixed inbox stack.
+We can begin with a messy problem everyone knows: email spam. Every day, your inbox mixes real messages—from coworkers, friends, and family—with scams. You want an automatic filter that separates them cleanly.
+
+[ch01-1.2-rules-instinct]
+# Visual: Act 1b: Three tactile rule switches rise below and click ON, highlighting matching rows.
+If you had the task of designing such an email spam filter, how would you approach? Well, you might think of the typical obvious signs of a scam, maybe the word "FREE", an external link, or "URGENT" in all capital letters. You can could write those rules down and filter based on them. That sounds simple enough. Let's try it.
+
+[ch01-1.2-lab-prompt]
+# Visual: Act 2: Aurora Rim active; 3 rule switches, Inbox vs. Blocked columns, live score, Continue CTA.
+Try turning those three rules on and off with these six emails. See if you can block every scam without losing a real message, then click Continue.
+
+# --- Interactive Checkpoint: Learner toggles the 3 rules across 6 emails, then clicks Continue ---
+# (Only ONE of the two [react-*] cues below plays depending on the learner's final state.)
+
+# NOTE: I found in test that people often flipped the switches randomly to play around, then stopped when they were satisfied with their understanding, not when they had a final answer to submit, the eaction to FPs or FNs surprised them. So, away it goes.
+[ch01-1.2-react]
+Clearly, strict rules don't work. They either block real emails, or let scam get through.
+
+# (Both cues below always play after the reaction branch.)
+
+[ch01-1.2-explicit-spec]
+# Visual: Act 3b: Block 'parcel' -> Scammer 'package' -> clean reveal of Explicit Specification and Polanyi's Paradox.
+You just hit the limit of Explicit Specification, trying to write every rule in advance. Even though your brain could filter through them in a split second, you could not formulate an explicitly specified set of rules. Researchers call this Polanyi's paradox: we know much more than we can write down as rules.
+
+[ch01-1.2-handoff]
+# Visual: Act 3c: Quiet cobalt handoff question leading into Beat 1.3.
+Explicit rules break down when real human language creates endless exceptions, but they work wonderfully in clear, closed worlds with exact logic. An infamous example is chess, where a rule-based system led to one of the strangest ironies in AI history.
+
+
+--- Beat 1.3: Chess vs. Perception: The Historical Pivot (Narrative) ---
+
+[ch01-1.3-deep-blue]
+# Visual: Act 1: Closed-world 64-square medallion cascading into a symmetrical downward search tree highlighting the best move.
+In 1997, IBM's Deep Blue defeated the world chess champion, Garry Kasparov. It definitely was not ordinary software like a spreadsheet formula. as chess has more possible games than atoms in the observable universe. Deep Blue combined explicit human-written rules and board-scoring formulas with massive strategic search, checking millions of future moves every second for the best one. For decades, this approach, known as Symbolic AI, defined the field: exact rules and logic mastering clear, closed worlds.
+
+[ch01-1.3-moravec]
+# Visual: Act 2: Split stage contrasting crisp chess ('Hard for humans · FITS CLEAR RULES') against handwriting, shifting-light face, and speech waves ('Effortless at age 4 · BREAKS FIXED RULES').
+And here is the irony. In the same year a machine beat the world's best chess player, the strongest computers on Earth still could not reliably do simple tasks that a four-year-old child does effortlessly: read messy handwriting, recognize a face in changing light, or filter scam emails. Researchers call this Moravec's paradox. Tasks that feel hard to humans—like chess—fit clear rules. Tasks that feel effortless to us—seeing, hearing, everyday language—break fixed rules completely.
+
+[ch01-1.3-statistical-induction]
+# Visual: Act 3a: Two-pillar reveal pivoting from Pillar 01 (Symbolic AI / Explicit Specification) across the divide to Pillar 02 (Statistical Learning / Statistical Induction + probability curve).
+To get past this wall, engineers turned the approach around. Instead of Explicit Specification, where humans write exact rules to produce answers, they used Statistical Induction. You give the machine many examples, and let it learn through trial-and-error feedback. The algorithm looks for complicated statistical patterns. It never discovers a set of rules that work, rather, it builds a probabilistic approximation from patterns in the data. This is not too dissimilar to how our own brains work.
+
+[ch01-1.3-handoff]
+# Visual: Act 3b: Settle calmly on the two-pillar divide for Part 1.2 handoff.
+That shift marks the great divide in AI: explicit rules and strategic search on one side, and statistical learning from examples or feedback on the other. Next, in Part 2, we will climb the full AI family tree—from chess engines and spam filters all the way up to ChatGPT.
+
+
+================================================================================
+PART 1.2 — The AI Family: From Clues to Autocomplete
+(content/ch01-intro-ai/parts/p2-ai-family-and-llms.en.json)
+================================================================================
+
+--- Beat 2.1: Climbing the Layers: Earning the Map (Narrative) ---
+
+[ch01-2.1-framing-symbolic]
+# Visual: Act 1a: Outer Artificial Intelligence ring + Symbolic AI chess knight anchored outside ML, with Human specifies <-> Machine infers axis.
+People often use "AI," "Machine Learning," "Deep Learning," "Generative AI," and "LLMs" as if they meant the same thing. They don't however, they are nested layers, separated by the answer to the question: how much does the human specify, and how much does the machine learn from data? On the widest ring sits Symbolic AI, like the Deep Blue chess computer. Humans write the exact rules and scoring formulas, and the machine searches through millions of moves.
+
+[ch01-2.1-machine-learning]
+# Visual: Act 1b: Machine Learning ring inside AI, 3 human-picked clue pills, labeled email dot field, and 2% vs. 97% odds bars.
+One level deeper is Machine Learning, which is prime territory for the email spam filter. Instead of writing strict rules, a human chooses which clues to measure on each email: Do you know the sender? How many links are inside? Does it use words like "FREE" or "parcel"? Then you give the program millions of past emails already labeled real or spam. It counts how often each combination of clues turned out to be spam or real, building a statistical sense of the odds. Intuitively, "FREE" from a coworker is almost never spam, while "Parcel" from a stranger asking for your address is almost always spam. And concretely, that intuition we have turns into cold hard statistics on the machine's side.
+
+[ch01-2.1-deep-learning]
+# Visual: Act 2: Raw pixel grid flowing through 4 slanted depth layers (edges -> shapes -> decision) to output '7'.
+If you try that on an image, however, like reading a handwritten seven, or searching your phone photos for "dog", it breaks down. All the computer sees is a grid of pixel brightness numbers. There are no ready-made clues, and no one can design a formula for a clue like "a dog's ear in dim light". Deep Learning solves this by stacking many simple layers directly on top of the raw data. Early layers detect tiny lines and edges. Middle layers combine them into curves and shapes. Final layers put those pieces together to decide: "seven" or "dog." That stack of layers is why we call it "deep". In a sense, Deep Learning is Machine Learning, but the machine learns its own clues as well as learning how to interpret those clues. Once again, this is completely rooted in mathematics and statistics.
+
+[ch01-2.1-genai-llms]
+# Visual: Act 3a: Earned AI > ML > DL > GenAI breadcrumb; Diffusion live denoising on left; Autoregressive LLM next-word loop on right.
+Everything we discussed so far outputs a label, spam, seven, or dog. The last tier, Generative AI uses Deep Learning not to label existing things, but to create new ones. Two main families lead this field. Diffusion models create images and video by starting from pure random noise and predicting what a clearer version of the picture looks like based on the description, creating a finished picture after a few steps from just the description. Autoregressive models build output one piece at a time. They use everything written so far to predict what comes next, add it on, then repeat. When an autoregressive model is trained on vast amounts of text to predict the next word, it is a Large Language Model—an LLM—the engine behind tools like ChatGPT.
+
+[ch01-2.1-autocomplete-segue]
+# Visual: Act 3b: Phone keyboard autocomplete gibberish vs. LLM scale segue into Beat 2.2.
+But hold on a second, predicting the next word one step at a time? That sounds an awful lot like your phone's autocomplete. You must've once tried to tap the middle suggestion repeatedly, and watched it quickly turn into nonsense. So how can an LLM play the exact same next-word game and write essays or hold clear conversations? The short answer is size—and you can watch fluency appear as we increase the scale.
+
+
+--- Beat 2.2: Scaling Up Autocomplete (Narrative) ---
+
+[ch01-2.2-setup]
+# Visual: Act 1: Floating ranked next-token probability dropdown gliding under the cursor across 8 real tokens with 4-step loop strip.
+We'll utilize this prompt: "The neighborhood swimming pool had been drained for repairs all summer, so when Leo leaned over the edge and looked down into the deep end..." Beside the cursor, you can see the model's real ranked list of candidate next tokens and their probabilities: rank, pick, append, repeat. We will run the exact same loop across three model sizes, changing only scale.
+
+[ch01-2.2-small]
+# Visual: Act 2a (top band): Real Llama 3.2 3B completion + live probability panel spotlighting fish, swimming, murky, water.
+First, a small model. Watch its probability list pick "fish," "swimming," "murky," and "water." Every pair of neighboring words sounds smooth on its own—because "swimming pool" and "deep end" strongly suggest water. Because it only tracks short patterns, the small model does not have the statistical complexity to realize the pool was drained all summer.
+
+[ch01-2.2-medium]
+# Visual: Act 2b (bottom band): Real Qwen 3.5 9B completion + live probability panel spotlighting green, algae, floating, debris.
+Now move up to a medium sized model. It uses the exact same token-picking engine. This time, it drops the fish and notices neglect: "a thick layer of green algae." Even so, subtle signs of water still slip in: "floating debris," and "the bottom was completely obscured."
+
+[ch01-2.2-large]
+# Visual: Act 3: Left 3B -> 9B -> 70B proportional scale ladder + live Llama 3.3 70B stream spotlighting vast, empty, concrete, basin, replaced.
+Now jump to a large model. Watch the exact same probability list pick "vast," "empty," "concrete," and "basin"—clearly describing the missing water, cracked concrete, and scattered leaves. Nothing changed in the method; nobody added a separate thinking module. It is still predicting one likely next token at a time—just tracking much longer context through far richer statistical patterns.
+
+[ch01-2.2-handoff]
+# Visual: Act 3 settle: Hold scale ladder & takeaway bar cleanly into Beat 2.3.
+When a large model writes that clearly, it feels like it truly understands the scene. But does it? Let's test a real mainstream LLM and watch where fluency breaks.
+
+
+--- Beat 2.3: Where Fluency Breaks: Narrow AI vs. General AI (Narrative) ---
+
+[ch01-2.3-car-wash]
+# Visual: Act 1: Real GPT-4o-mini Car Wash 50m capture + top-4 probability bars + 50m road vignette with stranded car.
+Here is a real answer from GPT-4o-mini to a simple everyday question: "I want to wash my car. The car wash is 50 meters away from my house. Should I walk or drive?" Look at its probabilities: "walking" jumps straight to the top, while "driving" does not even appear in the top five. It smoothly recommends walking for fresh air, and adds that you "won't have to worry about parking"—completely missing the fact that the car has to get to the car wash. A familiar pattern—"50 meters away, walk or drive?"—overrode simple common sense.
+
+[ch01-2.3-bluff]
+# Visual: Act 2: Real GPT-4o-mini Solberg 1978 bluff + live odds ('argues' 50.4%, 'interplay' 42.5%) + 96% Fluency vs. 0% Grounding.
+Now ask that exact same model to explain Dr. Maren Solberg's famous 1978 Uppsala lecture on "Harmonic Buoyancy"—a scholar and lecture we completely invented. Without any hesitation, the exact same calm, textbook tone rolls out, combining "buoyancy forces" and "harmonic oscillations" straight from the prompt words. Why? Because next-token probabilities measure what sounds likely in context—not what is actually true in the real world.
+
+# Eliza removed
+
+[ch01-2.3-narrow-vs-agi]
+# Visual: Act 3b: Quote glides to top anchor; Narrow AI (solid cobalt, every real AI today) vs. General AI / AGI (dashed open horizon, hypothetical).
+That brings us to one of the most important ideas in AI. Every real AI system today—chess engines, spam filters, photo search, and even the most advanced LLMs—is Narrow AI. It is highly capable inside its learned statistical patterns, and fragile the moment reality steps outside them. General AI—or AGI, meaning flexible, real understanding across unfamiliar worlds like a human—remains hypothetical. Now you have the full map and know how every layer works inside. In Part 3, let's put it to work.
+
+
+================================================================================
+PART 1.3 — Drawing the Line
+(content/ch01-intro-ai/parts/p3-drawing-the-line.en.json)
+================================================================================
+
+--- Beat 3.1: "AI or Not?" Categorization Lab (Interactive) ---
+
+[ch01-3.1-setup]
+# Visual: Act 1: Nested AI > ML > DL > GenAI rings beside Not AI island; transitions into interactive 11-card lab with Aurora Rim.
+Back at the start of this chapter, we sorted tools using our first instinct. Now you have the full map—from Ordinary Software and Symbolic AI all the way through Machine Learning, Deep Learning, and Generative AI. Place each of these everyday systems where it belongs based on how it works inside, not how smart it looks from the outside.
+
+# --- Interactive Checkpoint: Learner categorizes 10 everyday systems + GPS routing curveball (#11) ---
+
+[ch01-3.1-curveball-landing]
+# Visual: Act 3a: Side-by-side under-the-hood split contrasting deterministic shortest-path math with ML rush-hour forecasting.
+That final card—live GPS traffic routing—is the most useful real-world lesson in the whole chapter. Real products often combine classic engineering with machine learning, and non-AI software can be just as effective as AI. Usefulness alone does not make something AI; the mechanism working inside does.
+
+[ch01-3.1-chapter-close]
+# Visual: Act 3b: Clean horizon close ('Look past the label. Ask how it actually works inside.') and Chapter 01 completion.
+And now, whenever someone puts the "AI" label on a product or a headline, you have the tools to look past the hype—and ask how it actually works inside.

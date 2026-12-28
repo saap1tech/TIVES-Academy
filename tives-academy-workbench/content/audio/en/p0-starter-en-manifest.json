@@ -1,0 +1,43 @@
+{
+  "chapterId": "template",
+  "partId": "p0-starter",
+  "locale": "en",
+  "source": "content/template/parts/p0-starter.en.json",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+0%",
+  "updatedAt": "2026-12-15T15:01:12.785Z",
+  "cues": [
+    {
+      "id": "tpl-0.1-intro",
+      "beatId": "b1-welcome",
+      "file": "tpl-0.1-intro.mp3",
+      "bytes": 48384,
+      "text": "Welcome to Tives Academy. Every interactive lesson is built from clean, modular beats inside a responsive sixteen-by-nine stage.",
+      "sha256": "c9511f273c7dc95040e61c4d4f96ce19a6996f0150823ce7962d5a0572fad6bc"
+    },
+    {
+      "id": "tpl-0.1-flow",
+      "beatId": "b1-welcome",
+      "file": "tpl-0.1-flow.mp3",
+      "bytes": 37008,
+      "text": "Narration, vector motion, and pause-aware timing stay synchronized automatically across languages.",
+      "sha256": "6d8749e08d6a20b8ab65c957e01276afa94fdffbcb5d155115d267f877d5d08a"
+    },
+    {
+      "id": "tpl-0.2-prompt",
+      "beatId": "b2-interactive",
+      "file": "tpl-0.2-prompt.mp3",
+      "bytes": 47664,
+      "text": "When a beat invites your input, the aurora rim lights up around the workspace. Flip the toggle on stage, then mark this starter complete.",
+      "sha256": "57a6bc8f54681e1936fed92a74714b95251bef19a1286cd81ba66c70b47022d9"
+    },
+    {
+      "id": "tpl-0.2-done",
+      "beatId": "b2-interactive",
+      "file": "tpl-0.2-done.mp3",
+      "bytes": 43056,
+      "text": "All set. Progress and completion signals are now wired cleanly for both standalone play and Open edX embeds.",
+      "sha256": "aa91f718a314b8f8eced102a8182e3cdc6135e09d9f9252a968f48c30688e98b"
+    }
+  ]
+}

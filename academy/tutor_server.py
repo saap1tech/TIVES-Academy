@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from subprocess import PIPE, TimeoutExpired, run
 
+from academy import rock
 from academy.tutor import teach, grade_open, draft
 from academy.knowledge import retrieve
 from academy.mastery import review
@@ -43,6 +44,8 @@ class TutorHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.permitted():
             return self.reply(403, {"error": "host"})
+        if self.path == "/rock-health":
+            return self.reply(200, rock.health())
         if self.path == "/health":
             return self.reply(200, {"status": "ready", "retrieval": "lesson passages"})
         return self.reply(404, {"error": "route"})
@@ -57,6 +60,11 @@ class TutorHandler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(length))
             if not isinstance(data, dict):
                 raise ValueError("Expected a JSON object.")
+            if self.path == "/ask":
+                with rock.ask_slot():
+                    return self.reply(200, rock.ask(data))
+            if self.path == "/react":
+                return self.reply(200, rock.react(data))
             if self.path == "/teach":
                 return self.reply(200, teach(data.get("lesson"), data.get("question"), data.get("segment"),
                                              data.get("active_check"),data.get("selection")))
@@ -77,10 +85,14 @@ class TutorHandler(BaseHTTPRequestHandler):
             if self.path == "/grade/protocol":
                 return self.reply(200, protocol_grade(data))
             return self.reply(404, {"error": "route"})
+        except rock.Busy:
+            return self.reply(429, {"error": "tutor_busy"})
+        except rock.MissingBeat as error:
+            return self.reply(404, {"error": str(error)})
         except ValueError as error:
             return self.reply(400, {"error": str(error)})
         except (OSError, TimeoutExpired):
-            return self.reply(503, {"error": "grading_unavailable"})
+            return self.reply(503, {"error": "local_service_unavailable"})
 
 
 def main():

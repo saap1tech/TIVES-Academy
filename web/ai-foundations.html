@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#162221">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/academy.css">
+<link rel="stylesheet" href="/brand.css">
+<title>AI Foundations · TIVES Academy</title>
+<style>
+.stage-course-page{width:min(97%,100rem);margin:1rem auto 1.5rem;flex:1;display:flex;flex-direction:column;gap:1.25rem}
+.stage-toolbar{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
+.stage-chapter-tabs{display:flex;gap:.4rem;flex-wrap:wrap}
+.stage-chapter-tabs button,.stage-lang-toggle button{padding:.38rem .85rem;border:1px solid #d8d8e0;border-radius:999px;background:#fff;color:#111114;cursor:pointer;font-weight:600;font-size:.86rem}
+.stage-chapter-tabs button.is-active,.stage-lang-toggle button.is-active{background:#111114;color:#fff;border-color:#111114}
+.stage-lang-toggle{display:flex;gap:.4rem}
+.stage-course-page>iframe{display:block;width:100%;min-height:74vh;border:1px solid #eaeaea;background:#fff;border-radius:10px}
+.stage-agents{padding:1.25rem;border:1px solid rgba(15,23,42,.14);border-radius:12px;background:rgba(15,23,42,.03);transition:border-color .25s,box-shadow .25s}
+.stage-agents.is-ready{border-color:#0d9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)}
+.stage-agents-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.stage-agents-head h2{margin:0;font-size:1.15rem}
+.stage-agents-buttons{display:flex;gap:.65rem;flex-wrap:wrap}
+.stage-agents-buttons button{padding:.6rem 1.1rem;border-radius:8px;border:1px solid #0d9488;background:#0d9488;color:#fff;font-weight:600;cursor:pointer}
+.stage-agents-buttons button.secondary{background:#fff;color:#0d9488}
+.stage-agents-buttons button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:40rem){.stage-course-page{width:100%;margin:.5rem auto}.stage-course-page>iframe{min-height:80vh;border-inline:0}}
+</style>
+</head>
+<body class="academy">
+<header class="academy-top">
+  <a href="/academy.html" class="tives-wordmark"><strong>TIVES</strong> <span>Academy</span></a>
+  <nav aria-label="Academy"><a href="/academy.html#courses">Courses</a><a href="/chat.html">Talk to Fahim</a></nav>
+</header>
+<main class="stage-course-page">
+  <div class="stage-toolbar">
+    <div class="stage-chapter-tabs" id="chapter-tabs" role="tablist" aria-label="Chapter 1 parts">
+      <button type="button" data-ch="ch01-intro-ai" data-part="p1-what-is-ai" data-label="1.1 · What AI Is, and Why Rules Break" class="is-active">1.1 · What AI Is</button>
+      <button type="button" data-ch="ch01-intro-ai" data-part="p2-ai-family-and-llms" data-label="1.2 · The AI Family & LLMs">1.2 · The AI Family</button>
+      <button type="button" data-ch="ch01-intro-ai" data-part="p3-drawing-the-line" data-label="1.3 · Drawing the Line">1.3 · Drawing the Line</button>
+    </div>
+    <div class="stage-lang-toggle" role="group" aria-label="Language">
+      <button id="lang-en" type="button" class="is-active">EN</button>
+      <button id="lang-fr" type="button">FR</button>
+    </div>
+  </div>
+  <iframe id="tives-player-frame" src="/tives-player/?chapter=ch01-intro-ai&amp;part=p1-what-is-ai&amp;embed=1&amp;lang=en" title="Interactive AI Foundations stage" allow="autoplay"></iframe>
+
+  <section id="stage-agents" class="stage-agents" aria-labelledby="stage-agents-title">
+    <div class="stage-agents-head">
+      <div>
+        <h2 id="stage-agents-title">AI Foundations — Ask Fahim &amp; Assessment</h2>
+        <p id="stage-agents-sub" class="meta">Ask a question about the current beat, or generate a Quiz or Practical Exam powered by SADL-RAG &amp; Dify.</p>
+      </div>
+      <div class="stage-agents-buttons">
+        <button id="stage-quiz-btn" type="button">Take Chapter Quiz</button>
+        <button id="stage-exam-btn" type="button" class="secondary">Take Practical Exam</button>
+      </div>
+    </div>
+    <form id="stage-ask-form" class="fahim-ask-form" style="margin-top:.85rem">
+      <input id="stage-ask-input" type="text" maxlength="900" required placeholder="Ask Fahim about this stage or AI foundations…">
+      <button id="stage-ask-btn" type="submit">Ask Fahim</button>
+    </form>
+    <div id="stage-ask-out" class="fahim-dock-answer" hidden></div>
+    <div id="stage-assess-host" class="fahim-assess-host"></div>
+  </section>
+</main>
+<footer class="academy-footer"><span>TIVES Academy</span></footer>
+<script type="module">
+const $=id=>document.getElementById(id)
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}
+const courseId='ai-foundations-interactive'
+let activeCh='ch01-intro-ai', activePart='p1-what-is-ai', chapter='1.1 · What AI Is, and Why Rules Break', locale='en'
+const frame=$('tives-player-frame'), panel=$('stage-agents'), sub=$('stage-agents-sub')
+const quizBtn=$('stage-quiz-btn'), examBtn=$('stage-exam-btn'), host=$('stage-assess-host')
+const langEn=$('lang-en'), langFr=$('lang-fr')
+
+const reloadFrame=()=>{
+  frame.src=`/tives-player/?chapter=${activeCh}&part=${activePart}&embed=1&lang=${locale}`
+  $('stage-agents-title').textContent=`${chapter} — Ask Fahim & Assessment`
+}
+for(const btn of $('chapter-tabs').querySelectorAll('button')){
+  btn.onclick=()=>{
+    for(const b of $('chapter-tabs').querySelectorAll('button'))b.classList.remove('is-active')
+    btn.classList.add('is-active')
+    activeCh=btn.dataset.ch;activePart=btn.dataset.part;chapter=btn.dataset.label
+    reloadFrame()
+  }
+}
+const setLang=next=>{
+  locale=next
+  langEn.classList.toggle('is-active',locale==='en')
+  langFr.classList.toggle('is-active',locale==='fr')
+  reloadFrame()
+}
+langEn.onclick=()=>setLang('en')
+langFr.onclick=()=>setLang('fr')
+
+async function post(path, body){
+  const res=await fetch('/api/academy/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  const data=await res.json().catch(()=>({error:'Request failed.'}))
+  if(!res.ok)throw Error(data.error||'Request failed.')
+  return data
+}
+
+window.addEventListener('message',event=>{
+  const msg=event.data
+  if(!msg||typeof msg!=='object')return
+  if(msg.type==='tives-academy:complete'){
+    panel.classList.add('is-ready')
+    sub.textContent='Stage complete. Try Fahim’s Quiz Agent or Practical Exam Agent below.'
+    panel.scrollIntoView({behavior:'smooth',block:'start'})
+  }
+})
+
+$('stage-ask-form').onsubmit=async ev=>{
+  ev.preventDefault()
+  const q=$('stage-ask-input').value.trim()
+  if(!q)return
+  const out=$('stage-ask-out'), btn=$('stage-ask-btn')
+  btn.disabled=true;out.hidden=false
+  out.replaceChildren(el('p','Retrieving grounded explanation…','meta'))
+  try{
+    const res=await post('ask',{course:courseId,chapter,question:q,locale})
+    const cites=(res.citations||[]).map(c=>c.source||c).concat(res.cite||[])
+    out.replaceChildren(el('p',res.answer||''))
+    if(cites.length)out.append(el('p','Sources: '+[...new Set(cites)].join(' · '),'meta'))
+  }catch(err){out.replaceChildren(el('p',err.message,'meta'))}
+  finally{btn.disabled=false}
+}
+
+quizBtn.onclick=async()=>{
+  quizBtn.disabled=true
+  host.replaceChildren(el('p','Fahim Quiz Agent is generating questions…','meta'))
+  try{
+    const quiz=await post('quiz',{course:courseId,chapter,count:4,locale})
+    const box=el('div',null,'fahim-quiz-box')
+    box.append(el('h3',quiz.title||'AI Foundations Quiz'))
+    let score=0, answered=0
+    const scoreOut=el('p','','meta')
+    for(const [qi,q] of (quiz.questions||[]).entries()){
+      const card=el('div',null,'quiz-card')
+      card.append(el('p',`${qi+1}. ${q.prompt}`,'quiz-prompt'))
+      const fb=el('p','','meta')
+      const opts=el('div',null,'quiz-options')
+      let locked=false
+      for(const [oi,opt] of (q.options||[]).entries()){
+        const ob=el('button',opt);ob.type='button'
+        ob.onclick=()=>{
+          if(locked)return
+          locked=true;answered++
+          if(oi===q.answer){score++;ob.classList.add('is-correct')}
+          else{ob.classList.add('is-wrong');opts.children[q.answer]?.classList.add('is-correct')}
+          fb.textContent=(q.feedback?.[oi]||'')+(q.source?` · Source: ${q.source}`:'')
+          scoreOut.textContent=`Score: ${score} / ${quiz.questions.length} (${answered} answered)`
+        }
+        opts.append(ob)
+      }
+      card.append(opts,fb);box.append(card)
+    }
+    box.append(scoreOut);host.replaceChildren(box)
+  }catch(err){host.replaceChildren(el('p',err.message,'meta'))}
+  finally{quizBtn.disabled=false}
+}
+
+examBtn.onclick=async()=>{
+  examBtn.disabled=true
+  host.replaceChildren(el('p','Fahim Practical Exam Agent is creating an applied problem…','meta'))
+  try{
+    const exam=await post('exam',{course:courseId,chapter,locale})
+    const box=el('div',null,'fahim-exam-box')
+    box.append(el('h3',exam.title||'Practical Exam'),el('p',exam.scenario))
+    const tasks=el('ol')
+    for(const t of exam.tasks||[])tasks.append(el('li',t))
+    box.append(tasks)
+    const formEx=document.createElement('form')
+    const area=document.createElement('textarea')
+    area.rows=5;area.required=true;area.maxLength=4000
+    area.placeholder='Write your complete practical solution addressing each task…'
+    const submitBtn=el('button','Submit for Fahim Grading');submitBtn.type='submit'
+    const gradeBox=el('div',null,'exam-grade')
+    formEx.append(area,submitBtn,gradeBox)
+    formEx.onsubmit=async ev=>{
+      ev.preventDefault();submitBtn.disabled=true
+      gradeBox.replaceChildren(el('p','Fahim is grading your solution…','meta'))
+      try{
+        const res=await post('exam/grade',{course:courseId,exam,submission:area.value,locale})
+        gradeBox.replaceChildren(el('h4',`Score: ${res.score}/100 · ${res.passed?'Passed':'Needs revision'}`),el('p',res.summary||''))
+        const ul=el('ul')
+        for(const c of res.criteria||[])ul.append(el('li',`${c.passed?'✓':'✗'} ${c.criterion} — ${c.feedback}`))
+        gradeBox.append(ul)
+      }catch(err){gradeBox.replaceChildren(el('p',err.message,'meta'))}
+      finally{submitBtn.disabled=false}
+    }
+    box.append(formEx);host.replaceChildren(box)
+  }catch(err){host.replaceChildren(el('p',err.message,'meta'))}
+  finally{examBtn.disabled=false}
+}
+</script>
+</body>
+</html>

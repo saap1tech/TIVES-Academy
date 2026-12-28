@@ -1,0 +1,243 @@
+{
+  "locale": "fr",
+  "ttsVoice": "fr-FR-HenriNeural",
+  "chapterId": "ch01-intro-ai",
+  "partId": "p2-ai-family-and-llms",
+  "title": "La famille de l'IA : des indices à l'autocomplétion",
+  "strings": {
+    "part.kicker": "CHAPITRE 01 · PARTIE 1.2",
+    "b1.title": "Gravir les couches : la carte de la famille IA",
+    "b1.ring.ai": "Intelligence Artificielle",
+    "b1.ring.symbolic": "IA symbolique",
+    "b1.ring.ml": "Machine Learning",
+    "b1.ring.dl": "Deep Learning",
+    "b1.ring.genai": "IA générative",
+    "b1.ring.diffusion": "Diffusion (images / vidéo)",
+    "b1.ring.autoregressive": "Autorégressif → LLM (texte)",
+    "b1.axis.human": "L'humain précise",
+    "b1.axis.machine": "La machine déduit",
+    "b1.s1.cluesLabel": "1 · L'humain choisit les indices",
+    "b1.s1.clueSender": "Expéditeur connu ?",
+    "b1.s1.clueLinks": "Nombre de liens",
+    "b1.s1.clueWords": "« GRATUIT » / « colis »",
+    "b1.s1.pastLabel": "2 · La machine calcule les probabilités sur des millions d'e-mails",
+    "b1.s1.exCoworker": "« GRATUIT » + collègue",
+    "b1.s1.exCoworkerOdds": "2 % spam · presque toujours vrai",
+    "b1.s1.exStranger": "« colis » + inconnu",
+    "b1.s1.exStrangerOdds": "97 % spam · presque toujours spam",
+    "b1.dl.stage.pixels": "Pixels bruts",
+    "b1.dl.stage.edges": "Lignes et bords",
+    "b1.dl.stage.shapes": "Courbes et formes",
+    "b1.dl.stage.object": "« 7 » ou « chien »",
+    "b1.s2.autoFeatures": "La machine apprend ses propres indices couche par couche",
+    "b1.s2.digitSeven": "7",
+    "b1.s3.diffCaption": "Bruit aléatoire → sculpté en image",
+    "b1.s3.llmBadge": "LLM",
+    "b1.s3.contextWords": "« Il était une »",
+    "b1.s3.nextWord": "« fois »",
+    "b1.s3.arCaption": "Un mot à la fois · réinjecté (ChatGPT)",
+    "b1.segue.phone": "Clavier de téléphone vs LLM",
+    "b1.s3.phoneChain": "« Je ne suis pas sûr que vous avez un bon temps de... »",
+    "b1.s3.phoneShort": "Clavier mobile · petite taille → charabia",
+    "b1.s3.vs": "vs",
+    "b1.s3.llmChain": "Même jeu du mot suivant · essais et dialogues",
+    "b1.s3.dialUp": "Voyez la fluidité apparaître quand la taille augmente →",
+
+    "b2.title": "L'autocomplétion à grande échelle",
+    "b2.prompt.label": "Prompt",
+    "b2.prompt.drainedPool": "The neighborhood swimming pool had been drained for repairs all summer, so when Leo leaned over the edge and looked down into the deep end,",
+    "b2.tier.small": "Petit · 3B (Llama 3.2 3B)",
+    "b2.tier.medium": "Moyen · 9B (Qwen 3.5 9B)",
+    "b2.tier.large": "Grand · 70B (Llama 3.3 70B)",
+    "b2.panel.nextToken": "Probabilités du mot suivant",
+    "b2.loop.rank": "1 · Classer",
+    "b2.loop.pick": "2 · Choisir",
+    "b2.loop.append": "3 · Ajouter",
+    "b2.loop.repeat": "4 · Répéter",
+    "b2.diag.smallShort": "Oublie que la piscine est vide",
+    "b2.diag.mediumShort": "Plus de poissons — suppose encore de l'eau",
+    "b2.ladder.title": "MONTÉE EN ÉCHELLE",
+    "b2.scale.smallShort": "3B",
+    "b2.ladder.smallName": "Llama 3.2 3B",
+    "b2.ladder.smallTag": "Oublie la piscine vide",
+    "b2.scale.medShort": "9B",
+    "b2.ladder.medName": "Qwen 3.5 9B",
+    "b2.ladder.medTag": "Suppose encore de l'eau",
+    "b2.scale.largeShort": "70B",
+    "b2.ladder.largeName": "Llama 3.3 70B",
+    "b2.ladder.largeTag": "Suit toute la scène",
+    "b2.callout.sameEngine": "Exactement le même moteur probabiliste — seule la taille a changé",
+    "b2.engine.coreLabel": "MÊME BOUCLE INTERNE",
+
+    "b3.title": "Où la fluidité échoue : IA étroite vs IA générale",
+    "b3.model.badge": "Capture réelle · openai/gpt-4o-mini",
+    "b3.probe1.title": "Test 1 · Le piège du schéma familier",
+    "b3.probe1.prompt": "I want to wash my car. The car wash is 50 meters away from my house. Should I walk or drive?",
+    "b3.carwash.drivingMissing": "' driving' — absent du top 5",
+    "b3.carwash.home": "MAISON",
+    "b3.carwash.dist": "50 m",
+    "b3.carwash.wash": "LAVAGE",
+    "b3.carwash.stranded": "VOITURE RESTÉE LÀ ?",
+    "b3.probe2.title": "Test 2 · Le bluff assuré",
+    "b3.probe2.prompt": "In two sentences, explain the main argument of Dr. Maren Solberg's famous 1978 Uppsala lecture on 'Harmonic Buoyancy.'",
+    "b3.probe2.badge": "Chercheuse et conférence 100 % fictives",
+    "b3.bluff.subjectTag": "SUJET INVENTÉ · CONFÉRENCE D'UPPSALA 1978",
+    "b3.bluff.stepArgues": "PROBABILITÉS · ' argues' (50,4 %)",
+    "b3.bluff.stepInterplay": "PROBABILITÉS · ' interplay' (42,5 %)",
+    "b3.bluff.zeroRecords": "0 archive trouvée · Inventé",
+    "b3.bluff.takeawayShort": "Des mots probables peuvent paraître tout à fait fiables — même quand le sujet n'existe pas.",
+    "b3.eliza.title": "ELIZA (1966) · Joseph Weizenbaum, MIT",
+    "b3.eliza.termHeader": "MAC TIME-SHARING · SCRIPT DOCTOR (1966)",
+    "b3.eliza.ruleNote": "Règle symbolique : « Je suis [X] » → « Pourquoi êtes-vous [X] ? » · Zéro compréhension",
+    "b3.eliza.effectLine": "L'effet ELIZA — le cerveau humain prête automatiquement un esprit à un texte fluide.",
+    "b3.mitchell.quote": "« La compétence sans la compréhension. »",
+    "b3.eliza.citation": "Weizenbaum (1966), Communications of the ACM · Mitchell (2019), compétence sans compréhension",
+    "b3.narrow.badge": "TOUTE IA RÉELLE AUJOURD'HUI",
+    "b3.narrow.title": "IA étroite",
+    "b3.narrow.ex1": "Échecs",
+    "b3.narrow.ex2": "Filtres anti-spam",
+    "b3.narrow.ex3": "Recherche photo",
+    "b3.narrow.ex4": "Grands LLM",
+    "b3.narrow.desc": "Très efficace dans ses schémas appris ; fragile en dehors. Toute IA réelle aujourd'hui.",
+    "b3.narrow.descLine1": "Très efficace dans ses schémas appris ;",
+    "b3.narrow.descLine2": "fragile dès que la réalité en sort.",
+    "b3.agi.badge": "ENCORE HYPOTHÉTIQUE",
+    "b3.agi.title": "IA générale (AGI)",
+    "b3.agi.horizonTag": "Monde ouvert · non construite",
+    "b3.agi.desc": "Compréhension souple et réelle face à des mondes inconnus. Encore hypothétique.",
+    "b3.agi.descLine1": "Compréhension souple et réelle face à",
+    "b3.agi.descLine2": "des mondes inconnus — comme un humain."
+  },
+  "beats": [
+    {
+      "id": "b1-earning-the-map",
+      "code": "2.1",
+      "title": "Gravir les couches : la carte de la famille IA",
+      "enabled": true,
+      "type": "narrative",
+      "cues": [
+        {
+          "id": "ch01-2.1-framing-symbolic",
+          "text": "On utilise souvent « IA », « Machine Learning », « Deep Learning », « IA générative » et « LLM » comme s'ils voulaient dire la même chose. Ce n'est pourtant pas le cas. [[axis]]Ce sont des couches emboîtées, séparées par la réponse à une question : quelle part l'humain précise-t-il, et quelle part la machine apprend-elle à partir des données ? [[symbolic]]Sur le cercle le plus large se trouve l'IA symbolique, comme l'ordinateur d'échecs Deep Blue. Les humains écrivent les règles exactes et les formules d'évaluation, et la machine explore des millions de coups.",
+          "visual": "Act 1a (S1-A): Outer Artificial Intelligence ring + Symbolic AI chess knight anchored outside ML, with Human specifies <-> Machine infers axis.",
+          "pauseAfterMs": 380
+        },
+        {
+          "id": "ch01-2.1-machine-learning",
+          "text": "[[mlRing]]Un niveau plus profond, c'est le Machine Learning, le terrain idéal pour notre filtre anti-spam. [[clues]]Au lieu d'écrire des règles strictes, un humain choisit quels indices mesurer sur chaque e-mail : [[clueSender]]connaissez-vous l'expéditeur ? [[clueLinks]]Combien y a-t-il de liens ? [[clueWords]]Contient-il des mots comme « GRATUIT » ou « colis » ? [[pastEmails]]Ensuite, on donne au programme des millions d'anciens e-mails déjà étiquetés vrai ou spam. Il compte la fréquence à laquelle chaque combinaison d'indices correspondait à un spam ou à un vrai message, et construit un sens statistique des probabilités. [[exCoworker]]Intuitivement, « GRATUIT » envoyé par un collègue n'est presque jamais un spam, [[exStranger]]alors que « colis » envoyé par un inconnu qui demande votre adresse est presque toujours un spam. Concrètement, cette intuition que nous avons devient des statistiques pures et dures du côté de la machine.",
+          "visual": "Act 1b (S1-A): Machine Learning ring inside AI, 3 human-picked clue pills, labeled email dot field, and 2% vs. 97% odds bars.",
+          "pauseAfterMs": 400
+        },
+        {
+          "id": "ch01-2.1-deep-learning",
+          "text": "Mais si vous essayez cela sur une image, comme lire un sept écrit à la main ou chercher « chien » dans les photos de votre téléphone, ça ne marche plus. [[pixels]]Tout ce que voit l'ordinateur, c'est une grille de valeurs de luminosité pour chaque pixel. Il n'y a aucun indice prêt à l'emploi, et personne ne peut concevoir une formule pour un indice comme « une oreille de chien dans la pénombre ». [[stackTitle]]Le Deep Learning résout ce problème en empilant de nombreuses couches simples directement sur les données brutes. [[edges]]Les premières couches repèrent de petites lignes et des bords. [[shapes]]Les couches intermédiaires les assemblent en courbes et en formes. [[decision]]Les dernières couches réunissent ces éléments pour décider : « sept » ou « chien ». [[deep]]C'est cet empilement de couches qui le rend « profond ». En un sens, le Deep Learning, c'est du Machine Learning, sauf que la machine apprend ses propres indices en plus d'apprendre à les interpréter. Là encore, tout repose entièrement sur les mathématiques et les statistiques.",
+          "visual": "Act 2 (S2-B): Raw pixel grid flowing through 4 slanted depth layers (edges -> shapes -> decision) to output '7'.",
+          "pauseAfterMs": 420
+        },
+        {
+          "id": "ch01-2.1-genai-llms",
+          "text": "Tout ce que nous avons vu jusqu'ici produit une étiquette : spam, sept ou chien. [[breadcrumb]]Le dernier niveau, l'IA générative, utilise le Deep Learning non pas pour classer ce qui existe, mais pour créer du nouveau contenu. Deux grandes familles dominent ce domaine. [[diffStart]]Les modèles de diffusion créent des images et des vidéos en partant d'un bruit aléatoire pur [[diffClear]]et en prédisant à quoi ressemble une version plus nette de l'image à partir de la description, [[diffDone]]pour aboutir à une image finie en quelques étapes, uniquement à partir de cette description. [[arStart]]Les modèles autorégressifs construisent leur réponse un morceau à la fois. [[arNext]]Ils utilisent tout ce qui a déjà été écrit pour prédire ce qui vient ensuite, [[arLoop]]l'ajoutent, puis recommencent. Quand un modèle autorégressif est entraîné sur d'immenses volumes de texte pour prédire le mot suivant, c'est un Grand Modèle de Langage — un LLM — le moteur derrière des outils comme ChatGPT.",
+          "visual": "Act 3a (S3-B): Earned AI > ML > DL > GenAI breadcrumb; Diffusion live denoising on left; Autoregressive LLM next-word loop on right.",
+          "pauseAfterMs": 420
+        },
+        {
+          "id": "ch01-2.1-autocomplete-segue",
+          "text": "Mais attendez une seconde : prédire le mot suivant une étape à la fois ? [[segue]]Cela ressemble terriblement à l'autocomplétion de votre téléphone. Vous avez forcément déjà essayé d'appuyer plusieurs fois sur la suggestion du milieu, et de voir le texte tourner vite au charabia. Alors, comment un LLM qui joue exactement au même jeu du mot suivant peut-il rédiger des essais ou tenir des conversations cohérentes ? La réponse courte, c'est la taille — et vous allez voir la fluidité apparaître à mesure qu'on augmente l'échelle.",
+          "visual": "Act 3b (S3-B): Phone keyboard autocomplete gibberish vs. LLM scale segue into Beat 2.2.",
+          "pauseAfterMs": 450
+        }
+      ],
+      "stageSurface": {
+        "targets": [
+          { "id": "ai-family-map", "description": "Nested AI -> ML -> DL -> Generative AI (Diffusion / Autoregressive LLMs) map with Symbolic AI in the outer ring." },
+          { "id": "dl-pipeline", "description": "Stacked Deep Learning pipeline from raw pixels to edges, shapes, and final label." }
+        ],
+        "params": [],
+        "demos": []
+      }
+    },
+    {
+      "id": "b2-scaling-autocomplete",
+      "code": "2.2",
+      "title": "L'autocomplétion à grande échelle",
+      "enabled": true,
+      "type": "narrative",
+      "cues": [
+        {
+          "id": "ch01-2.2-setup",
+          "text": "[[prompt]]Nous allons utiliser cette phrase de départ en anglais, qui raconte que la piscine du quartier a été vidée tout l'été pour travaux, et que Léo se penche au bord du grand bain. [[panel]]À côté du curseur, vous voyez la vraie liste classée des prochains mots candidats et leurs probabilités : [[loop]]classer, choisir, ajouter, répéter. Nous allons exécuter exactement la même boucle sur trois tailles de modèles, en ne changeant que l'échelle.",
+          "visual": "Act 1 (S1-A): Floating ranked next-token probability dropdown gliding under the cursor across 8 real tokens with 4-step loop strip.",
+          "pauseAfterMs": 350
+        },
+        {
+          "id": "ch01-2.2-small",
+          "text": "[[smallStart]]D'abord, un petit modèle. [[smallStream]]Regardez sa liste de probabilités choisir « fish », « swimming », « murky » et « water » — des poissons nageant dans une eau trouble. Chaque paire de mots voisins sonne bien prise isolément, car « piscine » et « grand bain » évoquent fortement l'eau. [[smallVerdict]]Comme il ne suit que des motifs courts, le petit modèle n'a pas la complexité statistique nécessaire pour comprendre que la piscine a été vidée tout l'été.",
+          "visual": "Act 2a (S2-B, top band): Real Llama 3.2 3B completion + live probability panel spotlighting fish, swimming, murky, water.",
+          "pauseAfterMs": 380
+        },
+        {
+          "id": "ch01-2.2-medium",
+          "text": "[[medStart]]Passons maintenant à un modèle de taille moyenne. C'est exactement le même moteur de sélection de mots. [[medStream]]Cette fois, il abandonne les poissons et repère l'abandon des lieux : « a thick layer of green algae », une épaisse couche d'algues vertes. [[medVerdict]]Pourtant, des traces d'eau s'infiltrent encore : « floating debris », des débris qui flottent, et un fond complètement caché.",
+          "visual": "Act 2b (S2-B, bottom band): Real Qwen 3.5 9B completion + live probability panel spotlighting green, algae, floating, debris.",
+          "pauseAfterMs": 380
+        },
+        {
+          "id": "ch01-2.2-large",
+          "text": "[[ladder]]Sautons maintenant à un grand modèle. [[stream]]Regardez exactement la même liste de probabilités choisir « vast », « empty », « concrete » et « basin » — un vaste bassin de béton vide, décrivant clairement l'eau absente, le béton fissuré et les feuilles mortes. [[sameEngine]]Rien n'a changé dans la méthode ; personne n'a ajouté de module de réflexion. Il prédit toujours un mot probable à la fois, mais il suit un contexte bien plus long grâce à des schémas statistiques beaucoup plus riches.",
+          "visual": "Act 3 (S3-B): Left 3B -> 9B -> 70B proportional scale ladder + live Llama 3.3 70B stream spotlighting vast, empty, concrete, basin, replaced.",
+          "pauseAfterMs": 420
+        },
+        {
+          "id": "ch01-2.2-handoff",
+          "text": "Quand un grand modèle écrit aussi clairement, on a l'impression qu'il comprend vraiment la scène. Mais est-ce le cas ? Testons un vrai LLM grand public et voyons où la fluidité se brise.",
+          "visual": "Act 3 settle: Hold scale ladder & takeaway bar cleanly into Beat 2.3.",
+          "pauseAfterMs": 450
+        }
+      ],
+      "stageSurface": {
+        "targets": [
+          { "id": "autocomplete-stage", "description": "Prompt + streaming completion panel with ranked next-token probability list." },
+          { "id": "scale-indicator", "description": "Small (3B) -> Medium (9B) -> Large (70B) scale progression indicator." }
+        ],
+        "params": [],
+        "demos": []
+      }
+    },
+    {
+      "id": "b3-fluency-vs-understanding",
+      "code": "2.3",
+      "title": "Où la fluidité échoue : IA étroite vs IA générale",
+      "enabled": true,
+      "type": "narrative",
+      "cues": [
+        {
+          "id": "ch01-2.3-car-wash",
+          "text": "[[prompt]]Voici une vraie réponse de GPT-4o-mini à une question toute simple : « Je veux laver ma voiture. La station de lavage est à 50 mètres de chez moi. Dois-je y aller à pied ou en voiture ? » [[odds]]Regardez ses probabilités : « walking » — marcher — arrive directement en tête, [[missing]]tandis que « driving » — conduire — n'apparaît même pas dans le top cinq. [[streamWalk]]Il recommande calmement de marcher pour prendre l'air, [[punchline]]en ajoutant que vous n'aurez pas à vous soucier du stationnement — [[stranded]]oubliant totalement que la voiture doit arriver jusqu'à la station de lavage. Un schéma familier — « 50 mètres, à pied ou en voiture ? » — a pris le dessus sur le simple bon sens.",
+          "visual": "Act 1 (S1-A): Real GPT-4o-mini Car Wash 50m capture + top-4 probability bars + 50m road vignette with stranded car.",
+          "pauseAfterMs": 420
+        },
+        {
+          "id": "ch01-2.3-bluff",
+          "text": "[[intro]]Demandons maintenant à ce même modèle d'expliquer la célèbre conférence d'Uppsala de 1978 du docteur Maren Solberg sur la « flottabilité harmonique » — une chercheuse et une conférence entièrement inventées. [[stream]]Sans la moindre hésitation, le même ton calme et académique se déploie, [[interplay]]combinant « forces de flottabilité » et « oscillations harmoniques » directement à partir des mots de la question. [[fluency]]Pourquoi ? Parce que les probabilités du mot suivant mesurent ce qui semble plausible dans le contexte — [[grounding]]pas ce qui est réellement vrai dans le monde.",
+          "visual": "Act 2 (S2-B): Real GPT-4o-mini Solberg 1978 bluff + live odds ('argues' 50.4%, 'interplay' 42.5%) + 96% Fluency vs. 0% Grounding.",
+          "pauseAfterMs": 420
+        },
+        {
+          "id": "ch01-2.3-narrow-vs-agi",
+          "text": "Cela nous amène à l'une des distinctions les plus importantes en IA. [[narrow]]Tout système d'IA réel aujourd'hui — moteurs d'échecs, filtres anti-spam, recherche photo, et même les LLM les plus avancés — est une IA étroite. Très performante à l'intérieur de ses schémas statistiques appris, et fragile dès que la réalité en sort. [[agi]]L'IA générale — ou AGI, une compréhension souple et réelle dans des mondes inconnus comme un humain — reste hypothétique. [[close]]Vous avez maintenant la carte complète et vous savez comment chaque couche fonctionne à l'intérieur. Dans la Partie 3, mettons tout cela en pratique.",
+          "visual": "Act 3 (S3-A): Narrow AI (solid cobalt, every real AI today) vs. General AI / AGI (dashed open horizon, hypothetical).",
+          "pauseAfterMs": 450
+        }
+      ],
+      "stageSurface": {
+        "targets": [
+          { "id": "probe-car-wash", "description": "Real GPT-4o-mini Car Wash 50m trap panel." },
+          { "id": "probe-bluff", "description": "Real GPT-4o-mini Dr. Maren Solberg 1978 Harmonic Buoyancy bluff panel." },
+          { "id": "narrow-vs-agi", "description": "Narrow AI vs. General AI (AGI) comparison." }
+        ],
+        "params": [],
+        "demos": []
+      }
+    }
+  ]
+}

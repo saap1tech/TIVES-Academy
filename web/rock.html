@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#162221">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/academy.css">
+<link rel="stylesheet" href="/brand.css">
+<title>Neural Networks · TIVES Academy</title>
+<style>
+.rock-course-page{width:min(97%,100rem);margin:1rem auto 1.5rem;flex:1;display:flex;flex-direction:column;gap:1.25rem}
+.rock-course-page>iframe{display:block;width:100%;min-height:74vh;border:1px solid #d9e3e8;background:#fff;border-radius:10px}
+.rock-agents{padding:1.25rem;border:1px solid rgba(15,23,42,.14);border-radius:12px;background:rgba(15,23,42,.03);transition:border-color .25s,box-shadow .25s}
+.rock-agents.is-ready{border-color:#00786d;box-shadow:0 0 0 3px rgba(0,120,109,.15)}
+.rock-agents-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.rock-agents-head h2{margin:0;font-size:1.15rem}
+.rock-agents-buttons{display:flex;gap:.65rem;flex-wrap:wrap}
+.rock-agents-buttons button{padding:.6rem 1.1rem;border-radius:8px;border:1px solid #00786d;background:#00786d;color:#fff;font-weight:600;cursor:pointer}
+.rock-agents-buttons button.secondary{background:#fff;color:#00786d}
+.rock-agents-buttons button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:40rem){.rock-course-page{width:100%;margin:.5rem auto}.rock-course-page>iframe{min-height:80vh;border-inline:0}}
+</style>
+</head>
+<body class="academy">
+<header class="academy-top">
+  <a href="/academy.html" class="tives-wordmark"><strong>TIVES</strong> <span>Academy</span></a>
+  <nav aria-label="Academy"><a href="/academy.html#courses">Courses</a><a href="/chat.html">Talk to Fahim</a></nav>
+</header>
+<main class="rock-course-page">
+  <iframe id="rock-frame" src="/rock/" title="Interactive neural networks whiteboard" allow="autoplay"></iframe>
+
+  <section id="rock-agents" class="rock-agents" aria-labelledby="rock-agents-title">
+    <div class="rock-agents-head">
+      <div>
+        <h2 id="rock-agents-title">Chapter 3: Hidden Space &amp; Learning — Fahim Assessment</h2>
+        <p id="rock-agents-sub" class="meta">Finish Chapter 3 or test your understanding anytime with Fahim’s Quiz Agent and Practical Exam Agent (powered by SADL-RAG &amp; Dify).</p>
+      </div>
+      <div class="rock-agents-buttons">
+        <button id="rock-quiz-btn" type="button">Take Chapter Quiz</button>
+        <button id="rock-exam-btn" type="button" class="secondary">Take Practical Exam</button>
+      </div>
+    </div>
+    <div id="rock-assess-host" class="fahim-assess-host"></div>
+  </section>
+</main>
+<footer class="academy-footer"><span>TIVES Academy</span></footer>
+<script type="module">
+const $=id=>document.getElementById(id)
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}
+const courseId='neural-networks-from-farms'
+const chapter='Chapter 3: Hidden Space & Learning'
+const host=$('rock-assess-host'), panel=$('rock-agents'), sub=$('rock-agents-sub')
+const quizBtn=$('rock-quiz-btn'), examBtn=$('rock-exam-btn')
+
+async function post(path, body){
+  const res=await fetch('/api/academy/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  const data=await res.json().catch(()=>({error:'Request failed.'}))
+  if(!res.ok)throw Error(data.error||'Request failed.')
+  return data
+}
+
+// Highlight and scroll into view when the learner finishes Chapter 3 inside the Rock player
+window.addEventListener('message',event=>{
+  const msg=event.data
+  if(!msg||typeof msg!=='object')return
+  if(msg.type==='tives-academy:complete'&&(msg.chapterId==='rock-chapter-3'||msg.partId==='rock-hidden-space')){
+    panel.classList.add('is-ready')
+    sub.textContent='Chapter 3 complete! Choose Fahim’s Quiz Agent or Practical Exam Agent below.'
+    panel.scrollIntoView({behavior:'smooth',block:'start'})
+  }
+})
+
+quizBtn.onclick=async()=>{
+  quizBtn.disabled=true
+  host.replaceChildren(el('p','Fahim Quiz Agent is generating questions from Chapter 3 & Dify sources…','meta'))
+  try{
+    const quiz=await post('quiz',{course:courseId,chapter,count:4,locale:'en'})
+    const box=el('div',null,'fahim-quiz-box')
+    box.append(el('h3',quiz.title||'Chapter 3 Quiz'))
+    let score=0, answered=0
+    const scoreOut=el('p','','meta')
+    for(const [qi,q] of (quiz.questions||[]).entries()){
+      const card=el('div',null,'quiz-card')
+      card.append(el('p',`${qi+1}. ${q.prompt}`,'quiz-prompt'))
+      const fb=el('p','','meta')
+      const opts=el('div',null,'quiz-options')
+      let locked=false
+      for(const [oi,opt] of (q.options||[]).entries()){
+        const ob=el('button',opt);ob.type='button'
+        ob.onclick=()=>{
+          if(locked)return
+          locked=true;answered++
+          if(oi===q.answer){score++;ob.classList.add('is-correct')}
+          else{ob.classList.add('is-wrong');opts.children[q.answer]?.classList.add('is-correct')}
+          fb.textContent=(q.feedback?.[oi]||'')+(q.source?` · Source: ${q.source}`:'')
+          scoreOut.textContent=`Score: ${score} / ${quiz.questions.length} (${answered} answered)`
+        }
+        opts.append(ob)
+      }
+      card.append(opts,fb);box.append(card)
+    }
+    box.append(scoreOut)
+    host.replaceChildren(box)
+  }catch(err){host.replaceChildren(el('p',err.message,'meta'))}
+  finally{quizBtn.disabled=false}
+}
+
+examBtn.onclick=async()=>{
+  examBtn.disabled=true
+  host.replaceChildren(el('p','Fahim Practical Exam Agent is creating a hands-on Hidden Space & Learning problem…','meta'))
+  try{
+    const exam=await post('exam',{course:courseId,chapter,locale:'en'})
+    const box=el('div',null,'fahim-exam-box')
+    box.append(el('h3',exam.title||'Chapter 3 Practical Exam'),el('p',exam.scenario))
+    const tasks=el('ol')
+    for(const t of exam.tasks||[])tasks.append(el('li',t))
+    box.append(tasks)
+    if((exam.hints||[]).length){
+      const det=el('details');det.append(el('summary','Need a hint?'))
+      const hl=el('ul');for(const h of exam.hints)hl.append(el('li',h))
+      det.append(hl);box.append(det)
+    }
+    if((exam.sources||[]).length)box.append(el('p','Sources: '+exam.sources.join(' · '),'meta'))
+    const formEx=document.createElement('form')
+    const area=document.createElement('textarea')
+    area.rows=5;area.required=true;area.maxLength=4000
+    area.placeholder='Write your complete practical solution addressing each task…'
+    const submitBtn=el('button','Submit for Fahim Grading');submitBtn.type='submit'
+    const gradeBox=el('div',null,'exam-grade')
+    formEx.append(area,submitBtn,gradeBox)
+    formEx.onsubmit=async ev=>{
+      ev.preventDefault()
+      submitBtn.disabled=true
+      gradeBox.replaceChildren(el('p','Fahim is grading your practical solution…','meta'))
+      try{
+        const res=await post('exam/grade',{course:courseId,exam,submission:area.value,locale:'en'})
+        gradeBox.replaceChildren(
+          el('h4',`Score: ${res.score}/100 · ${res.passed?'Passed':'Needs revision'}`),
+          el('p',res.summary||'')
+        )
+        const ul=el('ul')
+        for(const c of res.criteria||[])ul.append(el('li',`${c.passed?'✓':'✗'} ${c.criterion} — ${c.feedback}`))
+        gradeBox.append(ul)
+      }catch(err){gradeBox.replaceChildren(el('p',err.message,'meta'))}
+      finally{submitBtn.disabled=false}
+    }
+    box.append(formEx)
+    host.replaceChildren(box)
+  }catch(err){host.replaceChildren(el('p',err.message,'meta'))}
+  finally{examBtn.disabled=false}
+}
+</script>
+</body>
+</html>

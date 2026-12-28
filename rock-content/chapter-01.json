@@ -1,0 +1,148 @@
+{
+  "chapter": 1,
+  "id": "ch1-the-problem",
+  "title": "The Problem",
+  "voice": {
+    "perspective": "collaborative-first-person",
+    "tone": "calm, conversational, direct — uses 'we'/'let's' for shared exploration and 'I'/'me' only for direct 1-on-1 conversation; never mentions 'the glow', never cheerleads"
+  },
+  "beats": [
+    {
+      "id": "beat-1.1",
+      "title": "The Setting",
+      "type": "narrative",
+      "onEnd": "autoplay",
+      "cues": [
+        {
+          "id": "1.1-opener-factors",
+          "slice": "1.0-opener",
+          "visual": "Multiple real-world environmental factors (sunlight, soil, pests, temperature, rainfall, wind) flow into Yield.",
+          "text": "Suppose we want to predict whether a farm's harvest will be good or poor. Plant yields depend on sunlight, soil, pests, weather, and dozens of other factors."
+        },
+        {
+          "id": "1.1a-simplify",
+          "slice": "1.1a",
+          "visual": "Extra factors fade away cleanly, narrowing into Variant B: (Temperature, Rainfall) → Yield.",
+          "text": "To get a feel for the problem, let's simplify the world down to just two factors: temperature and rainfall."
+        },
+        {
+          "id": "1.1b-space",
+          "slice": "1.1b",
+          "visual": "Variant B unfolds into the 2D Tactile Rulers plane with the HARVEST key.",
+          "text": "We can plot every past farm onto a two-dimensional plane using those two measurements."
+        },
+        {
+          "id": "1.1b-examples",
+          "slice": "1.1b",
+          "visual": "Sliding axis beads dial in two example farms (24 °C, 68 mm — Good yield, and 36 °C, 18 mm — Poor yield).",
+          "text": "Each marker is a past farm — green for a good yield, red for a poor yield."
+        },
+        {
+          "id": "1.1c-dataset",
+          "slice": "1.1c",
+          "visual": "All 334 Atoll & Valleys historical farms bloom onto the plane; live hover inspection is active.",
+          "text": "When we plot a few hundred past farms, a clear pattern starts to show up.",
+          "pauseAfterMs": 2600
+        }
+      ]
+    },
+    {
+      "id": "beat-1.2",
+      "title": "Your Turn",
+      "type": "interactive",
+      "onEnd": "pause",
+      "cues": [
+        {
+          "id": "1.2-handoff",
+          "slice": "1.2b",
+          "visual": "Aurora Rim activates, background dots ease to 0.40 opacity, and all 4 curated '?' farms drop in simultaneously.",
+          "text": "Now here are four new farms with unknown outcomes. Click each marker to classify it as good or poor, then submit when you're ready."
+        },
+        {
+          "id": "1.2-debrief",
+          "slice": "1.2b",
+          "visual": "On Submit, Aurora Rim recedes and all 4 farms reveal simultaneously (solid-black Correct/Wrong pills + bottom-bar summary).",
+          "mode": "llm-narrator-debrief",
+          "allowSilence": true,
+          "note": "Live unified first-person narrator reaction grounded in the 4 farms' plain visual context + optional spotlight on farm-1..farm-4; stays silent on an effortless 4/4."
+        }
+      ]
+    },
+    {
+      "id": "beat-1.3",
+      "title": "Try Writing the Rule",
+      "type": "interactive",
+      "onEnd": "pause",
+      "cues": [
+        {
+          "id": "1.3-bridge",
+          "slice": "1.3b",
+          "visual": "Beat 1.2 markers fade away while the full 334-farm regional map remains visible at full opacity.",
+          "text": "Looking at this map, our eyes can trace where good and poor yields cluster. Turning that intuition into a rule a computer can run is much harder — so let's build up to it, one pattern at a time."
+        },
+        {
+          "id": "1.3-step-1-vertical",
+          "slice": "1.3b",
+          "visual": "Regional farm map swaps out and Step 1 (vertical split) blooms in; Aurora Rim + Floating Capsule activate.",
+          "text": "Let's start with a clean split. How would you write a rule to separate good yields from poor yields here?"
+        },
+        {
+          "id": "1.3-step-2-diagonal",
+          "slice": "1.3b",
+          "visual": "Farms swap to Step 2 (diagonal split) after solving Step 1; Aurora Rim re-activates.",
+          "text": "Now both temperature and rainfall matter together. What rule would you write here?"
+        },
+        {
+          "id": "1.3-step-2-diagonal-assisted",
+          "slice": "1.3b",
+          "visual": "Farms swap to Step 2 (diagonal split) after guided Step 1; Aurora Rim re-activates.",
+          "text": "Now let's try one where temperature and rainfall work together. What rule would you write here?"
+        },
+        {
+          "id": "1.3-step-2-diagonal-skipped",
+          "slice": "1.3b",
+          "visual": "Farms swap to Step 2 (diagonal split) after skipping Step 1; Aurora Rim re-activates.",
+          "text": "Here is the next pattern, where temperature and rainfall work together. How would you separate good yields from poor yields here?"
+        },
+        {
+          "id": "1.3-step-3-circle",
+          "slice": "1.3b",
+          "visual": "Farms swap to Step 3 (circular Goldilocks zone) after solving Step 2; Aurora Rim re-activates.",
+          "text": "Let's step it up once more. No straight line works here — how would you describe a rule for this pattern?"
+        },
+        {
+          "id": "1.3-step-3-circle-assisted",
+          "slice": "1.3b",
+          "visual": "Farms swap to Step 3 (circular Goldilocks zone) after guided Step 2; Aurora Rim re-activates.",
+          "text": "Let's look at one more shape. A straight line won't separate these farms — how would you write a rule here?"
+        },
+        {
+          "id": "1.3-step-3-circle-skipped",
+          "slice": "1.3b",
+          "visual": "Farms swap to Step 3 (circular Goldilocks zone) after skipping Step 2; Aurora Rim re-activates.",
+          "text": "Here is a third pattern where a straight line no longer works. How would you separate good yields from poor yields here?"
+        },
+        {
+          "id": "1.3-step-4-complex",
+          "slice": "1.3b",
+          "visual": "Farms swap back to the full 334-farm map; Aurora Rim re-activates.",
+          "text": "Now let's bring our full farm map back up. How would you write a general rule for all of these farms?"
+        },
+        {
+          "id": "1.3-close-stumped",
+          "slice": "1.3b",
+          "visual": "Aurora Rim recedes; Continue button appears.",
+          "trigger": "on-stumped-fallback",
+          "text": "Easy for your eyes, surprisingly messy to turn into code — especially once you have dozens of variables instead of two. This is where AI steps in."
+        },
+        {
+          "id": "1.3-close-llm",
+          "slice": "1.3b",
+          "visual": "Aurora Rim recedes; Continue button appears.",
+          "mode": "llm-rule-check-step-4",
+          "note": "Live unified first-person narrator response acknowledging whatever idea the learner typed and closing cleanly on 'This is where AI steps in.'"
+        }
+      ]
+    }
+  ]
+}

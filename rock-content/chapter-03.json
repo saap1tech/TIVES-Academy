@@ -1,0 +1,178 @@
+{
+  "chapter": 3,
+  "id": "ch3-hidden-space-and-learning",
+  "title": "Hidden Space & Learning",
+  "voice": {
+    "perspective": "collaborative-first-person",
+    "tone": "calm, professor-clear, unhurried — builds deep geometric intuition using 'we'/'let's' for shared exploration; never mentions 'the glow'"
+  },
+  "beats": [
+    {
+      "id": "beat-3.1",
+      "title": "Hidden Space",
+      "type": "interactive",
+      "onEnd": "pause",
+      "cues": [
+        {
+          "id": "3.1-band",
+          "slice": "3.1a",
+          "visual": "150-farm Balance Band (Poor | Good | Poor) pops onto the Temperature × Rainfall stage.",
+          "text": "Before going back to our full farm map, let's look at the simplest pattern one straight line still can't solve — a diagonal band of good farms trapped between two poor corners."
+        },
+        {
+          "id": "3.1-expand",
+          "slice": "3.1a",
+          "visual": "Plot clears; centered 1-neuron diagram appears and expands smoothly into a 2 -> 2 -> 1 network (h1 cobalt, h2 violet, green output weights into Yield).",
+          "text": "Let's bring back our single neuron from Chapter 2, and give it a hidden layer of two neurons — h1 and h2."
+        },
+        {
+          "id": "3.1-two-lines",
+          "slice": "3.1a",
+          "visual": "2 -> 2 -> 1 glides cleanly to the top; left half lights up while Temperature × Rainfall opens below with two straight cuts: h1 (cobalt) and h2 (violet).",
+          "text": "Think of the network in two halves. First, h1 and h2 each look at temperature and rainfall and draw their own straight line — two separate cuts across the farm map."
+        },
+        {
+          "id": "3.1-hidden-space",
+          "slice": "3.1a",
+          "visual": "Left half dims; right half ((h1, h2) -> Yield) lights up and opens bare Hidden Space (h1 × h2) underneath.",
+          "text": "Now look at the second half. The output neuron never sees temperature or rainfall directly — it only receives those two scores, h1 and h2."
+        },
+        {
+          "id": "3.1-output-line",
+          "slice": "3.1a",
+          "visual": "A single straight output cut sweeps smoothly across Hidden Space (h1 × h2) and tilts gently.",
+          "text": "Those two numbers become coordinates in a brand-new map, called hidden space. Inside it, the output neuron still just draws one straight cut."
+        },
+        {
+          "id": "3.1-walk-point",
+          "slice": "3.1b",
+          "visual": "Top schematic lifts away; one highlighted farm drops onto Temperature × Rainfall, measures its distance to h1 (cobalt) then h2 (violet), and walks across then up to its spot in Hidden Space.",
+          "text": "Let's follow one single farm. Its score from h1 sets how far across it goes, and its score from h2 sets how high — landing it at one spot in hidden space."
+        },
+        {
+          "id": "3.1-grid-bloom",
+          "slice": "3.1b",
+          "visual": "Color grid blooms radially outward across both Temperature × Rainfall and Hidden Space simultaneously (pure Linear mapping).",
+          "text": "Do that across the whole temperature and rainfall map, and the entire plane transforms into hidden space at once."
+        },
+        {
+          "id": "3.1-explore",
+          "slice": "3.1b",
+          "visual": "Aurora Rim activates; draggable h1 & h2 cuts, bidirectional hover, Dots | Sheet toggle, Reset Cuts, and Continue button unlock (Linear only).",
+          "text": "Try dragging the h1 and h2 cuts around, or switch between dots and sheet, to feel how moving the cuts reshapes hidden space. Click continue when you're ready."
+        }
+      ]
+    },
+    {
+      "id": "beat-3.2",
+      "title": "Activations",
+      "type": "interactive",
+      "onEnd": "pause",
+      "cues": [
+        {
+          "id": "3.2-linear-wall",
+          "slice": "3.2",
+          "visual": "150-farm Balance Band drops onto Linear Dual Planes (h1, h2, and output cut all draggable) under Aurora Rim so the learner directly hits the linear wall.",
+          "text": "Let's put this hidden layer to work on the balance band right now. Drag the two cuts on the left and the output line on the right to try separating all 150 farms — click continue once you spot the catch."
+        },
+        {
+          "id": "3.2-linear-payoff",
+          "slice": "3.2",
+          "visual": "Aurora Rim recedes while the rigid straight projected boundary holds over the trapped Balance Band.",
+          "text": "No matter how we move the cuts, straight linear math can only tilt, stretch, or shear the map — so the whole hidden layer collapses right back into one straight line.",
+          "pauseAfterMs": 900
+        },
+        {
+          "id": "3.2-what-is",
+          "slice": "3.2",
+          "visual": "Dual Planes clear; clean single neuron opens an activation step on its outgoing wire and glides left as an airy 1D x -> y graph draws beside it.",
+          "text": "To actually bend or fold space, we add one simple step right after each hidden neuron's sum: an activation function that reshapes its output."
+        },
+        {
+          "id": "3.2-linear",
+          "slice": "3.2",
+          "visual": "Crisp diagonal y = x draws across the 1D graph while a bead glides from negative to positive.",
+          "text": "What we just tried is Linear — y equals x. Every input passes straight through untouched, with no bend at all."
+        },
+        {
+          "id": "3.2-relu",
+          "slice": "3.2",
+          "visual": "y = x softens to a dashed reference; cobalt ReLU hinges its negative half flat onto zero with a sharp crease at zero and a gliding bead.",
+          "text": "Next is ReLU. Positive values pass straight through, while negative values snap flat to zero — creating a sharp crease right at zero."
+        },
+        {
+          "id": "3.2-tanh",
+          "slice": "3.2",
+          "visual": "ReLU fades; subtle +1 and -1 guides appear; violet tanh S-curve draws smoothly with a gliding bead compressing near the bounds.",
+          "text": "And finally, tanh — a smooth S-curve that gently bends and tucks every output between minus one and plus one."
+        },
+        {
+          "id": "3.2-fold-explore",
+          "slice": "3.2",
+          "visual": "1D graph dissolves smoothly into Dual Planes (Dots | Sheet) with Linear | ReLU | tanh unlocked under Aurora Rim.",
+          "text": "Now watch what those three rules do to hidden space. Switch between Linear, ReLU, and tanh, and drag the cuts to see the map sharply fold or smoothly bend."
+        }
+      ]
+    },
+    {
+      "id": "beat-3.3",
+      "title": "Fold the Band",
+      "type": "interactive",
+      "onEnd": "autoplay",
+      "cues": [
+        {
+          "id": "3.3-relu",
+          "slice": "3.3",
+          "visual": "Balance Band (150 farms) opens on Dual Planes in ReLU; all 3 cuts (h1, h2, and output cut) unlock with Aurora Rim.",
+          "text": "Now let's return to the balance band with ReLU turned on. Drag the hidden cuts on the left to crease the map, then move the output line on the right to separate every farm."
+        },
+        {
+          "id": "3.3-tanh",
+          "slice": "3.3",
+          "visual": "Smooth morph into tanh; Aurora Rim stays active with all 3 cuts draggable.",
+          "text": "Now try the exact same farms with tanh — watch how it curves the band smoothly instead of creasing it flat."
+        }
+      ]
+    },
+    {
+      "id": "beat-3.4",
+      "title": "Auto-Train",
+      "type": "interactive",
+      "onEnd": "pause",
+      "cues": [
+        {
+          "id": "3.4-auto-train-solved",
+          "slice": "3.4",
+          "visual": "Dual Planes scramble to misaligned cuts; Aurora Rim activates with Train/Pause, Step +5, Scramble, ReLU | tanh, and Continue.",
+          "text": "You just folded space by hand. Real networks don't wait for a human to drag cuts — they measure how wrong their predictions are as an error score, then nudge every weight downhill to shrink it. Press Train to watch learning find a fold on its own, or Scramble to try from scratch."
+        },
+        {
+          "id": "3.4-auto-train-skipped",
+          "slice": "3.4",
+          "visual": "Dual Planes scramble to misaligned cuts; Aurora Rim activates with Train/Pause, Step +5, Scramble, ReLU | tanh, and Continue.",
+          "text": "Folding space by hand works for two neurons, but real networks don't rely on dragging cuts — they measure how wrong their predictions are as an error score, then nudge every weight downhill to shrink it. Press Train to watch learning find a fold on its own, or Scramble to try from scratch."
+        }
+      ]
+    },
+    {
+      "id": "beat-3.5",
+      "title": "Full Map",
+      "type": "interactive",
+      "onEnd": "pause",
+      "cues": [
+        {
+          "id": "3.5-scale-up",
+          "slice": "3.5",
+          "visual": "Dual Planes transition cleanly into the hero Temperature × Rainfall map of all 334 farms paired with a 2 -> 16 -> 16 -> 1 network plaque and Train / Step +15 / Scramble / tanh | ReLU controls under Aurora Rim.",
+          "text": "Two hidden neurons folded space enough to solve the balance band. Now let's scale that exact idea up to two hidden layers of sixteen neurons — and bring back our full farm map from Chapter 1. Press Train and watch it carve out every pocket, curve, and hole on its own."
+        },
+        {
+          "id": "3.5-close",
+          "slice": "3.5",
+          "visual": "Aurora Rim recedes calmly over the solved 334-farm contour (with optional 4 held-out Chapter 1 test farms verified); Chapter 3 completion badge appears.",
+          "text": "From one straight line to bent, folded pockets — these exact building blocks, scaled wider and deeper, are how modern neural networks learn complex patterns no hand-written rule could ever capture."
+        }
+      ]
+    }
+  ]
+}

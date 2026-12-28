@@ -1,4 +1,4 @@
-"""Loopback BoardScript renderer using the shared SVG geometry and FFmpeg."""
+"""Loopback BoardScript renderer using shared board geometry and FFmpeg."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
@@ -17,7 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 STORE = ROOT / "dist" / "board"
 HASH = re.compile(r"[a-f0-9]{64}")
 ASSET = re.compile(r"[A-Za-z0-9_-]+\.(json|png|mp4|svg)")
-VERSION = "tives-svg-3"
+NAJM_DLL = os.environ.get("TIVES_BOARD_NAJM_DLL")
+DOTNET = os.environ.get("TIVES_DOTNET", "dotnet")
+SVG_ENGINE = "tives-svg-3"
+NAJM_ENGINE = "tives-najm-1"
+VERSION = NAJM_ENGINE if NAJM_DLL else SVG_ENGINE
 FONT_CANDIDATES = ("/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
                    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
 FONT = os.environ.get("TIVES_BOARD_FONT") or next((p for p in FONT_CANDIDATES if Path(p).is_file()),"")
@@ -39,7 +43,23 @@ def svg_to_png(svg, path):
     process(["magick",*(["-font",FONT] if FONT else []), "svg:-", "PNG24:" + str(path)], input=svg.encode(), timeout=25)
 
 
+def engine_for(payload):
+    script = payload.get("script")
+    # The pinned Najm typesetter shapes in LTR. Preserve Arabic recordings.
+    return SVG_ENGINE if isinstance(script, dict) and script.get("dir") == "rtl" else VERSION
+
+
+def rasterize(frames, engine):
+    if engine == NAJM_ENGINE:
+        batch = b"\n".join(canonical({"Svg": svg, "Output": str(path.resolve())}) for svg, path in frames)
+        process([DOTNET, NAJM_DLL, *([FONT] if FONT else [])], input=batch, timeout=300)
+    else:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(pool.map(lambda frame: svg_to_png(*frame), frames))
+
+
 def render(payload, destination):
+    engine = engine_for(payload)
     fps = payload.get("fps", 30)
     script = payload.get("script", {})
     if not isinstance(script,dict):raise ValueError("Provide a BoardScript object.")
@@ -64,8 +84,7 @@ def render(payload, destination):
             with TemporaryDirectory(prefix="frames-",dir=staging) as frame_dir:
                 images=segment["images"]
                 frames=Path(frame_dir)
-                with ThreadPoolExecutor(max_workers=4) as pool:
-                    list(pool.map(lambda entry: svg_to_png(entry["svg"], frames / f'{entry["frame"]}.png'),images))
+                rasterize([(entry["svg"], frames / f'{entry["frame"]}.png') for entry in images], engine)
                 entries=["ffconcat version 1.0"]
                 for i,image in enumerate(images):
                     frame=image["frame"]
@@ -79,10 +98,10 @@ def render(payload, destination):
                     "-pix_fmt","yuv420p","-movflags","+faststart",str(staging/(name+".mp4"))],timeout=120)
             poster=segment["poster"]
             (staging/(name+".svg")).write_text(poster["svg"],encoding="utf-8")
-            svg_to_png(poster["svg"],staging/(name+".png"))
+            rasterize([(poster["svg"], staging/(name+".png"))], engine)
             output.append({"id":name,"video":name+".mp4","poster":name+".png","svg":name+".svg",
                            "start":segment["start"],"end":segment["end"],"elements":segment["elements"]})
-        manifest={"engine":VERSION,"lesson":timeline["id"],"fps":fps,"segments":output,
+        manifest={"engine":engine,"lesson":timeline["id"],"fps":fps,"segments":output,
                   "timings":payload.get("timings",{}),"duration":timeline["duration"]}
         (staging/"manifest.json").write_bytes(canonical(manifest))
         staging.replace(destination)
@@ -96,9 +115,16 @@ class Jobs:
         self.queue=ThreadPoolExecutor(max_workers=1)
         self.pending={}
         self.lock=Lock()
+        self.najm_key = []
+        if NAJM_DLL:
+            # Invalidate Najm frames when the adapter or one of its managed dependencies changes.
+            runtime_files = sorted(Path(NAJM_DLL).parent.glob("*.dll"))
+            self.najm_key = [[(p.name, sha256(p.read_bytes()).hexdigest()) for p in runtime_files]]
 
     def submit(self,payload):
-        revision=sha256(canonical([VERSION,FONT_KEY,payload])).hexdigest()
+        engine = engine_for(payload)
+        engine_key = self.najm_key if engine == NAJM_ENGINE else []
+        revision=sha256(canonical([engine,FONT_KEY,*engine_key,payload])).hexdigest()
         with self.lock:
             path=self.folder/revision
             if (path/"manifest.json").is_file():return {"id":revision,"status":"ready","cached":True}
@@ -136,8 +162,9 @@ class BoardHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.allowed():return self.reply(403,{"error":"Invalid board host."})
         if self.path=="/health":
-            available=all(which(n) for n in ("node","magick","ffmpeg"))
-            return self.reply(200 if available else 503,{"status":"ready" if available else "missing_tools","engine":VERSION})
+            available=all(which(n) for n in ("node","ffmpeg",DOTNET if NAJM_DLL else "magick"))
+            return self.reply(200 if available else 503,{"status":"ready" if available else "missing_tools",
+                "engine":VERSION,"rtl_engine":SVG_ENGINE if which("magick") else None})
         path=self.path.strip("/").split("/")
         if len(path)==2 and path[0]=="jobs" and HASH.fullmatch(path[1]):
             return self.reply(200,self.server.jobs.status(path[1]))
@@ -165,6 +192,16 @@ def main():
     parser.add_argument("--port",type=int,default=8010)
     parser.add_argument("--store",type=Path,default=STORE)
     args=parser.parse_args()
+    if NAJM_DLL:
+        try:
+            with TemporaryDirectory(prefix="tives-najm-check-") as work:
+                probe = Path(work)/"probe.png"
+                rasterize([('<svg viewBox="0 0 64 36" width="64" height="36">'
+                            '<text x="5" y="20" font-size="10">TIVES</text></svg>', probe)], NAJM_ENGINE)
+                if not probe.is_file():
+                    raise ValueError("Najm did not render the startup probe.")
+        except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+            parser.exit(1, f"Cannot start the Najm renderer: {error}\n")
     server=ThreadingHTTPServer(("127.0.0.1",args.port),BoardHandler)
     server.jobs=Jobs(args.store)
     print(f"TIVES Board · http://localhost:{server.server_port} · {VERSION}",flush=True)

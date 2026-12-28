@@ -1,0 +1,86 @@
+{
+  "locale": "fr",
+  "ttsVoice": "fr-FR-HenriNeural",
+  "chapterId": "template",
+  "partId": "p0-starter",
+  "title": "Modèle de départ",
+  "strings": {
+    "stage.kicker": "TIVES ACADEMY · MODÈLE DE DÉPART",
+    "stage.headline": "Scène interactive minimaliste, prête à construire.",
+    "stage.subhead": "Canevas SVG 16:9 pur avec narration synchronisée et temps modulaires.",
+    "stage.node.unit": "Unité",
+    "stage.node.chapter": "Chapitre",
+    "stage.node.part": "Partie",
+    "stage.node.beat": "Temps",
+    "stage.interactive.title": "Testez le repère interactif",
+    "stage.interactive.hint": "Activez l'interrupteur ci-dessous pour terminer ce temps de départ.",
+    "stage.toggle.off": "Interrupteur désactivé",
+    "stage.toggle.on": "Interrupteur activé",
+    "stage.cta.complete": "Terminer l'essai",
+    "stage.cta.done": "Terminé"
+  },
+  "beats": [
+    {
+      "id": "b1-welcome",
+      "code": "0.1",
+      "title": "Bienvenue",
+      "enabled": true,
+      "type": "narrative",
+      "cues": [
+        {
+          "id": "tpl-0.1-intro",
+          "text": "[[title]]Bienvenue sur Tives Academy. [[cards]]Chaque leçon interactive s'appuie sur des temps modulaires dans une scène seize-neuvièmes réactive.",
+          "visual": "Fade in Gallery Minimal title and reveal Unit -> Chapter -> Part -> Beat diagram.",
+          "pauseAfterMs": 450
+        },
+        {
+          "id": "tpl-0.1-flow",
+          "text": "[[connect]]La narration, l'animation vectorielle et la pause restent synchronisées automatiquement dans chaque langue.",
+          "visual": "Pulse the flow connectors across the four hierarchy nodes.",
+          "pauseAfterMs": 500
+        }
+      ],
+      "stageSurface": {
+        "targets": [
+          { "id": "hierarchy-diagram", "description": "Schéma hiérarchique Unité -> Chapitre -> Partie -> Temps." }
+        ],
+        "params": [],
+        "demos": []
+      }
+    },
+    {
+      "id": "b2-interactive",
+      "code": "0.2",
+      "title": "Repère interactif",
+      "enabled": true,
+      "type": "interactive",
+      "checkpoint": {
+        "goalDescription": "L'apprenant active l'interrupteur SVG puis clique sur Terminer l'essai."
+      },
+      "cues": [
+        {
+          "id": "tpl-0.2-prompt",
+          "text": "[[aurora]]Lorsqu'un temps attend votre action, le halo périphérique s'illumine. [[toggle]]Activez l'interrupteur sur la scène, [[complete]]puis validez.",
+          "visual": "Activate Aurora Rim waiting cue and reveal clickable SVG toggle and Complete button.",
+          "pauseAfterMs": 300
+        },
+        {
+          "id": "tpl-0.2-done",
+          "text": "[[done]]Parfait. La progression et la complétion sont prêtes en mode autonome comme dans Open edX.",
+          "visual": "Settle Aurora Rim and show completion check state.",
+          "pauseAfterMs": 300
+        }
+      ],
+      "stageSurface": {
+        "targets": [
+          { "id": "starter-toggle", "description": "Interrupteur SVG cliquable au centre de la scène." },
+          { "id": "complete-btn", "description": "Bouton Terminer l'essai." }
+        ],
+        "params": [
+          { "id": "toggled", "type": "boolean", "description": "Indique si l'interrupteur est activé." }
+        ],
+        "demos": []
+      }
+    }
+  ]
+}

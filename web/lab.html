@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c22">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/brand.css">
+<script type="module" src="/studio.js"></script>
+<title>Materials Lab · TIVES Academy</title>
+</head>
+<body data-space="room">
+<div class="horizon"></div>
+<div id="world" aria-label="Walkable virtual laboratory"></div>
+<header class="top">
+  <button class="tives-wordmark" id="home" aria-label="TIVES Academy home"><strong>TIVES</strong> <span>Academy</span></button>
+  <div class="toolbelt">
+    <button id="map" class="glass" aria-label="Station map"><i data-icon="layers"></i><span>Station map</span></button>
+    <button id="protocols" class="glass" aria-label="Protocols binder"><i data-icon="bookmark"></i><span>Protocols</span></button>
+    <button id="tab-notes" class="glass"><i data-icon="bookmark"></i><span>Notebook</span><b id="count">0</b></button>
+    <button id="bracelet" class="glass"><i data-icon="watch"></i><span>Bracelet</span></button>
+    <button id="audio" class="glass icon-button" aria-label="Instrument audio" aria-pressed="false"><i data-icon="speaker"></i></button>
+  </div>
+</header>
+<div id="companion" aria-label="Fahim, animated 3D tutor">
+  <img id="avatar-still" src="/assets/guide.webp" alt="Fahim, a pearl-white guide with a cyan crest">
+  <div id="avatar-mesh"></div>
+</div>
+<section class="landing" aria-label="Welcome">
+  <div class="landing-actions">
+    <button id="enter" class="launch">Enter the lab <i data-icon="arrow"></i></button>
+    <a class="glass academy-entry" href="/academy.html">TIVES Academy</a>
+    <button id="home-talk" class="glass"><i data-icon="mic"></i>Talk to Fahim</button>
+  </div>
+</section>
+<button id="fahim-bubble" class="glass" aria-label="Talk to Fahim" hidden><span id="fahim-line">Talk to Fahim</span></button>
+<aside id="academy-lab" class="glasspanel" hidden><h2>Classroom lab tour</h2><p></p><ol></ol><a href="/academy.html">Return to Classroom</a></aside>
+<div id="reticle" aria-hidden="true"></div>
+<div class="room-tools">
+  <button id="capture-pointer" class="glass">Mouse look</button>
+  <span class="move-help">WASD · Drag look · E</span>
+  <div class="pad">
+    <button aria-label="Turn left" data-move="0,1">↶</button>
+    <button aria-label="Walk forward" data-move="1,0">↑</button>
+    <button aria-label="Walk backward" data-move="-1,0">↓</button>
+    <button aria-label="Turn right" data-move="0,-1">↷</button>
+  </div>
+</div>
+<div class="bench-tools">
+  <button id="leave" class="glass">← Lab floor</button>
+  <button id="mode-chip" class="glass" aria-label="Experiment mode">Learn</button>
+  <button id="reset-bench" class="glass">Reset bench</button>
+  <button id="sample-box" class="glass" aria-label="Select other sample" hidden>Sample box · 2</button>
+  <button id="predict" class="glass">Predict</button>
+  <button id="show-result" class="glass" hidden>Result</button>
+</div>
+<div class="clock glass" role="group" aria-label="Simulation speed">
+  <button id="pause" aria-label="Pause simulation" aria-pressed="false">Ⅱ</button>
+  <button data-speed="1" aria-pressed="true">1×</button>
+  <button data-speed="10" aria-pressed="false">10×</button>
+  <button data-speed="60" aria-pressed="false">60×</button>
+  <button data-speed="600" aria-pressed="false">600×</button>
+  <button data-speed="3600" aria-pressed="false">3600×</button>
+  <button id="skip-wait" aria-label="Skip monitored wait" hidden>⇥</button>
+</div>
+<aside id="protocol-hud" class="glasspanel" aria-label="Active protocol" hidden>
+  <div class="panel-heading"><strong id="protocol-title"></strong><output id="protocol-time">0 s</output></div>
+  <div class="row">
+    <button id="protocol-targets" class="soft">Card</button>
+    <button id="protocol-sop" class="soft" hidden>SOP</button>
+    <button id="protocol-record" class="soft">Record</button>
+    <button id="protocol-submit" class="soft">Submit run</button>
+    <button id="protocol-abort" class="soft">Abort</button>
+  </div>
+  <label id="protocol-labels-row" hidden><input id="protocol-labels" type="checkbox"> Hover labels</label>
+</aside>
+<div id="replay-banner" class="glass" hidden><span id="replay-time"></span><button id="replay-end" class="sub">Return to debrief</button></div>
+<aside class="clipboard" aria-label="Procedure clipboard">
+  <button id="clip-toggle" class="glass" aria-expanded="false" aria-controls="clip-body"><i data-icon="bookmark"></i><span>Clipboard</span><b id="clip-count"></b></button>
+  <section id="clip-body" class="glasspanel" hidden>
+    <ol id="checks"></ol>
+    <div class="row">
+      <button id="parts" class="soft">Find part</button>
+      <button id="transfer" class="soft" hidden>Take to Raman →</button>
+    </div>
+  </section>
+</aside>
+<section id="result" class="glasspanel" aria-label="Result sheet" hidden>
+  <div class="panel-heading">
+    <h2 id="result-title">Prediction</h2>
+    <button id="close-result" class="sub" aria-label="Collapse result sheet">⌄</button>
+  </div>
+  <canvas id="chart" tabindex="0" aria-label="Plot. Use left and right arrows to probe."></canvas>
+  <div class="result-tools">
+    <p id="prediction-comparison" hidden></p>
+    <div id="predictions" class="row" aria-label="Predict direction">
+      <button data-prediction="up" class="soft" aria-label="Increase">↑</button>
+      <button data-prediction="same" class="soft" aria-label="Stay the same">→</button>
+      <button data-prediction="down" class="soft" aria-label="Decrease">↓</button>
+      <span>or sketch</span>
+    </div>
+    <output id="probe" aria-live="off"></output>
+    <button id="analysis" class="soft" hidden></button>
+    <button id="save" class="soft" hidden>Save run</button>
+    <button id="repeat" class="soft" hidden>Next trial</button>
+  </div>
+</section>
+<aside id="conversation" class="glasspanel" hidden>
+  <div class="panel-heading">
+    <h2>Fahim</h2>
+    <div class="row">
+      <button id="sound" class="sub" aria-label="Spoken replies" aria-pressed="false"><i data-icon="speaker"></i></button>
+      <button id="chat-close" class="sub" aria-label="Close conversation">×</button>
+    </div>
+  </div>
+  <small id="guide-state"></small>
+  <div id="chat" aria-live="polite"></div>
+  <div class="quick"><button id="hint">A hint</button><button id="next">Next question</button><button id="tell">Tell me</button></div>
+  <form id="talkform">
+    <input id="message" maxlength="900" aria-label="Message Fahim" placeholder="Ask Fahim…" autocomplete="off">
+    <button aria-label="Send message"><i data-icon="arrow"></i></button>
+  </form>
+  <button id="talk" class="glass"><i data-icon="mic"></i><span>Use microphone</span></button>
+  <div id="voice-info" aria-live="polite"></div>
+</aside>
+<dialog id="dialog" class="glasspanel">
+  <div class="panel-heading"><h2 id="dialog-title"></h2><button id="close" class="sub" aria-label="Close">×</button></div>
+  <div id="dialog-body"></div>
+</dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

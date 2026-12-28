@@ -6,21 +6,100 @@
 <script type="module" src="/author.js"></script>
 </head>
 <body class="academy">
-<header class="academy-top"><a class="tives-wordmark" href="/academy.html"><strong>TIVES</strong> <span>Academy</span></a><a href="/academy.html#courses">Courses</a></header>
+<header class="academy-top"><a class="tives-wordmark" href="/academy.html"><strong>TIVES</strong> <span>Academy</span></a><nav aria-label="Academy"><a href="/academy.html#courses">Courses</a><a href="/chat.html">Talk to Fahim</a></nav></header>
 <main id="author" class="academy-page">
   <h1>Studio</h1>
-  <label>Lesson <select id="lesson"></select></label>
-  <details><summary>New lesson</summary>
-    <form id="create-draft"><label>Title <input required maxlength="150" name="title"></label>
-    <button>Create draft after the selected lesson</button></form>
+  <section class="studio-panel forge-panel" id="chapter-forge" aria-labelledby="forge-title">
+    <h2 id="forge-title">Build a chapter from files</h2>
+    <p class="meta">Enter the course and chapter details, add one or more source files, and start. Files upload to Dify, wait for indexing, generate lessons, and publish automatically.</p>
+
+    <form id="pipeline-form" class="forge-form">
+      <div class="forge-grid">
+        <label>Course title <input name="title" required maxlength="150" placeholder="Introduction to Artificial Intelligence"></label>
+        <label>Course ID <input name="course" required maxlength="33" placeholder="intro-to-ai-live" autocomplete="off"></label>
+        <label>Dify knowledge collection <select name="dataset" required></select></label>
+        <label>Chapter title <input name="chapter" required maxlength="120" placeholder="Chapter 2: Gradient Descent"></label>
+      </div>
+
+      <div class="forge-parts">
+        <label for="part-input">Lesson parts (optional — leave blank to let Fahim auto-order chapters &amp; lessons across all uploaded files)</label>
+        <textarea id="part-input" name="parts" rows="3" placeholder="Leave blank for automatic full-course curriculum, or type custom lesson titles (one per line)"></textarea>
+      </div>
+
+      <div class="forge-dropzone" id="forge-dropzone" tabindex="0">
+        <input id="pipeline-files" type="file" multiple accept=".pdf,.txt,.md,.docx" hidden>
+        <p class="drop-title">Drop PDF, TXT, MD, or DOCX files here, or <button type="button" id="browse-files-btn" class="link-btn">choose files</button></p>
+        <p class="meta">Select multiple files for this chapter (up to 20 files, 20 MiB each).</p>
+        <ul id="forge-file-list" class="forge-file-list"></ul>
+      </div>
+
+      <div class="forge-launch-row">
+        <label class="forge-toggle"><input id="pipeline-auto-publish" type="checkbox" checked> Publish automatically when generation finishes</label>
+        <div>
+          <button id="cancel-pipeline-btn" type="button" class="secondary" hidden>Cancel run</button>
+          <button id="launch-pipeline-btn" type="submit" class="forge-launch-btn">Upload &amp; build chapter</button>
+        </div>
+      </div>
+    </form>
+
+    <div id="forge-tracker" class="forge-tracker" hidden>
+      <div class="forge-progress-bar"><div id="forge-progress-fill" class="forge-progress-fill" style="width:0%"></div></div>
+      <ol class="forge-steps" id="forge-steps">
+        <li data-stage="uploading"><span>1</span><strong>Upload</strong></li>
+        <li data-stage="indexing"><span>2</span><strong>Index</strong></li>
+        <li data-stage="sadl_audit"><span>3</span><strong>Check</strong></li>
+        <li data-stage="generating"><span>4</span><strong>Generate</strong></li>
+        <li data-stage="publishing"><span>5</span><strong>Publish</strong></li>
+      </ol>
+      <p id="forge-status" class="forge-status" role="status"></p>
+      <div id="forge-radar" class="forge-radar" hidden></div>
+      <ul id="forge-files-live" class="forge-live-files"></ul>
+      <ul id="forge-log" class="forge-log"></ul>
+      <div id="forge-complete-actions" class="forge-complete-actions" hidden></div>
+    </div>
+  </section>
+
+  <details id="knowledge-import">
+    <summary>Advanced: Step-by-step manual Dify import &amp; review</summary>
+    <p class="meta">Add files in teaching order. Each upload is sent to the selected Dify collection and saved under its chapter and item.</p>
+    <form id="knowledge-form">
+      <label>Course title <input name="title" required maxlength="150" placeholder="For example, Foundations of Ecology"></label>
+      <label>Course ID <input name="course" required maxlength="33" placeholder="foundations-ecology" autocomplete="off" aria-describedby="course-id-help"></label>
+      <p class="meta" id="course-id-help">Use 2–33 lowercase letters, numbers, and hyphens.</p>
+      <label>Dify knowledge collection <select name="dataset" required></select></label>
+      <label>Chapter <input name="chapter" required maxlength="120"></label>
+      <label>Item in chapter <input name="item" required maxlength="120"></label>
+      <label>Source file <input name="file" type="file" accept=".pdf,.txt,.md,.docx" required></label>
+      <button>Upload this item to Dify</button>
+    </form>
+    <p id="knowledge-status" role="status"></p>
+    <ol id="knowledge-order"></ol>
+    <button id="generate-course" type="button">Generate animated draft with Fahim</button>
+    <p class="meta">Generation uses the saved TIVES prompt and ordered Dify sources. Review the draft before baking and publishing it to learners. The Open edX archive uses organization <strong>TIVES</strong>, course number equal to the Course ID, and run <strong>pdf1</strong>; import it into that matching Studio course.</p>
+    <section id="knowledge-review" hidden>
+      <h2>Review the generated course</h2>
+      <div id="knowledge-review-items"></div>
+      <label class="knowledge-approval"><input id="knowledge-approved" type="checkbox"> I reviewed the explanations, sources, and answer keys.</label>
+      <button id="publish-course" type="button" disabled>Bake with Kokoro and Najm, then publish</button>
+    </section>
   </details>
+  <section class="studio-panel" id="lesson-studio" aria-labelledby="lesson-studio-title">
+    <h2 id="lesson-studio-title">Create and edit lessons</h2>
+    <label for="lesson">Select a lesson to edit</label>
+    <select id="lesson"></select>
+    <details id="create-lesson-panel"><summary>Create a new lesson from the selected lesson</summary>
+      <form id="create-draft"><label>New lesson title <input required maxlength="150" name="title"></label>
+      <p class="meta">This creates a separate editable lesson draft. It does not change the selected lesson.</p>
+      <button>Create lesson</button></form>
+    </details>
+  </section>
   <p id="editor-status" role="status"></p>
   <section id="editing" hidden>
     <form id="editor">
       <label>Lesson title <input name="title" required maxlength="150"></label>
       <div id="segments"></div>
       <button type="button" id="add-segment">Add segment</button>
-      <button>Save draft</button>
+      <button>Save lesson changes</button>
     </form>
     <div class="studio-actions">
       <button id="preview">Preview saved draft</button>
@@ -36,6 +115,24 @@
     <section id="preview-host" hidden></section>
   </section>
   <details><summary>Activity</summary><ul id="analytics"></ul></details>
+  <section class="studio-panel" id="manage-courses" aria-labelledby="manage-courses-title">
+    <div class="manage-head">
+      <div>
+        <h2 id="manage-courses-title">All courses</h2>
+        <p class="meta">Built-in courses are protected. Generated, draft, and imported courses can be deleted here.</p>
+      </div>
+      <button type="button" id="refresh-courses-btn" class="secondary">Refresh</button>
+    </div>
+    <p id="manage-courses-status" class="meta" role="status"></p>
+    <div class="manage-table-wrap">
+      <table class="manage-courses-table">
+        <thead>
+          <tr><th>Title</th><th>ID</th><th>Status</th><th>Items</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="manage-courses-body"></tbody>
+      </table>
+    </div>
+  </section>
 </main>
 </body>
 </html>

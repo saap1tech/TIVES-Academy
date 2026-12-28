@@ -1,4 +1,4 @@
-const INK = new Set(['write','math','line','arrow','circle','rect','path','axes','plot','graph'])
+const INK = new Set(['write','math','line','arrow','circle','rect','path','axes','plot','graph','bars','callout'])
 const SIGNALS = new Set(['highlight','ring','point','widget'])
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
 

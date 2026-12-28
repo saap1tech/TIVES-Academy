@@ -26,24 +26,26 @@ function TivesBoardBlock(runtime, element, options) {
             const baked = await fetch(clip, {signal})
             if (baked.ok) return baked.blob()
         }
-        const response = await fetch('/api/tts/speak', {
+        const response = await fetch(options.lesson.pdf_dataset?'/api/tts':'/api/tts/speak', {
             method:'POST', headers:{'Content-Type':'application/json'}, signal,
-            body:JSON.stringify({text:segment.transcript,language:options.lesson.language,voice:options.lesson.voice})
+            body:JSON.stringify({text:segment.transcript,language:options.lesson.language,voice:options.lesson.pdf_dataset?'narrator':options.lesson.voice})
         })
         if (!response.ok) throw Error('Narration is offline.')
         return response.blob()
     }
+    const rock = Boolean(options.lesson.pdf_dataset)
+    const tutor = async (path, data, signal) => {
+        const response = await fetch('/api/tutor/' + path, {
+            method:'POST', headers:{'Content-Type':'application/json'}, signal, body:JSON.stringify(data)
+        })
+        if (!response.ok) throw Error('Fahim could not receive this question.')
+        return response.json()
+    }
     Promise.all([import(options.module), recording]).then(([{mountClassroom},media]) => mountClassroom(root, options.lesson, {
         position: options.progress, voice, media, timings:media?.timings,
-        ask: async ({lesson, segment, question, active_check, selection}, signal) => {
-            const response = await fetch('/api/tutor/teach', {
-                method:'POST', headers:{'Content-Type':'application/json'}, signal,
-                body:JSON.stringify({lesson, segment, question, active_check, selection})
-            })
-            if (response.status >= 500) return null
-            if (!response.ok) throw Error('Fahim could not receive this question.')
-            return response.json()
-        },
+        rock,
+        ask: (value, signal) => tutor(rock?'ask':'teach', rock?{courseId:options.courseId,...value}:value, signal),
+        react: rock ? (value, signal) => tutor('react',{courseId:options.courseId,...value},signal) : undefined,
         teacherModule:options.teacher, teacherModel:options.model, teacherImage:options.image,
         answer: data => tivesRequest(runtime, element, 'submit_check', data),
         explain: data => tivesRequest(runtime, element, 'explain_check', data),
@@ -79,20 +81,36 @@ function TivesStudioBlock(runtime, element) {
     }
 }
 
+function TivesPlayerStudioBlock(runtime, element) {
+    const host = element.nodeType ? element : element[0]
+    const form = host.querySelector('[data-tives-player-editor]')
+    const status = form.querySelector('[role=status]')
+    form.onsubmit = async event => {
+        event.preventDefault()
+        try {
+            const data = Object.fromEntries(new FormData(form).entries())
+            await tivesRequest(runtime, element, 'edit_player', data)
+            status.textContent = 'Player settings saved.'
+        } catch (error) {
+            status.textContent = error.message
+        }
+    }
+}
+
 function TivesLabBlock(runtime, element, options) {
     const host = element.nodeType ? element : element[0]
-    const iframe = host.querySelector('[data-tives-lab]')
+    const iframe = host.querySelector('[data-tives-lab], [data-tives-academy-player]')
     const status = host.querySelector('[data-lab-feedback]')
     const back = host.querySelector('[data-lab-board]')
     const lesson = options.task.lesson
     let evidence = options.evidence
     const share = () => {
-        if (!lesson || !evidence?.points?.length) return
+        if (!back || !lesson || !evidence?.points?.length) return
         back.hidden = false
         document.dispatchEvent(new CustomEvent('tives:lab-evidence', {detail:{lesson,evidence}}))
     }
     if (lesson) iframe.id = 'tives-lab-' + lesson
-    back.onclick = () => {
+    if (back) back.onclick = () => {
         share()
         const board = document.getElementById('tives-board-' + lesson)
         const summary = board?.querySelector('[data-part=evidence] summary')
@@ -113,6 +131,18 @@ function TivesLabBlock(runtime, element, options) {
             return
         }
         if (event.source !== iframe.contentWindow || event.origin !== options.origin) return
+        if (options.rock && typeof event.data?.type === 'string' && event.data.type.startsWith('tives-academy:')) {
+            try {
+                queue = queue.catch(() => {}).then(() => tivesRequest(runtime, element, 'save_player_event', event.data))
+                const result = await queue
+                if (event.data.type === 'tives-academy:complete') status.textContent = 'Rock lesson complete.'
+                else if (event.data.type === 'tives-academy:score') status.textContent = `Score saved: ${event.data.score}/${event.data.maxScore}.`
+                else status.textContent = result.saved ? 'Learning progress saved.' : 'Progress could not be saved.'
+            } catch (error) {
+                status.textContent = error.message
+            }
+            return
+        }
         if (event.data?.type === 'tives-lab-ready') {
             iframe.contentWindow.postMessage({type:'tives-lab-task', task:options.task}, options.origin)
             return

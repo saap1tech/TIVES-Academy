@@ -1,0 +1,83 @@
+{
+  "id": "rock-farm-problem",
+  "title": "The farm-yield puzzle",
+  "language": "en",
+  "objectives": [
+    "Identify temperature and rainfall as input features in the Rock farm example",
+    "Explain why a line can separate some patterns but cannot describe every useful region"
+  ],
+  "segments": [
+    {
+      "id": "s1",
+      "say": "Could we predict whether a farm will have a good or poor harvest? [#clues] Sunlight, soil, pests and weather all matter. To learn the first idea, we will start with two clues: temperature and rainfall.",
+      "board": [
+        {"op": "write", "id": "problem-title", "at": "#clues", "text": "Can we predict a harvest?", "x": 150, "y": 150, "size": 48, "color": "teal"},
+        {"op": "write", "id": "many-factors", "text": "many farm factors", "x": 250, "y": 330, "size": 38, "color": "muted"},
+        {"op": "arrow", "id": "simplify-arrow", "from": [650, 340], "to": [900, 340], "color": "amber"},
+        {"op": "write", "id": "two-features", "text": "Temperature + Rainfall", "x": 970, "y": 330, "size": 38, "color": "teal"},
+        {"op": "write", "id": "two-labels", "text": "Good  /  Poor", "x": 970, "y": 400, "size": 32}
+      ]
+    },
+    {
+      "id": "s2",
+      "say": "Each old farm becomes one point on a map. [#map] Temperature sets the horizontal position, and rainfall sets the vertical position. In the Rock example, a farm at 24 degrees and 68 millimetres is marked Good; one at 36 degrees and 18 millimetres is marked Poor.",
+      "board": [
+        {"op": "erase", "target": "all"},
+        {"op": "axes", "id": "farm-axes", "at": "#map", "x": 170, "y": 210, "w": 900, "h": 500, "xr": [0, 40], "yr": [0, 100], "xlabel": "Temperature (°C)", "ylabel": "Rainfall (mm)"},
+        {"op": "plot", "id": "good-sample", "axes": "farm-axes", "segments": [[[24, 68]]], "style": "dots", "color": "teal"},
+        {"op": "plot", "id": "poor-sample", "axes": "farm-axes", "segments": [[[36, 18]]], "style": "dots", "color": "coral"},
+        {"op": "write", "id": "good-label", "text": "24°, 68 mm · Good", "x": 740, "y": 330, "size": 31, "color": "teal"},
+        {"op": "write", "id": "poor-label", "text": "36°, 18 mm · Poor", "x": 790, "y": 650, "size": 31, "color": "coral"}
+      ]
+    },
+    {
+      "id": "s3",
+      "say": "A simple model can draw one boundary through this map. [#cut] One side predicts Good; the other predicts Poor. This straight cut is easy to understand, but it can only make one straight split.",
+      "board": [
+        {"op": "line", "id": "first-cut", "at": "#cut", "from": [770, 210], "to": [770, 710], "color": "amber", "dur": 1.1},
+        {"op": "write", "id": "good-side", "text": "predict Good", "x": 300, "y": 250, "size": 30, "color": "teal"},
+        {"op": "write", "id": "poor-side", "text": "predict Poor", "x": 780, "y": 250, "size": 30, "color": "coral"},
+        {"op": "ring", "id": "cut-ring", "target": "first-cut", "color": "amber"}
+      ],
+      "keep": ["farm-axes", "good-sample", "poor-sample", "good-label", "poor-label"]
+    },
+    {
+      "id": "s4",
+      "say": "Now imagine a useful temperature range where harvests do well, with poor harvests on both sides. [#pocket] A single straight cut cannot wrap around that good middle region. Keep that limitation in mind as we build a model with more than one neuron.",
+      "board": [
+        {"op": "erase", "target": "all"},
+        {"op": "axes", "id": "pocket-axes", "at": "#pocket", "x": 170, "y": 200, "w": 900, "h": 500, "xr": [0, 10], "yr": [0, 10], "xlabel": "Temperature", "ylabel": "Rainfall"},
+        {"op": "plot", "id": "pocket-poor", "axes": "pocket-axes", "segments": [[[1, 2], [2, 8], [8, 8], [9, 2], [2, 1], [8, 1]]], "style": "dots", "color": "coral"},
+        {"op": "plot", "id": "pocket-good", "axes": "pocket-axes", "segments": [[[4, 5], [5, 6], [6, 5], [5, 4]]], "style": "dots", "color": "teal"},
+        {"op": "write", "id": "pocket-label", "text": "good middle · poor outside", "x": 610, "y": 760, "size": 32, "color": "teal"},
+        {"op": "write", "id": "limit-label", "text": "one line is not enough", "x": 205, "y": 155, "size": 35, "color": "amber"}
+      ]
+    },
+    {
+      "id": "s5",
+      "say": "Before we look inside a neuron, choose the pattern that needs more than one straight cut. [#check] Use the picture on the board to explain why.",
+      "board": [
+        {"op": "write", "id": "check-prompt", "at": "#check", "text": "Which pattern needs a curved or combined boundary?", "x": 180, "y": 800, "size": 30, "color": "amber"}
+      ],
+      "check": "c1",
+      "keep": ["pocket-axes", "pocket-poor", "pocket-good", "pocket-label", "limit-label"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "type": "mcq",
+      "prompt": "Which pattern cannot be separated by one straight line?",
+      "options": ["Good farms form one group on the left", "Good farms sit in a middle pocket with poor farms around them", "All farms have the same label"],
+      "answer": 1,
+      "feedback": ["A single line can separate two groups on opposite sides.", "Correct: one straight cut cannot enclose a middle pocket.", "If all labels match, a boundary is not needed."]
+    }
+  ],
+  "socratic": {
+    "opening": "What pattern do you notice between the two clues and harvest quality?",
+    "misconceptions": [
+      {"pattern": "(?i)one line|straight line", "probe": "Where would the boundary need to turn to keep the middle group together?"},
+      {"pattern": "(?i)temperature.*only|rainfall.*only", "probe": "Can you find two farms with similar temperature but different rainfall? What would that tell us?"}
+    ]
+  }
+}

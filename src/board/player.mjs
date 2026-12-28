@@ -19,7 +19,7 @@ export function mountClassroom(root, lesson, options={}) {
   const passed=new Set(saved.passed??[])
   let index=Math.max(0,model.segments.findIndex(s=>s.id===saved.segment))
   let seconds=Math.max(0,Math.min(saved.seconds||0,model.segments[index].end-model.segments[index].start))
-  let teacher=null, awake=false, coachAction='', coachTimer=0, questionRequest=null, voiceMeter=null, meterContext=null, browserSpeech=null
+  let teacher=null, awake=false, coachAction='', coachTimer=0, questionRequest=null, voiceMeter=null, meterContext=null
   const witnessed=new Set()
   let playing=false, stamp=0, request=0, widget=null, widgetFrame=()=>{}, voice=null, voiceURL=null, audio=null, silent=false, saveAt=0
   root.classList.add('classroom')
@@ -95,6 +95,69 @@ export function mountClassroom(root, lesson, options={}) {
     else if(video.paused)void video.play().catch(()=>{})
   }
   const board=mountBoard(svg,model,ink=>raise(ink))
+  const focusRing=element('rect',{fill:'none',stroke:'#b56710','stroke-width':5,rx:9,'pointer-events':'none',visibility:'hidden'})
+  svg.append(focusRing)
+  let focused='',focusTimer=0
+  const reacted=new Set(), history=[]
+  function stageContext(){
+    const beat=current()
+    return {lessonId:lesson.id,beatId:beat.id,
+      recentTranscript:model.segments.slice(Math.max(0,index-2),index+1).map(s=>s===beat?part('caption').textContent:s.transcript),
+      sceneState:{...widgetFrame.getState?.(),attempts:checkpointAttempts}}
+  }
+  let checkpointAttempts=0
+  function highlight(id,duration){
+    focused=id
+    clearTimeout(focusTimer)
+    if(id)focusTimer=setTimeout(()=>highlight('',0),duration)
+    renderFocus()
+  }
+  function renderFocus(){
+    const box=focused && board.box(focused)
+    focusRing.setAttribute('visibility',box?'visible':'hidden')
+    if(box){
+      focusRing.setAttribute('x',box.x-12)
+      focusRing.setAttribute('y',box.y-12)
+      focusRing.setAttribute('width',box.width+24)
+      focusRing.setAttribute('height',box.height+24)
+    }
+  }
+  function applyActions(actions,panel){
+    for(const action of actions??[]){
+      if(action.type==='highlight'&&board.box(action.target))highlight(action.target,action.durationMs)
+      if(action.type==='clear_highlight')highlight('',0)
+      if(action.type==='set_param')widgetFrame.setParam?.(action.name,action.value)
+      if(action.type==='run_demo')widgetFrame.runDemo?.(action.name)
+      if(action.type==='goto_beat'&&panel){
+        const target=model.segments.findIndex(s=>s.id===action.beatId)
+        if(target>=0&&target!==index){
+          const jump=document.createElement('button')
+          jump.textContent='Open segment '+(target+1)
+          jump.onclick=()=>navigate(target)
+          panel.append(jump)
+        }
+      }
+    }
+  }
+  async function reactOnce(trigger){
+    const segment=current()
+    if(!options.react||reacted.has(segment.id)||questionRequest)return
+    unlockMeter()
+    reacted.add(segment.id)
+    const controller=new AbortController()
+    questionRequest=controller
+    try{
+      const reply=await options.react({...stageContext(),trigger},controller.signal)
+      if(controller.signal.aborted||current()!==segment)return
+      applyActions(reply.actions)
+      part('status').textContent=reply.spokenText
+      coachAction='explain';render()
+      await speakSentences([reply.spokenText],options.voice,meterContext,controller.signal)
+    }catch{}finally{
+      if(questionRequest===controller){questionRequest=null;coachAction='listen';render()}
+    }
+  }
+
   root.querySelector('h1').textContent=lesson.title
   const teacherHost=part('teacher')
   if(options.teacherImage) {
@@ -132,7 +195,14 @@ export function mountClassroom(root, lesson, options={}) {
       link.textContent=clockText(segment.start)+'  '+segment.transcript
       link.dataset.index=i
       link.onclick=()=>navigate(i)
-      row.append(link);list.append(row)
+      row.append(link)
+      const sources=lesson.segments[i]?.sources
+      if(Array.isArray(sources)&&sources.length){
+        const credit=document.createElement('small')
+        credit.textContent='Sources • '+sources.join(', ')
+        row.append(credit)
+      }
+      list.append(row)
     }
   }
   function notesList() {
@@ -154,12 +224,14 @@ export function mountClassroom(root, lesson, options={}) {
     }
     syncVideo()
     const shown=board.draw(time,index)
+    renderFocus()
     if (shown?.id!==widget?.id) {
       widget=shown
       widgetFrame=mountWidget(board,svg,part('widget'),shown,action=>{
         if (questionRequest) return
         coachAction=action
         render()
+        if(action==='correct')void reactOnce('milestone')
         clearTimeout(coachTimer)
         coachTimer=setTimeout(()=>{
           if(coachAction===action){coachAction='';render()}
@@ -173,7 +245,9 @@ export function mountClassroom(root, lesson, options={}) {
     const spoken=Math.min(sentences.length-1,Math.floor(seconds/Math.max(.01,segment.audioDuration)*sentences.length))
     part('caption').textContent=sentences[spoken]??''
     if(teacher) {
-      const direction=teacherDirection(segment,time,{
+      const direction=focused&&coachAction==='explain'&&board.box(focused)
+        ?{key:'answer-point-'+focused,action:'point',op:{target:focused},speaking:true}
+        :teacherDirection(segment,time,{
         playing,coach:coachAction,caption:sentences[spoken]??'',
         sentence:spoken,welcome:index===0&&seconds<.68&&!awake,
         question:Boolean(segment.check&&seconds>=segment.end-segment.start-.08),
@@ -222,6 +296,8 @@ export function mountClassroom(root, lesson, options={}) {
     if(!part('check').hidden) return
     mountCheck(part('check'),check,options.answer,result=>{
       if(result.correct) passed.add(check.id)
+      checkpointAttempts=Number.isInteger(result.attempts)?result.attempts:checkpointAttempts+1
+      if(result.correct||checkpointAttempts>=3)void reactOnce(result.correct?'milestone':'struggle')
       coachAction=result.correct?'correct':result.correct===false?'retry':'listen'
       render()
       save()
@@ -279,7 +355,6 @@ export function mountClassroom(root, lesson, options={}) {
     voice=null
     audio?.pause()
     video.pause()
-    if(browserSpeech){browserSpeech=null;globalThis.speechSynthesis?.cancel()}
     button('play').textContent='Play'
     teacher?.pause()
     save()
@@ -287,9 +362,9 @@ export function mountClassroom(root, lesson, options={}) {
   function stopAnswer(){
     questionRequest?.abort()
     questionRequest=null
-    if(browserSpeech){browserSpeech=null;globalThis.speechSynthesis?.cancel()}
     coachAction=''
     clearTimeout(coachTimer)
+    highlight('',0)
   }
   function clearMedia() {
     audio?.pause()
@@ -307,6 +382,8 @@ export function mountClassroom(root, lesson, options={}) {
     clearMedia()
     part('question').hidden=true
     index=i
+    checkpointAttempts=0
+    highlight('',0)
     seconds=Math.min(Math.max(0,at),current().end-current().start)
     part('check').hidden=true
     part('scratch').hidden=true
@@ -344,18 +421,7 @@ export function mountClassroom(root, lesson, options={}) {
       void meterContext.resume().catch(()=>{})
     }catch{}
   }
-  function speakWithBrowser(segment){
-    if(!globalThis.speechSynthesis||typeof SpeechSynthesisUtterance!=='function')return
-    const parts=segment.transcript.split(/(?<=[.!?؟])\s+/u)
-    const first=Math.min(parts.length-1,Math.floor(seconds/Math.max(.01,segment.audioDuration)*parts.length))
-    const speech=new SpeechSynthesisUtterance(parts.slice(first).join(' '))
-    speech.lang=lesson.language??(lesson.dir==='rtl'?'ar':'en')
-    speech.rate=speed()
-    speech.onstart=()=>{if(playing&&browserSpeech===speech)part('status').textContent='Using the browser voice'}
-    speech.onboundary=()=>{if(browserSpeech===speech)teacher?.level(.1)}
-    browserSpeech=speech
-    try{speechSynthesis.speak(speech)}catch{browserSpeech=null}
-  }
+
   async function play() {
     const segment=current()
     if(seconds>=segment.end-segment.start-.05) {
@@ -429,7 +495,6 @@ export function mountClassroom(root, lesson, options={}) {
       try {await audio.play()} catch {clearMedia();silent=true}
     }
     if(!playing)return
-    if(silent&&!browserSpeech)speakWithBrowser(segment)
     stamp=performance.now()
     request=requestAnimationFrame(tick)
   }
@@ -469,10 +534,16 @@ export function mountClassroom(root, lesson, options={}) {
     panel.textContent='Fahim is thinking…'
     coachAction='think';render()
     try{
-      const result=await options.ask?.({lesson:lesson.id,segment:current().id,question,selection,
-        active_check:part('check').hidden?undefined:current().check},controller.signal)
+      const data=options.rock?{...stageContext(),question:selection?(question+' ('+selection.slice(0,72)+')').slice(0,900):question,history}:
+        {lesson:lesson.id,segment:current().id,question,selection,active_check:part('check').hidden?undefined:current().check}
+      const result=await options.ask?.(data,controller.signal)
       if(controller.signal.aborted)return
-      const response=result?.answer??current().transcript
+      if(options.rock&&!result?.replyText)throw Error('Tutor unavailable')
+      const response=result?.replyText??result?.answer??current().transcript
+      if(result?.replyText){
+        history.push({role:'user',content:question},{role:'assistant',content:response})
+        if(history.length>6)history.splice(0,2)
+      }
       const caption=document.createElement('p')
       caption.textContent=response
       panel.replaceChildren(caption)
@@ -482,7 +553,13 @@ export function mountClassroom(root, lesson, options={}) {
         panel.append(drawing)
         mountBoard(drawing,sketch).draw(sketch.duration,0)
       }
-      for(const reference of result?.cite??[lesson.id+'#'+(result?.segment??current().id)]){
+      for(const reference of result?.cite??(options.rock?[]:[lesson.id+'#'+(result?.segment??current().id)])){
+        if(reference.startsWith('pdf:')){
+          const source=document.createElement('p')
+          source.textContent='Source • '+reference.slice(4)
+          panel.append(source)
+          continue
+        }
         const [citeLesson,clip]=reference.split('#')
         if(citeLesson!==lesson.id)continue
         const citation=document.createElement('button')
@@ -492,25 +569,34 @@ export function mountClassroom(root, lesson, options={}) {
         citation.onclick=()=>navigate(target)
         panel.append(citation)
       }
+      if(result?.citations?.length){
+        const sources=document.createElement('details'), label=document.createElement('summary')
+        label.textContent='Sources'
+        sources.append(label)
+        for(const source of result.citations){
+          const item=document.createElement('p'), title=document.createElement('strong')
+          title.textContent=source.title||source.source
+          item.append(title,document.createElement('br'),document.createTextNode(source.snippet||''))
+          sources.append(item)
+        }
+        panel.append(sources)
+      }
+      applyActions(result?.actions,panel)
       const back=document.createElement('button')
       back.textContent='Back to lesson'
       back.onclick=()=>{stopAnswer();panel.hidden=true;render();button('play').focus()}
       panel.append(back)
       coachAction='explain';render()
-      const lines=result?.say?.length?result.say:[response]
+      const lines=result?.spokenText?[result.spokenText]:result?.say?.length?result.say:[response]
       if(await speakSentences(lines,options.voice,meterContext,controller.signal,i=>{caption.textContent=lines[i]})){
         if(!controller.signal.aborted){caption.textContent=response;coachAction='listen';render()}
-      } else if(!controller.signal.aborted&&globalThis.speechSynthesis) {
-        const speech=new SpeechSynthesisUtterance(response)
-        speech.lang=lesson.language??'en'
-        browserSpeech=speech
-        speech.onend=()=>{if(!controller.signal.aborted){coachAction='listen';render()}}
-        speechSynthesis.speak(speech)
-      }
+      } else if(!controller.signal.aborted){coachAction='listen';render()}
     }catch{
       if(controller.signal.aborted)return
       panel.textContent='Fahim’s tutor is unavailable. Use the transcript to review this segment.'
       coachAction='listen';render()
+    }finally{
+      if(questionRequest===controller)questionRequest=null
     }
   }
   for (const [i,segment] of model.segments.entries()) {

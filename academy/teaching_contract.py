@@ -3,6 +3,7 @@ from math import isfinite
 import re
 
 IDS=re.compile(r"[a-zA-Z0-9_-]{1,48}")
+MARKER=re.compile(r"\[#([a-zA-Z0-9_-]+)\]")
 PALETTE={"ink","teal","amber","coral","muted"}
 ALLOWED={"write","math","arrow","axes","plot","highlight","point"}
 TURN_SCHEMA={
@@ -13,6 +14,7 @@ TURN_SCHEMA={
         "board":{"type":"array","maxItems":6,"items":{"type":"object","properties":{
             "op":{"type":"string","enum":sorted(ALLOWED)},"id":{"type":"string"},
             "text":{"type":"string"},"tex":{"type":"string"},"x":{"type":"number"},"y":{"type":"number"},
+            "at":{"type":"string"},"dur":{"type":"number"},
             "from":{"type":"array","items":{"type":"number"}},"to":{"type":"array","items":{"type":"number"}},
             "target":{"type":"string"},"color":{"type":"string"},"w":{"type":"number"},"h":{"type":"number"},
             "xr":{"type":"array","items":{"type":"number"}},"yr":{"type":"array","items":{"type":"number"}},
@@ -31,14 +33,18 @@ def xy(value,block=True):
             and (not block or (0<=value[0]<=1600 and 0<=value[1]<=900)))
 
 
+HTML_TAG=re.compile(r"</?[a-zA-Z]")
+
 def text(value,limit):
-    return isinstance(value,str) and 0<len(value.strip())<=limit and not any(c in value for c in "<>")
+    return isinstance(value,str) and 0<len(value.strip())<=limit and not HTML_TAG.search(value)
 
 
 def validate_turn(value,sources):
     if not isinstance(value,dict) or set(value)!={"say","board","cite"}:raise ValueError("Expected say, board, and cite.")
     say,board,cites=(value[key] for key in ("say","board","cite"))
     valid_cites={source["cite"] for source in sources}
+    marker_ids=[match.group(1) for sentence in say if isinstance(sentence,str) for match in MARKER.finditer(sentence)] if isinstance(say,list) else []
+    valid_markers={"#"+key for key in marker_ids}
     if (not isinstance(say,list) or not 1<=len(say)<=3 or not all(text(item,210) for item in say)
             or not isinstance(cites,list) or not 1<=len(cites)<=2 or not all(isinstance(c,str) and c in valid_cites for c in cites)
             or not isinstance(board,list) or len(board)>6):raise ValueError("Teaching turn exceeds the response budget or cites missing evidence.")
@@ -82,6 +88,16 @@ def validate_turn(value,sources):
             target=raw.get("target")
             if not isinstance(target,str) or target not in objects:raise ValueError("Invalid live board target.")
             item["target"]=target
+        cue=raw.get("at")
+        if cue is not None:
+            if not isinstance(cue,str) or cue not in valid_markers or marker_ids.count(cue[1:])!=1:
+                raise ValueError("Board timing must point to one unique narration marker.")
+            item["at"]=cue
+        duration=raw.get("dur")
+        if duration is not None:
+            if not numeric(duration) or duration>30:
+                raise ValueError("Board operation duration must be between 0 and 30 seconds.")
+            item["dur"]=duration
         if kind!="point":objects[identity]=kind
         safe.append(item)
     return {"say":say,"board":safe,"cite":list(dict.fromkeys(cites))}

@@ -10,6 +10,18 @@ from tools.bake import atomic
 
 
 class TutorTests(unittest.TestCase):
+    def test_model_and_repair_share_the_configured_timeout(self):
+        excerpts = [{"cite": "ai-2-2#s1"}]
+        valid = {"say": ["A residual is the observed value minus the prediction."],
+                 "cite": ["ai-2-2#s1"], "board": []}
+        with patch.object(tutor, "retrieve", return_value=excerpts), \
+                patch.object(tutor, "LLM_TIMEOUT", 45), \
+                patch.object(tutor, "monotonic", side_effect=[100, 100, 111]), \
+                patch.object(tutor, "generate", side_effect=[{}, valid]) as model:
+            result = tutor.teach("ai-2-2", "What is a residual?", "s1")
+        self.assertEqual(result["source"], "model")
+        self.assertEqual([call.kwargs["timeout"] for call in model.call_args_list], [45, 34])
+
     def test_active_check_never_calls_the_model(self):
         lesson=catalog.lesson("ai-2-2")
         segment=next(s["id"] for s in lesson["segments"] if s.get("check"))

@@ -1,0 +1,277 @@
+{
+  "locale": "fr",
+  "ttsVoice": "fr-FR-HenriNeural",
+  "chapterId": "ch01-intro-ai",
+  "partId": "p1-what-is-ai",
+  "title": "Qu'est-ce que l'IA, et pourquoi les règles atteignent leurs limites",
+  "strings": {
+    "part.kicker": "CHAPITRE 01 · PARTIE 1.1",
+    "b1.title": "Que signifie vraiment « IA » ?",
+    "b1.s1.aiBadge": "IA",
+    "b1.s1.chatgpt": "ChatGPT",
+    "b1.s1.toothbrush": "Brosse à dents connectée",
+    "b1.bucket.notAi": "Logiciel ordinaire",
+    "b1.bucket.ai": "Intelligence Artificielle",
+    "b1.cta.skip": "Passer et révéler",
+    "b1.cta.continue": "Continuer",
+    "b1.sort.undo": "← Annuler",
+    "b1.item.slidingDoor": "Porte coulissante automatique",
+    "b1.item.spreadsheetSum": "Formule SOMME d'un tableur",
+    "b1.item.microwaveTimer": "Minuteur de micro-ondes",
+    "b1.item.spellcheck": "Vérification dans un dictionnaire",
+    "b1.item.spamFilter": "Filtre anti-spam d'e-mails",
+    "b1.item.photoSearch": "Recherche photo (« chien »)",
+    "b1.item.googleTranslate": "Google Traduction",
+    "b1.item.voiceDictation": "Dictée vocale",
+    "b1.s3.umbrellaLead": "Un objectif global — des logiciels pour des tâches exigeant",
+    "b1.pillar.perception": "perception",
+    "b1.pillar.strategy": "stratégie",
+    "b1.pillar.judgment": "jugement",
+    "b1.s4.item.translation": "Traduction",
+    "b1.s4.justSoftwareLower": "un simple logiciel",
+    "b1.s4.eta": "18 min",
+    "b1.s4.classicMath": "Maths classiques",
+    "b1.s4.learning": "Apprentissage",
+    "b1.s4.closingQuestion": "Comment créer un logiciel quand une formule fixe ne suffit pas ?",
+    "b1.label.umbrellaGoal": "IA = Objectif global : tâches de perception, stratégie ou jugement",
+    "b1.crack.aiEffect": "L'effet IA : dès que ça marche bien, ça devient « un simple logiciel »",
+    "b1.crack.gps": "GPS trafic en direct — IA ou maths classiques ? Tout dépend du moteur interne",
+
+    "b2.title": "La spécification explicite face à un mur",
+    "b2.tag.real": "Vrai",
+    "b2.tag.scam": "Arnaque",
+    "b2.inbox.legit": "Boîte de réception",
+    "b2.inbox.spam": "Bloqué (Spam)",
+    "b2.rule.free": "Contient « GRATUIT »",
+    "b2.rule.link": "Contient un lien externe",
+    "b2.rule.urgent": "Urgent / MAJUSCULES",
+    "b2.email.l1": "Café GRATUIT en salle de pause jusqu'à 15h !",
+    "b2.email.l2": "Les photos du dîner sont en ligne : photos.app/trip",
+    "b2.email.l3": "URGENT : l'avion de maman arrive à 18h, tu peux la chercher ?",
+    "b2.email.s1": "Carte cadeau GRATUITE ! Cliquez sur promo.biz/win",
+    "b2.email.s2": "URGENT : compte bloqué ! Vérifiez sur pay-check.co",
+    "b2.email.s3": "Bonjour, votre colis n'a pas pu être livré. Répondez avec votre adresse.",
+    "b2.lab.score": "SCORE",
+    "b2.lab.noneBlocked": "Aucune règle active — tout arrive dans la boîte de réception",
+    "b2.badge.fp": "Vrai bloqué",
+    "b2.badge.fn": "Arnaque ratée",
+    "b2.badge.caught": "✓ Bloqué",
+    "b2.badge.safe": "✓ Gardé",
+    "b2.badge.slipped": "PASSÉ EN BOÎTE",
+    "b2.whack.parcel": "Bloquer « colis »",
+    "b2.whack.package": "Arnaqueur : « paquet »",
+    "b2.cta.submit": "Tester mon filtre",
+    "b2.cta.giveUp": "Impossible ? Voir pourquoi",
+    "b2.term.explicitSpec": "Spécification explicite",
+    "b2.term.polanyi": "Paradoxe de Polanyi : nous savons bien plus que ce que nous pouvons écrire en règles",
+    "b2.handoff.question": "Les règles explicites ont-elles déjà fonctionné pour l'IA ?  →",
+
+    "b3.title": "Échecs vs perception : le tournant historique",
+    "b3.s1.closedWorld": "MONDE FERMÉ · 64 CASES",
+    "b3.s1.bestMove": "MEILLEUR COUP",
+    "b3.anchor.deepBlue": "Deep Blue (1997) · IA symbolique",
+    "b3.anchor.deepBlueSub": "Règles explicites + recherche stratégique en monde fermé",
+    "b3.s2.hardForHumans": "Difficile pour nous",
+    "b3.s2.neatForRules": "ADAPTÉ AUX RÈGLES",
+    "b3.s2.effortlessAge4": "Naturel à 4 ans",
+    "b3.s2.breaksRules": "BRISE LES RÈGLES FIXES",
+    "b3.anchor.perception": "Perception quotidienne (Paradoxe de Moravec)",
+    "b3.anchor.perceptionSub": "Écriture, visages et langage courant résistent aux règles fixes",
+    "b3.s3.pillar1": "PILIER 01 · IA SYMBOLIQUE",
+    "b3.s3.pillar2": "PILIER 02 · APPRENTISSAGE STATISTIQUE",
+    "b3.pipe.explicit.title": "Spécification explicite",
+    "b3.pipe.explicit.flow": "Entrées + Règles humaines → Réponse",
+    "b3.pipe.induction.title": "Induction statistique",
+    "b3.pipe.induction.flow": "Entrées + Exemples (ou Retours) → Schéma statistique",
+    "b3.note.approx": "Approximation probabiliste — jamais « le vrai livre de règles »"
+  },
+  "beats": [
+    {
+      "id": "b1-meaning-of-ai",
+      "code": "1.1",
+      "title": "Que signifie vraiment « IA » ?",
+      "enabled": true,
+      "type": "interactive",
+      "checkpoint": {
+        "goalDescription": "Optional/skippable 8-item intuition sort (Ordinary Software vs. AI); advances on completion or clicking Skip & Reveal."
+      },
+      "cues": [
+        {
+          "id": "ch01-1.1-hook",
+          "text": "Aujourd'hui, on dirait que tout le monde s'empresse de coller l'étiquette « IA » sur presque tout, de [[chatgpt]]ChatGPT jusqu'aux [[toothbrush]]brosses à dents connectées. Mais dès qu'on regarde au-delà du marketing, ces étiquettes n'ont plus aucun sens. [[swap]]Beaucoup d'objets astucieux qui ont l'air intelligents ne sont pas du tout de l'IA, tandis que [[invisible]]de vrais outils d'IA que vous utilisez chaque jour [[fade]]n'en ont pas du tout l'air. [[title]]Alors, que signifie vraiment « Intelligence Artificielle » ?",
+          "visual": "Act 1: Sticker Paradox (ChatGPT & smart toothbrush stamped AI -> Google Translate & spam filter fading to monochrome -> Title reveal).",
+          "pauseAfterMs": 400
+        },
+        {
+          "id": "ch01-1.1-sort-prompt",
+          "text": "Avant de poser une définition technique, testez votre propre intuition. [[deck]]Voici huit outils du quotidien : classez-les vous-même entre [[ordinary]]Logiciel ordinaire et [[ai]]Intelligence Artificielle. [[skip]]Si vous préférez passer, cliquez sur Passer et révéler pour voir directement la réponse.",
+          "visual": "Act 2: Open Triage Deck with Aurora Rim active; 8 cards, two zones, Skip & Reveal + Undo.",
+          "pauseAfterMs": 200
+        }
+      ],
+      "outroCues": [
+        {
+          "id": "ch01-1.1-react-strong",
+          "text": "Excellente intuition, vous avez presque tout trouvé juste.",
+          "visual": "Act 3a: Columns appear with learner's accurate sort settling into the 4 vs. 4 split.",
+          "pauseAfterMs": 250
+        },
+        {
+          "id": "ch01-1.1-react-mixed",
+          "text": "Il y a eu quelques surprises.",
+          "visual": "Act 3a: Mismatched items gently curve across to their true column.",
+          "pauseAfterMs": 250
+        },
+        {
+          "id": "ch01-1.1-react-missed",
+          "text": "La plupart ont changé de colonne — et c'est en fait très utile. Les voir côte à côte rend la vraie différence beaucoup plus claire.",
+          "visual": "Act 3a: Flipped items curve cleanly into Ordinary Software vs. AI.",
+          "pauseAfterMs": 300
+        },
+        {
+          "id": "ch01-1.1-react-skipped",
+          "text": "Voyons donc comment ils se répartissent.",
+          "visual": "Act 3a: Reveal the clean 4 vs. 4 split directly.",
+          "pauseAfterMs": 250
+        },
+        {
+          "id": "ch01-1.1-earn-label",
+          "text": "[[ordinary]]Pour un logiciel ordinaire, chaque réponse vient d'un [[formula]]déclencheur fixe ou d'une formule exacte. [[ai]]Pour l'intelligence artificielle, en revanche, les entrées sont floues, imprévisibles et souvent humaines. Aucune formule unique ne peut tout couvrir. [[umbrella]]C'est cette différence qui définit vraiment l'Intelligence Artificielle. Ce n'est ni un robot, ni un produit magique. [[lead]]C'est un objectif large : créer des logiciels pour des tâches qui demandent habituellement [[perception]]perception, [[strategy]]stratégie ou [[judgment]]jugement humains.",
+          "visual": "Act 3b: Straight A->B arrow vs. messy wave -> Umbrella canopy arch with perception, strategy, judgment.",
+          "pauseAfterMs": 400
+        },
+        {
+          "id": "ch01-1.1-gps",
+          "text": "[[intro]]Cela explique aussi pourquoi le mot « IA » prête à confusion. [[reliable]]Quand une application d'IA fonctionne de manière fiable, [[fade]]on finit généralement par ne plus la percevoir comme de l'IA. [[gps]]Regardez un cas encore plus subtil : le GPS avec trafic en direct. [[math]]Il peut calculer l'itinéraire le plus rapide avec des mathématiques classiques sans IA, [[learning]]mais il peut tout aussi bien utiliser le Machine Learning pour prévoir le trafic futur. [[same]]À l'écran, c'est identique, mais à l'intérieur, le mécanisme diffère. Pour savoir si c'est vraiment de l'IA, il faut regarder comment ça fonctionne à l'intérieur.",
+          "visual": "Act 4a: Translation fades to 'just software' -> GPS route lifts to reveal Classic Math vs. Learning.",
+          "pauseAfterMs": 350
+        },
+        {
+          "id": "ch01-1.1-handoff",
+          "text": "[[question]]Maintenant, commençons à comprendre comment fonctionne l'IA.",
+          "visual": "Act 4b: Closing question reveal leading into Beat 1.2.",
+          "pauseAfterMs": 450
+        }
+      ],
+      "stageSurface": {
+        "targets": [
+          { "id": "sort-cards", "description": "8 everyday software/AI item cards for optional intuition sorting." },
+          { "id": "bucket-ordinary", "description": "Ordinary Software bucket." },
+          { "id": "bucket-ai", "description": "Artificial Intelligence bucket." },
+          { "id": "gps-crack", "description": "Live GPS traffic routing boundary tease." }
+        ],
+        "params": [
+          { "id": "sortedCount", "type": "number", "range": [0, 8], "description": "Number of cards sorted by the learner." },
+          { "id": "correctCount", "type": "number", "range": [0, 8], "description": "Number of cards correctly classified by the learner." },
+          { "id": "skipped", "type": "boolean", "description": "Whether the learner clicked Skip & Reveal." }
+        ],
+        "demos": []
+      }
+    },
+    {
+      "id": "b2-rules-break",
+      "code": "1.2",
+      "title": "La spécification explicite face à un mur",
+      "enabled": true,
+      "type": "interactive",
+      "checkpoint": {
+        "goalDescription": "Learner tests the 3 deterministic spam filter rules across 6 emails, hits the whack-a-mole wall (max 4/6), and clicks Continue."
+      },
+      "cues": [
+        {
+          "id": "ch01-1.2-problem",
+          "text": "[[inbox]]On peut commencer par un problème complexe que tout le monde connaît : le spam. Chaque jour, votre boîte de réception mélange [[real]]de vrais messages — de collègues, d'amis, de votre famille — avec [[scams]]des arnaques. Vous voulez un filtre automatique capable de les séparer proprement.",
+          "visual": "Act 1a (S1-B): Six realistic emails glide into a clean mixed inbox stack.",
+          "pauseAfterMs": 300
+        },
+        {
+          "id": "ch01-1.2-rules-instinct",
+          "text": "Si vous deviez concevoir un tel filtre anti-spam, comment vous y prendriez-vous ? Vous penseriez sans doute aux signes les plus évidents d'une arnaque : [[ruleFree]]le mot « GRATUIT », [[ruleLink]]un lien externe, ou [[ruleUrgent]]« URGENT » tout en majuscules. Vous pourriez écrire ces règles et filtrer à partir d'elles. Cela paraît assez simple. Essayons.",
+          "visual": "Act 1b (S1-B): Three tactile rule switches rise below and click ON, highlighting matching rows.",
+          "pauseAfterMs": 300
+        },
+        {
+          "id": "ch01-1.2-lab-prompt",
+          "text": "[[switches]]Essayez d'activer et de désactiver ces trois règles sur [[emails]]ces six e-mails. Voyez si vous arrivez à bloquer toutes les arnaques sans perdre un vrai message, puis [[continue]]cliquez sur Continuer.",
+          "visual": "Act 2 (S2-A): Aurora Rim active; 3 rule switches, Inbox vs. Blocked columns, live score, Continue CTA.",
+          "pauseAfterMs": 150
+        }
+      ],
+      "outroCues": [
+        {
+          "id": "ch01-1.2-react",
+          "text": "Clairement, des règles strictes ne fonctionnent pas. [[blockedReal]]Soit elles bloquent de vrais e-mails, [[slippedScam]]soit elles laissent passer des arnaques.",
+          "visual": "Act 3a (S3-A): Highlight falsely blocked real emails alongside the slipped parcel scam.",
+          "pauseAfterMs": 280
+        },
+        {
+          "id": "ch01-1.2-explicit-spec",
+          "text": "[[explicitSpec]]Vous venez d'atteindre la limite de la Spécification explicite : essayer d'écrire chaque règle à l'avance. Même si votre cerveau peut les trier en une fraction de seconde, impossible de formuler un ensemble de règles explicites. [[polanyi]]Les chercheurs appellent cela le paradoxe de Polanyi : nous savons bien plus que ce que nous pouvons écrire sous forme de règles.",
+          "visual": "Act 3b (S3-A): Clean reveal of Explicit Specification and Polanyi's Paradox.",
+          "pauseAfterMs": 380
+        },
+        {
+          "id": "ch01-1.2-handoff",
+          "text": "Les règles explicites s'effondrent dès que le langage humain crée des exceptions à l'infini, mais elles fonctionnent à merveille dans des mondes clairs et fermés à la logique exacte. [[handoff]]Un exemple célèbre est celui des échecs, où un système à base de règles a conduit à l'une des plus étranges ironies de l'histoire de l'IA.",
+          "visual": "Act 3c (S3-A): Quiet cobalt handoff question leading into Beat 1.3.",
+          "pauseAfterMs": 420
+        }
+      ],
+      "stageSurface": {
+        "targets": [
+          { "id": "rule-toggles", "description": "Three deterministic spam rule toggles (FREE, external link, URGENT/ALL CAPS)." },
+          { "id": "email-list", "description": "Six realistic emails (3 legit, 3 spam) dynamically sorted between Inbox and Blocked." }
+        ],
+        "params": [
+          { "id": "ruleFree", "type": "boolean", "description": "Whether the 'Contains FREE' rule is enabled." },
+          { "id": "ruleLink", "type": "boolean", "description": "Whether the 'Has external link' rule is enabled." },
+          { "id": "ruleUrgent", "type": "boolean", "description": "Whether the 'Urgent / ALL CAPS' rule is enabled." },
+          { "id": "falsePositives", "type": "number", "range": [0, 3], "description": "Number of legitimate emails falsely blocked." },
+          { "id": "missedSpam", "type": "number", "range": [1, 3], "description": "Number of spam emails that slipped into the inbox." }
+        ],
+        "demos": []
+      }
+    },
+    {
+      "id": "b3-historical-pivot",
+      "code": "1.3",
+      "title": "Échecs vs perception : le tournant historique",
+      "enabled": true,
+      "type": "narrative",
+      "cues": [
+        {
+          "id": "ch01-1.3-deep-blue",
+          "text": "[[board]]En 1997, l'ordinateur Deep Blue d'IBM a battu le champion du monde d'échecs, Garry Kasparov. Ce n'était certainement pas un logiciel ordinaire comme une formule de tableur, car [[closedWorld]]les échecs comptent plus de parties possibles que d'atomes dans l'univers observable. Deep Blue combinait des règles explicites écrites par des humains et des formules d'évaluation avec [[searchTree]]une immense recherche stratégique, examinant des millions de coups futurs chaque seconde [[bestMove]]pour trouver le meilleur. [[anchor]]Pendant des décennies, cette approche, appelée l'IA symbolique, a défini le domaine : des règles exactes et de la logique maîtrisant des mondes clairs et fermés.",
+          "visual": "Act 1 (S1-B): Closed-world 64-square medallion cascading into a symmetrical downward search tree highlighting the best move.",
+          "pauseAfterMs": 380
+        },
+        {
+          "id": "ch01-1.3-moravec",
+          "text": "Et voici l'ironie. [[chess]]L'année même où une machine battait le meilleur joueur d'échecs du monde, les ordinateurs les plus puissants de la planète n'arrivaient toujours pas à accomplir de façon fiable des tâches simples qu'un enfant de quatre ans fait sans effort : [[handwriting]]lire une écriture manuscrite, [[face]]reconnaître un visage sous une lumière changeante, ou [[speech]]filtrer des e-mails frauduleux. [[paradox]]Les chercheurs appellent cela le paradoxe de Moravec. [[chessTag]]Ce qui nous paraît difficile — comme les échecs — s'adapte bien aux règles. [[perceptionTag]]Ce qui nous paraît naturel — voir, entendre, le langage courant — résiste complètement aux règles fixes.",
+          "visual": "Act 2 (S2-A): Split stage contrasting crisp chess ('Hard for humans · NEAT FOR RULES') against handwriting, shifting-light face, and speech waves ('Effortless at age 4 · BREAKS CRISP RULES').",
+          "pauseAfterMs": 380
+        },
+        {
+          "id": "ch01-1.3-statistical-induction",
+          "text": "Pour dépasser ce mur, les ingénieurs ont inversé la méthode. [[explicit]]Au lieu de la Spécification explicite, où l'humain écrit les règles exactes pour obtenir une réponse, [[pivot]]ils ont utilisé l'Induction statistique. [[examples]]On donne à la machine de nombreux exemples et on la laisse apprendre par essais et erreurs grâce à des retours. [[pattern]]L'algorithme cherche des schémas statistiques complexes. [[approx]]Il ne découvre jamais un ensemble de règles qui marche ; il construit plutôt une approximation probabiliste à partir des régularités présentes dans les données. Ce n'est pas si différent de la façon dont fonctionne notre propre cerveau.",
+          "visual": "Act 3a (S3-B): Two-pillar reveal pivoting from Pillar 01 (Symbolic AI / Explicit Specification) across the divide to Pillar 02 (Statistical Learning / Statistical Induction + probability curve).",
+          "pauseAfterMs": 420
+        },
+        {
+          "id": "ch01-1.3-handoff",
+          "text": "Ce tournant dessine la grande séparation en IA : [[leftPulse]]d'un côté les règles explicites et la recherche stratégique, [[rightPulse]]de l'autre l'apprentissage statistique par exemples ou par retours. Dans la Partie 2, nous allons explorer toute la famille de l'IA — des moteurs d'échecs et filtres anti-spam jusqu'à ChatGPT.",
+          "visual": "Act 3b (S3-B): Settle calmly on the two-pillar divide for Part 1.2 handoff.",
+          "pauseAfterMs": 450
+        }
+      ],
+      "stageSurface": {
+        "targets": [
+          { "id": "symbolic-chess", "description": "Deep Blue 1997 Symbolic AI anchor." },
+          { "id": "pipeline-flip", "description": "Explicit Specification vs. Statistical Induction pipeline diagram." }
+        ],
+        "params": [],
+        "demos": []
+      }
+    }
+  ]
+}

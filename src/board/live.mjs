@@ -1,7 +1,27 @@
 const NS = 'http://www.w3.org/2000/svg'
 const COLORS = {ink:'#142631', teal:'#00786d', amber:'#885400', coral:'#b34335', muted:'#52636e'}
+const SOFT_BG = {ink:'#f1f5f9', teal:'#f0fdfa', amber:'#fffbeb', coral:'#fef2f2', muted:'#f8fafc'}
 const clamp = (x, min, max) => Math.min(max, Math.max(min, x))
 const fraction = (op, time) => op.end > op.start ? clamp((time - op.start) / (op.end - op.start), 0, 1) : 1
+const easeInOut = p => p < .5 ? 4 * p * p * p : 1 - ((-2 * p + 2) ** 3) / 2
+
+export function formatMath(tex = '') {
+  return String(tex)
+    .replace(/\\hat\{([a-zA-Z])\}/g, (_, c) => c === 'y' ? 'ŷ' : c + '\u0302')
+    .replace(/\\bar\{([a-zA-Z])\}/g, '$1\u0304')
+    .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1)/($2)')
+    .replace(/\\sqrt\{([^}]+)\}/g, '√($1)')
+    .replace(/\\nabla/g, '∇').replace(/\\partial/g, '∂').replace(/\\sum/g, '∑').replace(/\\int/g, '∫')
+    .replace(/\\eta/g, 'η').replace(/\\theta/g, 'θ').replace(/\\sigma/g, 'σ').replace(/\\alpha/g, 'α')
+    .replace(/\\beta/g, 'β').replace(/\\lambda/g, 'λ').replace(/\\mu/g, 'μ').replace(/\\pi/g, 'π')
+    .replace(/\\Delta/g, 'Δ').replace(/\\infty/g, '∞').replace(/\\pm/g, '±')
+    .replace(/\\leq/g, '≤').replace(/\\geq/g, '≥').replace(/\\neq/g, '≠').replace(/\\approx/g, '≈')
+    .replace(/\\rightarrow|\\to/g, '→').replace(/\\leftarrow/g, '←').replace(/\\in\b/g, '∈')
+    .replace(/\\cdot/g, '·').replace(/\\times/g, '×').replace(/\\,|\\;|\\!/g, ' ')
+    .replace(/\^2\b/g, '²').replace(/\^3\b/g, '³').replace(/\^\{([^}]+)\}/g, '^($1)')
+    .replace(/_\{([^}]+)\}/g, '_$1').replace(/\\text\{([^}]+)\}/g, '$1')
+    .replace(/\s+/g, ' ').trim()
+}
 
 export function element(tag, attrs = {}, content) {
   const el = document.createElementNS(NS, tag)
@@ -54,12 +74,15 @@ export function drawAxes(a, group, make = element) {
 
 export function geometry(op, group, axes, marker, make = element) {
   const color = COLORS[op.color] || COLORS.ink
-  const stroke = {fill:'none',stroke:color,'stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'}
+  const stroke = {
+    fill:'none',stroke:color,'stroke-width':op.width??5,'stroke-linecap':'round','stroke-linejoin':'round',
+    ...(op.dashed?{'stroke-dasharray':'10 8'}:{})
+  }
   const {x,y} = op
   switch (op.op) {
     case 'write':
     case 'math': {
-      const text = op.display ?? op.text ?? op.tex.replace(/\\hat\{y\}/g,'ŷ').replace(/\\cdot/g,'·').replace(/\\times/g,'×').replace(/\\,/g,' ')
+      const text = op.display ?? op.text ?? formatMath(op.tex)
       group.append(make('text',{x,y,fill:color,'font-size':op.size ?? 40,
         'text-anchor':({center:'middle',right:'end'})[op.align] || 'start',
         class:op.op==='math'?'board-equation':'board-ink'},text))
@@ -70,11 +93,56 @@ export function geometry(op, group, axes, marker, make = element) {
       group.append(make('path',{...stroke, d:path([op.from,op.to]),...(op.op==='arrow'?{'marker-end':`url(#${marker})`}:{})}))
       break
     case 'circle':
-      group.append(make('circle',{...stroke,cx:x,cy:y,r:op.r,fill:COLORS[op.fill]||'none'}))
+      group.append(make('circle',{...stroke,cx:x,cy:y,r:op.r,fill:COLORS[op.fill]||'none',...(op.fillOpacity!=null?{'fill-opacity':op.fillOpacity}:{})}))
       break
     case 'rect':
-      group.append(make('rect',{...stroke,x,y,width:op.w,height:op.h,rx:op.rx??7,fill:COLORS[op.fill]||'none'}))
+      group.append(make('rect',{...stroke,x,y,width:op.w,height:op.h,rx:op.rx??10,fill:COLORS[op.fill]||'none',...(op.fillOpacity!=null?{'fill-opacity':op.fillOpacity}:{})}))
       break
+    case 'callout': {
+      const bg = SOFT_BG[op.color] || SOFT_BG.teal
+      group.append(
+        make('rect',{x,y,width:op.w,height:op.h,rx:14,fill:bg,stroke:'#dbe4ea','stroke-width':2}),
+        make('rect',{x,y,width:9,height:op.h,rx:4,fill:color}),
+        make('text',{x:x+26,y:y+42,fill:color,'font-size':26,'font-weight':'700',class:'board-ink'},op.title)
+      )
+      const body = String(op.body ?? '').trim()
+      if (body) {
+        const maxChars = Math.max(22, Math.floor((op.w - 44) / 14))
+        const words = body.split(/\s+/)
+        const lines = []
+        let line = ''
+        for (const w of words) {
+          if ((line + ' ' + w).trim().length > maxChars && line) { lines.push(line); line = w }
+          else line = (line + ' ' + w).trim()
+        }
+        if (line) lines.push(line)
+        lines.slice(0, 3).forEach((ln, idx) => {
+          group.append(make('text',{x:x+26,y:y+82+idx*34,fill:COLORS.ink,'font-size':25,class:'board-ink'},ln))
+        })
+      }
+      break
+    }
+    case 'bars': {
+      const items = op.items ?? []
+      const maxVal = Math.max(1e-6, ...items.map(it => Math.abs(Number(it.value) || 0)))
+      const rowH = Math.min(72, Math.floor((op.h - 24) / Math.max(1, items.length)))
+      const labelW = Math.min(200, Math.floor(op.w * 0.34))
+      const trackW = Math.max(120, op.w - labelW - 95)
+      const palette = [COLORS.teal, COLORS.ink, COLORS.amber, COLORS.coral, COLORS.muted]
+      items.forEach((it, idx) => {
+        const ry = y + 12 + idx * rowH
+        const bh = Math.max(24, rowH - 22)
+        const frac = clamp((Number(it.value) || 0) / maxVal, 0, 1)
+        const fill = COLORS[it.color] || palette[idx % palette.length]
+        group.append(
+          make('text',{x:x+labelW-14,y:ry+bh*0.72,'text-anchor':'end',fill:COLORS.ink,'font-size':23,class:'board-ink'},String(it.label ?? '').slice(0,22)),
+          make('rect',{x:x+labelW,y:ry,width:trackW,height:bh,rx:8,fill:'#e8eff3'}),
+          make('rect',{x:x+labelW,y:ry,width:Math.max(8, frac*trackW),height:bh,rx:8,fill,'data-bar-w':String(Math.max(8, frac*trackW))}),
+          make('text',{x:x+labelW+trackW+14,y:ry+bh*0.72,fill:COLORS.muted,'font-size':22,class:'board-ink'},it.display ?? String(it.value))
+        )
+      })
+      break
+    }
     case 'path':
       group.append(make('path',{...stroke,d:op.d}))
       break
@@ -130,7 +198,9 @@ export function boardState(lesson, time, cut = lesson.segments.length - 1, reduc
         widget = op
       } else if (op.op === 'camera') {
         const zoom = clamp(op.zoom ?? 1, 1, 4)
-        camera = [op.x, op.y, 1600 / zoom, 900 / zoom]
+        const targetCam = [op.x, op.y, 1600 / zoom, 900 / zoom]
+        const t = easeInOut(p)
+        camera = camera.map((v, i) => v + (targetCam[i] - v) * t)
       } else if (op.op === 'erase' || op.op === 'fade') {
         if (widget && (op.target === 'all' || widget.id === op.target)) widget = null
         const ids = op.target === 'all' ? visible.keys() : [op.target]
@@ -217,6 +287,10 @@ export function mountBoard(svg, lesson, onAsk) {
             animation.wipe.setAttribute('height', box.height+4)
             group.setAttribute('clip-path', `url(#${animation.clipId})`)
           } else group.removeAttribute('clip-path')
+        }
+        for (const bar of group.querySelectorAll('[data-bar-w]')) {
+          const fullW = Number(bar.getAttribute('data-bar-w')) || 0
+          bar.setAttribute('width', (fullW * easeInOut(reveal)).toFixed(1))
         }
         for (const stroke of group.querySelectorAll('[pathLength]')) {
           if (reveal < 1) {

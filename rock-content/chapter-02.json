@@ -1,0 +1,148 @@
+{
+  "chapter": 2,
+  "id": "ch2-inside-a-neural-network",
+  "title": "Inside a Neural Network",
+  "voice": {
+    "perspective": "collaborative-first-person",
+    "tone": "calm, conversational, deliberate — explains one concept at a time using 'we'/'let's' for shared steps and 'I'/'me' for direct 1-on-1 conversation; never mentions 'the glow'"
+  },
+  "beats": [
+    {
+      "id": "beat-2.1",
+      "title": "One Neuron",
+      "type": "narrative",
+      "onEnd": "autoplay",
+      "cues": [
+        {
+          "id": "2.1-neuron-intro",
+          "slice": "2.1",
+          "visual": "Empty pure-white canvas blooms directly into a single horizontal Sculpted Flow neuron taking Temperature (orange) and Rainfall (cobalt), highlighting incoming weights (w1 = +0.5, w2 = +0.1) and the rim-docked violet bias pill (b = -15).",
+          "text": "The basic building block of a neural network is a single neuron. Each incoming connection carries a weight — w1 and w2 — that scales how strongly its input pulls, and the neuron carries its own bias, a built-in offset."
+        },
+        {
+          "id": "2.1-sum",
+          "slice": "2.1",
+          "visual": "Farm values (24 °C, 70 mm) appear; signal chips glide cleanly along both ribbons (24 x 0.5 = +12, 70 x 0.1 = +7) and combine with the violet bias (-15) inside the sigma neuron (= +4).",
+          "text": "For this farm at twenty-four degrees and seventy millimeters, the neuron multiplies each input by its weight, sums them inside sigma, and adds the bias — giving plus four."
+        },
+        {
+          "id": "2.1-output",
+          "slice": "2.1",
+          "visual": "Clean outgoing green arrow draws directly from sigma to Yield with a minimal +4 > 0 pill, lighting up the Good harvest badge.",
+          "text": "Finally, it checks that score against zero — above zero predicts a good harvest, and zero or below predicts a poor one.",
+          "pauseAfterMs": 650
+        }
+      ]
+    },
+    {
+      "id": "beat-2.2",
+      "title": "Train a Neuron",
+      "type": "interactive",
+      "onEnd": "pause",
+      "cues": [
+        {
+          "id": "2.2-formula",
+          "slice": "2.2a",
+          "visual": "The same single horizontal neuron shifts from numbers to symbols (T, R, w1, w2, b, > 0) and reveals the symbolic color-coded Formula Crown (w1 * T + w2 * R + b > 0) right above it.",
+          "text": "Everything this single neuron computes fits into one short formula: w1 times T, plus w2 times R, plus b, greater than zero."
+        },
+        {
+          "id": "2.2-dock",
+          "slice": "2.2a",
+          "visual": "Neuron and Formula Crown glide cleanly into the airy Right Plaque while bare Temperature and Rainfall axes draw onto the left stage.",
+          "text": "Let's tuck the neuron on the right and lay down our temperature and rainfall axes."
+        },
+        {
+          "id": "2.2-line-intro",
+          "slice": "2.2-line",
+          "visual": "A crisp straight line draws across the bare Temperature-Rainfall plane (w1 * T + w2 * R + b = 0).",
+          "text": "On this temperature-rainfall map, setting that formula to zero describes a single straight line."
+        },
+        {
+          "id": "2.2-line-slope",
+          "slice": "2.2-line",
+          "visual": "Weight badges (w1 orange, w2 cobalt) highlight with solid fill; clean rise-and-run triangle rotates as weights change (negative weight turns its ribbon dashed), then holds the exact same tilt during the 2x lockstep weight-doubling proof.",
+          "text": "The two weights set its tilt — specifically their ratio. Change their ratio and the line rotates, and a negative weight turns its ribbon dashed. Double both weights together, and the tilt doesn't budge."
+        },
+        {
+          "id": "2.2-line-bias",
+          "slice": "2.2-line",
+          "visual": "Weight badges relax while the violet bias badge highlights with solid fill; dashed b = 0 ghost line and violet perpendicular caliper show parallel translation as b shifts.",
+          "text": "The bias slides the whole line across the map without changing its tilt at all."
+        },
+        {
+          "id": "2.2-line-sides",
+          "slice": "2.2-line",
+          "visual": "Formula Crown flips to rose <= 0 lighting only the poor half-plane -> flips to green > 0 lighting only the good half-plane with emerald ticks -> both washes settle cleanly while Formula Crown keeps > 0 and the HARVEST key appears.",
+          "text": "And that line splits the map in two — zero or below on one side for a poor harvest, above zero on the other for a good one."
+        },
+        {
+          "id": "2.2-train-prompt",
+          "slice": "2.2b",
+          "visual": "190 diagonal farms pop smoothly onto the plot; Aurora Rim activates; free 2D handles, borderless inline (w1, w2, b) sliders, and pure 0.32/1.0 opacity feedback unlock.",
+          "text": "Now let's drop our diagonal farms in. Try training this neuron yourself — drag the line on the map or tweak the weights and bias on the right until every farm lights up."
+        }
+      ]
+    },
+    {
+      "id": "beat-2.3",
+      "title": "Unseen Farms & The Limit",
+      "type": "narrative",
+      "onEnd": "autoplay",
+      "cues": [
+        {
+          "id": "2.3-generalize-intro",
+          "slice": "2.3",
+          "visual": "Interactive handles & sliders tuck cleanly away; trained line stays locked; training farms ease smoothly to 0.40 opacity.",
+          "text": "That's what training really boils down to — finding the weights and bias that fit the farms we have, so the neuron can predict farms it has never seen before."
+        },
+        {
+          "id": "2.3-unseen-farms",
+          "slice": "2.3",
+          "visual": "Two mystery '?' farms drop directly onto opposite sides of the trained line and reveal their predicted outcomes (Good / Poor) cleanly on the 2D plot.",
+          "text": "Drop two brand-new farms onto the map, and whichever side of the line they land on gives us the neuron's prediction right away.",
+          "pauseAfterMs": 1100
+        },
+        {
+          "id": "2.3-complex-limit",
+          "slice": "2.3",
+          "visual": "Unseen farms clear; diagonal farms swap randomly into all 334 Atoll & Valleys farms; trained line animates briskly across 5 best-scoring orientations leaving faint ghosted dashed trails while the Right Plaque syncs live (~64% ceiling).",
+          "text": "That works nicely for a clean diagonal split. Back on our full farm map, though, no matter how we tilt or slide a single straight line, huge pockets of farms are still misclassified."
+        },
+        {
+          "id": "2.3-limit-bridge",
+          "slice": "2.3",
+          "visual": "Line rests calmly on its final orientation over the faint ghost trails before transitioning to the multi-layer network.",
+          "text": "One neuron can only draw one straight line. To handle shapes like this, we start by wiring many neurons together into layers.",
+          "pauseAfterMs": 800
+        }
+      ]
+    },
+    {
+      "id": "beat-2.4",
+      "title": "Many Neurons",
+      "type": "interactive",
+      "onEnd": "pause",
+      "cues": [
+        {
+          "id": "2.4-expand-layers",
+          "slice": "2.4",
+          "visual": "Plot fades away as the single neuron returns to center and expands smoothly into the 2 -> 3 -> 2 -> 1 Sculpted Flow network with rim-docked violet bias pills (b = -12, b = -15, b = -7, b = -2, b = -3, b = -2), neutral hidden ribbons, and green output ribbons.",
+          "text": "When we wire many neurons into layers, nothing fundamentally changes inside each unit — the exact same weight, bias, and sum rule just repeats across the network."
+        },
+        {
+          "id": "2.4-propagate-layers",
+          "slice": "2.4",
+          "visual": "Neuron Spotlight highlights H1-0 fan-in -> sweeps Layer 1 (+8, +4, +6) -> highlights H2-0 -> sweeps Layer 2 (+6, +4) -> illuminates green output weights into Yield (+4 > 0, Good).",
+          "text": "For our twenty-four-degree, seventy-millimeter farm, each neuron computes its score and passes it forward to become the next layer's input, all the way to the final harvest prediction."
+        },
+        {
+          "id": "2.4-qa-handoff",
+          "slice": "2.4",
+          "visual": "Aurora Rim activates cleanly; Ribbon -> Rail Q&A composer rises at the bottom with Chapter 3 handoff button.",
+          "text": "Wiring layers together is step one — in Chapter 3, we'll see what a hidden layer actually does to space, and the one extra twist it needs to curve around our full farm map. Ask me anything about how a network computes right here, or click Chapter 3 whenever you're ready."
+        }
+      ]
+    }
+  ]
+}

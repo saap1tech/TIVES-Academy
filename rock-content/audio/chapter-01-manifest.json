@@ -1,0 +1,138 @@
+{
+  "chapter": 1,
+  "chapterId": "ch1-the-problem",
+  "source": "content/chapter-01.json",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+0%",
+  "updatedAt": "2026-12-10T23:26:11.755Z",
+  "cues": [
+    {
+      "id": "1.1-opener-factors",
+      "beatId": "beat-1.1",
+      "file": "1.1-opener-factors.mp3",
+      "bytes": 60912,
+      "text": "Suppose we want to predict whether a farm's harvest will be good or poor. Plant yields depend on sunlight, soil, pests, weather, and dozens of other factors.",
+      "sha256": "bdb7647155879e1f21c0ed7983873300562b1e821326c8718fc1df08a74c64c2"
+    },
+    {
+      "id": "1.1a-simplify",
+      "beatId": "beat-1.1",
+      "file": "1.1a-simplify.mp3",
+      "bytes": 37008,
+      "text": "To get a feel for the problem, let's simplify the world down to just two factors: temperature and rainfall.",
+      "sha256": "ebbdc36f9ce01c41421ffa5eb90042b40dd9a02ae7cded7cc5a5cc7962c38b78"
+    },
+    {
+      "id": "1.1b-space",
+      "beatId": "beat-1.1",
+      "file": "1.1b-space.mp3",
+      "bytes": 29808,
+      "text": "We can plot every past farm onto a two-dimensional plane using those two measurements.",
+      "sha256": "c559ccf025b9f618bad584c5524364c4bcdac6871a3a55ea6e6d95c925d25d9f"
+    },
+    {
+      "id": "1.1b-examples",
+      "beatId": "beat-1.1",
+      "file": "1.1b-examples.mp3",
+      "bytes": 28944,
+      "text": "Each marker is a past farm — green for a good yield, red for a poor yield.",
+      "sha256": "3f4583787b2fe46f4909cd36946854faa9c0161c49aac36002edd4f6e7e372f5"
+    },
+    {
+      "id": "1.1c-dataset",
+      "beatId": "beat-1.1",
+      "file": "1.1c-dataset.mp3",
+      "bytes": 26640,
+      "text": "When we plot a few hundred past farms, a clear pattern starts to show up.",
+      "sha256": "eea7281b37771f593f8deb955916911d794227169b57d735963eda79c119af47"
+    },
+    {
+      "id": "1.2-handoff",
+      "beatId": "beat-1.2",
+      "file": "1.2-handoff.mp3",
+      "bytes": 44352,
+      "text": "Now here are four new farms with unknown outcomes. Click each marker to classify it as good or poor, then submit when you're ready.",
+      "sha256": "fd3ad9e8a2486401321a7230a5b54cdf36c52f895226a54dd942451051f13c1a"
+    },
+    {
+      "id": "1.3-bridge",
+      "beatId": "beat-1.3",
+      "file": "1.3-bridge.mp3",
+      "bytes": 69552,
+      "text": "Looking at this map, our eyes can trace where good and poor yields cluster. Turning that intuition into a rule a computer can run is much harder — so let's build up to it, one pattern at a time.",
+      "sha256": "3e4fe5c9d2d34749c6696810c7b33d2cdf4545399157c161414cc86f9a76f462"
+    },
+    {
+      "id": "1.3-step-1-vertical",
+      "beatId": "beat-1.3",
+      "file": "1.3-step-1-vertical.mp3",
+      "bytes": 33552,
+      "text": "Let's start with a clean split. How would you write a rule to separate good yields from poor yields here?",
+      "sha256": "7dbb66bd4ed82d9c67786801b849f408eef238a5cc9c43bcb91923d9da3d1a51"
+    },
+    {
+      "id": "1.3-step-2-diagonal",
+      "beatId": "beat-1.3",
+      "file": "1.3-step-2-diagonal.mp3",
+      "bytes": 28080,
+      "text": "Now both temperature and rainfall matter together. What rule would you write here?",
+      "sha256": "b7a092e799eb3d594bffedf42dfd75043f13589e1710c8124d47f58e98b74ca6"
+    },
+    {
+      "id": "1.3-step-2-diagonal-assisted",
+      "beatId": "beat-1.3",
+      "file": "1.3-step-2-diagonal-assisted.mp3",
+      "bytes": 29376,
+      "text": "Now let's try one where temperature and rainfall work together. What rule would you write here?",
+      "sha256": "c1aa1a15eba4ee30138bbcda4225debd62a5b683899f8ae629dfabc56f98af66"
+    },
+    {
+      "id": "1.3-step-2-diagonal-skipped",
+      "beatId": "beat-1.3",
+      "file": "1.3-step-2-diagonal-skipped.mp3",
+      "bytes": 42336,
+      "text": "Here is the next pattern, where temperature and rainfall work together. How would you separate good yields from poor yields here?",
+      "sha256": "4fc06e09e2087757550b04e285953b9ccf0d2921a8f0fcf9e203e827698120fb"
+    },
+    {
+      "id": "1.3-step-3-circle",
+      "beatId": "beat-1.3",
+      "file": "1.3-step-3-circle.mp3",
+      "bytes": 32976,
+      "text": "Let's step it up once more. No straight line works here — how would you describe a rule for this pattern?",
+      "sha256": "5ec739df75083162b688ee84d64834dcc911d48bdebd841dfbc293c819ac003e"
+    },
+    {
+      "id": "1.3-step-3-circle-assisted",
+      "beatId": "beat-1.3",
+      "file": "1.3-step-3-circle-assisted.mp3",
+      "bytes": 32976,
+      "text": "Let's look at one more shape. A straight line won't separate these farms — how would you write a rule here?",
+      "sha256": "6bdc5386d3c3991db2b1ec1461fab390b2ad2509f47aea86b2ffd5bcf11a84f5"
+    },
+    {
+      "id": "1.3-step-3-circle-skipped",
+      "beatId": "beat-1.3",
+      "file": "1.3-step-3-circle-skipped.mp3",
+      "bytes": 39744,
+      "text": "Here is a third pattern where a straight line no longer works. How would you separate good yields from poor yields here?",
+      "sha256": "8015cb68f0fce59af7049ff271c29e063c37aa4d446955c5b6aeb675a214558c"
+    },
+    {
+      "id": "1.3-step-4-complex",
+      "beatId": "beat-1.3",
+      "file": "1.3-step-4-complex.mp3",
+      "bytes": 32400,
+      "text": "Now let's bring our full farm map back up. How would you write a general rule for all of these farms?",
+      "sha256": "fa2de64e12b48f1f688ec58597699a5a9bff4787ab763f72aaa5eb59c6a0e486"
+    },
+    {
+      "id": "1.3-close-stumped",
+      "beatId": "beat-1.3",
+      "file": "1.3-close-stumped.mp3",
+      "bytes": 51840,
+      "text": "Easy for your eyes, surprisingly messy to turn into code — especially once you have dozens of variables instead of two. This is where AI steps in.",
+      "sha256": "76dcb56dffb264990c9e81f26978ebcd1ffe19b11963617a2dbc41a7f0cedfc2"
+    }
+  ]
+}

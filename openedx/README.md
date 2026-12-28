@@ -4,7 +4,7 @@ TIVES targets Open edX Verawood and Tutor 22. The deployment uses the native Ope
 
 ## Open the local Classroom
 
-Run `python3 serve.py` from the project root and open [Fitting a line](http://127.0.0.1:8784/academy.html?lesson=ai-2-2), the [3D lab floor](http://127.0.0.1:8784/), or [local Studio](http://127.0.0.1:8784/author.html). Fahim greets learners as they enter the floor. Station links walk the learner to the assigned bench. The local defaults use `localhost:8008` for Qwen3, `localhost:8009` for Kokoro, `localhost:8010` for the board renderer and `localhost:8011` for the tutor. The browser can narrate while Kokoro is offline.
+Run `python3 serve.py` from the project root and open the [Academy home](http://127.0.0.1:8784/), [Fitting a line](http://127.0.0.1:8784/academy.html?lesson=ai-2-2), the [3D lab floor](http://127.0.0.1:8784/lab.html), or [local Studio](http://127.0.0.1:8784/author.html). The Academy home features the Rock-inspired neural-networks course and links to the separate Lab. The local defaults use `localhost:8008` for Qwen3, `localhost:8009` for Kokoro, `localhost:8010` for the board renderer and `localhost:8011` for the tutor. The browser can narrate while Kokoro is offline.
 
 Start the board renderer and tutor in separate terminals from the project root.
 
@@ -22,6 +22,32 @@ The loopback renderer requires Node 22+, ImageMagick, a Unicode font and FFmpeg 
 
 [Platform implementation and verification](../docs/PLATFORM_STATUS.md) records the phase gates for the Mac preview and the workstation.
 
+### Use Najm for lesson recordings
+
+The board service can run the Najm rasterizer and keep its existing HTTP address on port 8010. Build the adapter from the Academy checkout using your Najm checkout at `fb1b4f0a3fa633263b93fdbdea085c2a17cc05bc`.
+
+```sh
+"$HOME/.local/share/tives-najm-sdk/dotnet" publish board/Tives.Board/Tives.Board.csproj \
+  -c Release -p:NajmRoot="$HOME/src/Najm" -o "$PWD/dist/tives-najm"
+```
+
+Set the following on the board service. If you use `tives-board.service`, add these values to its environment file, then restart the service. Use the absolute path to your installed .NET executable and published DLL.
+
+```sh
+TIVES_DOTNET=/home/YOUR_USER/.local/share/tives-najm-sdk/dotnet
+TIVES_BOARD_NAJM_DLL=/home/YOUR_USER/TIVES-Academy/dist/tives-najm/Tives.Board.dll
+```
+
+Check that `/health` reports `tives-najm-1`, then re-bake any lessons you want to play as Najm recordings. Re-baking keeps the lesson revision and uses a separate cache for the new renderer. Add `--captions-only` if Kokoro is unavailable.
+
+```sh
+curl -fsS http://127.0.0.1:8010/health
+python3 tools/bake.py ai-2-2
+curl -fsS http://127.0.0.1:8784/api/academy/media/ai-2-2 | jq '{engine,job}'
+```
+
+The browser continues to use the live SVG board for interactive controls and Qwen's answer sketches. Right-to-left recordings use the SVG rasterizer to preserve text shaping. Keep ImageMagick available to bake them. The Open edX gateway uses the same Academy media endpoint, so enabling Najm needs no XBlock rebuild.
+
 Fahim’s authored character is in `mascot/Fahim-Guide.blend`, with rig generation in `mascot/build_guide.py`. The amended `web/assets/guide.glb` ships the rigid crest. `npm run build` copies the asset and the Classroom presenter into the Open edX XBlock package.
 
 ## Build the course archives
@@ -35,7 +61,7 @@ python3 tools/json2olx.py --interactive --output dist/olx-classroom
 
 Use the interactive archives where the `tives-academy-xblocks` package is installed in the LMS and Studio. The plain OLX archives use native HTML for transcript and outline previews.
 
-The default course keys are `course-v1:TIVES+intro-to-ai+draft` and `course-v1:TIVES+synthesis-characterization+draft`. Set `--org` or `--run` when creating a separate delivery.
+The default course keys are `course-v1:TIVES+intro-to-ai+draft` and `course-v1:TIVES+synthesis-characterization+draft`; the Rock-inspired course key is `course-v1:TIVES+neural-networks-from-farms+draft`. Set `--org` or `--run` when creating a separate delivery.
 
 ## Start a Tutor preview
 
@@ -59,6 +85,17 @@ python3 tools/stage-openedx.py --tutor-root "$TIVES_TUTOR_ROOT"
 mkdir -p "$TIVES_TUTOR_ROOT/data/tives-gateway"
 sudo chown 10001 "$TIVES_TUTOR_ROOT/data/tives-gateway"
 docker build -t "$(tutor config printvalue TIVES_GATEWAY_IMAGE)" gateway
+mkdir -p "$HOME/.config/tives-academy"
+cat > "$HOME/.config/tives-academy/buildkitd.toml" <<'EOF'
+[worker.oci]
+max-parallelism = 1
+EOF
+if docker buildx inspect tives-low-memory-1step >/dev/null 2>&1; then
+  docker buildx use tives-low-memory-1step
+else
+  docker buildx create --use --name tives-low-memory-1step --driver docker-container \
+    --config "$HOME/.config/tives-academy/buildkitd.toml"
+fi
 tutor images build openedx
 tutor local launch
 tutor local do settheme tives
@@ -74,9 +111,10 @@ To import, create courses in Studio with organization `TIVES`, run `draft` and t
 | --- | --- |
 | `intro-to-ai` | `dist/olx-classroom/intro-to-ai.tar.gz` |
 | `synthesis-characterization` | `dist/olx-classroom/synthesis-characterization.tar.gz` |
+| `neural-networks-from-farms` | `dist/olx-classroom/neural-networks-from-farms.tar.gz` |
 | `arabic-intro` | `dist/olx-classroom/arabic-intro.tar.gz` |
 
-Enroll a test learner in both courses. Verify the learner sees the courses on the dashboard and can open **Fitting a line: what is a loss?** and **Your first walk through the lab**.
+Enroll a learner in each course. Verify the learner sees the courses on the dashboard and can open **Fitting a line: what is a loss?**, **The farm-yield puzzle**, and **Your first walk through the lab**.
 
 ## Verify the gateway
 

@@ -136,8 +136,9 @@ def course_files(folder, org, run, *, language="en", interactive=False):
             if interactive and script:
                 component = ET.SubElement(unit, "tives-board", url_name=lesson_id, display_name=summary["title"])
                 child(component, "content", json.dumps(script, ensure_ascii=False))
-                sequence.set("graded", "true")
-                sequence.set("format", "Homework")
+                if not script.get("pdf_dataset") or script.get("checks"):
+                    sequence.set("graded", "true")
+                    sequence.set("format", "Homework")
             else:
                 ET.SubElement(unit, "html", url_name=lesson_id)
                 add(f"html/{lesson_id}.xml", ET.Element("html", filename=lesson_id))

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NajmRoot Condition="'$(NajmRoot)' == ''">$(HOME)/Najm</NajmRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(NajmRoot)/src/Najm.Skia/Najm.Skia.csproj" />
+    <ProjectReference Include="$(NajmRoot)/src/Najm.Lib/Najm.Lib.csproj" />
+    <ProjectReference Include="$(NajmRoot)/src/Najm.Text/Najm.Text.csproj" />
+  </ItemGroup>
+</Project>

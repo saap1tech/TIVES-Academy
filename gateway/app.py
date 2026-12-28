@@ -47,6 +47,28 @@ class TeachingQuestion(BaseModel):
     selection: Annotated[str, StringConstraints(max_length=180)] | None = None
 
 
+class RockContext(BaseModel):
+    courseId: LessonId
+    lessonId: LessonId
+    beatId: LessonId
+    beatTitle: str | None = Field(default=None, max_length=160)
+    recentTranscript: list[str] = Field(default_factory=list, max_length=12)
+    sceneState: dict = Field(default_factory=dict, max_length=32)
+
+
+class RockQuestion(RockContext):
+    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=900)]
+    history: list[dict] = Field(default_factory=list, max_length=12)
+
+
+class RockReaction(RockContext):
+    trigger: Literal["milestone", "struggle"]
+
+
+class Narration(Prompt):
+    voice: Literal["narrator"] = "narrator"
+
+
 class UpstreamError(Exception):
     def __init__(self, reason):
         self.reason = reason
@@ -269,7 +291,8 @@ def create_app(settings=None, *, transport=None):
         try:
             response = await until_disconnect(request, client.post(
                 config.tutor_url + "/teach", json=question.model_dump(),
-                timeout=httpx.Timeout(12, connect=3),
+                # The tutor allows up to 60 seconds for Qwen, plus retrieval overhead.
+                timeout=httpx.Timeout(80, connect=3),
             ))
             if response is None:
                 return Response(status_code=499)
@@ -284,9 +307,56 @@ def create_app(settings=None, *, transport=None):
         except (httpx.HTTPError, ValueError, TypeError, KeyError) as exc:
             reason = failure(exc)
             raise HTTPException(504 if reason == "timeout" else 503, reason) from exc
-        return Response(json.dumps({"answer":answer,"segment":segment,
+        return Response(json.dumps({"answer":answer,"segment":segment,"source":data.get("source"),
                         "say":data.get("say",[]),"board":data.get("board",[]),"cite":data.get("cite",[])},ensure_ascii=False),
                         media_type="application/json", headers=CACHE_HEADERS)
+
+    async def rock_request(request, username, path, payload=None):
+        limit = "status" if payload is None else "teach"
+        if not limits.allowed(username, limit, 30 if payload is None else 12):
+            raise HTTPException(429, "rate_limit")
+        if not config.tutor_url:
+            raise HTTPException(503, "tutor_unconfigured")
+        client = request.app.state.upstream
+        try:
+            if payload is None:
+                response = await client.get(config.tutor_url + path, timeout=15)
+            else:
+                response = await until_disconnect(request, client.post(
+                    config.tutor_url + path, json=payload.model_dump(),
+                    timeout=httpx.Timeout(8 if path == "/react" else 80, connect=3),
+                ))
+            if response is None:
+                return Response(status_code=499)
+            if response.status_code in (400, 404, 429):
+                raise HTTPException(response.status_code, "tutor_request_rejected")
+            response.raise_for_status()
+            data = response.json()
+            if not isinstance(data, dict):
+                raise ValueError("Invalid tutor response")
+        except (httpx.HTTPError, ValueError) as exc:
+            reason = failure(exc)
+            if payload is None:
+                data = {"status": "degraded", "llm": False, "rag": False, "tts": False, "model": config.llm_model}
+            else:
+                raise HTTPException(504 if reason == "timeout" else 503, reason) from exc
+        return Response(json.dumps(data, ensure_ascii=False), media_type="application/json", headers=CACHE_HEADERS)
+
+    @app.get("/api/health")
+    async def rock_health(request: Request, username: str = Depends(learner)):
+        return await rock_request(request, username, "/rock-health")
+
+    @app.post("/api/tutor/ask")
+    async def rock_ask(request: Request, question: RockQuestion, username: str = Depends(learner)):
+        return await rock_request(request, username, "/ask", question)
+
+    @app.post("/api/tutor/react")
+    async def rock_react(request: Request, reaction: RockReaction, username: str = Depends(learner)):
+        return await rock_request(request, username, "/react", reaction)
+
+    @app.post("/api/tts")
+    async def rock_tts(request: Request, narration: Narration, username: str = Depends(learner)):
+        return await speak(request, Speech(text=narration.text), username)
 
     @app.get("/api/academy/media/{path:path}")
     async def media(request: Request,path: str,username: str = Depends(learner)):

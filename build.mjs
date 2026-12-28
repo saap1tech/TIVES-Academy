@@ -24,6 +24,9 @@ for(const dir of ['web/assets',xblock]) {
  await teacher.write({dir,entryFileNames:'teacher.js',format:'esm',minify:true})
 }
 await teacher.close()
+const chatStage=await rolldown({input:'src/board/chat-stage.ts',platform:'browser'})
+await chatStage.write({dir:'web/assets',entryFileNames:'chat-stage.js',format:'esm',minify:true})
+await chatStage.close()
 copyFileSync('web/assets/guide.glb',join(xblock,'guide.glb'))
 copyFileSync('web/assets/guide.webp',join(xblock,'guide.webp'))
 const grading=await rolldown({input:'src/lab/protocols/grade.ts',platform:'node'})

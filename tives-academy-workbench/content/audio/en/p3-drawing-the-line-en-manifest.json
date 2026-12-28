@@ -1,0 +1,43 @@
+{
+  "chapterId": "ch01-intro-ai",
+  "partId": "p3-drawing-the-line",
+  "locale": "en",
+  "source": "content/ch01-intro-ai/parts/p3-drawing-the-line.en.json",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+0%",
+  "updatedAt": "2026-12-20T11:11:11.339Z",
+  "cues": [
+    {
+      "id": "ch01-3.1-setup",
+      "beatId": "b1-ai-or-not",
+      "file": "ch01-3.1-setup.mp3",
+      "bytes": 113760,
+      "text": "Back at the start of this chapter, we sorted tools using our first instinct. Now you have the full map—from Ordinary Software and Symbolic AI all the way through Machine Learning, Deep Learning, and Generative AI. Place each of these everyday systems where it belongs based on how it works inside, not how smart it looks from the outside.",
+      "sha256": "a86cfa568f0e1419343919e3a8fa1c02a285af347adacb35d566fd7088916018"
+    },
+    {
+      "id": "ch01-3.1-curveball-landing",
+      "beatId": "b1-ai-or-not",
+      "file": "ch01-3.1-curveball-landing.mp3",
+      "bytes": 111168,
+      "text": "That final card—live GPS traffic routing—is the most useful real-world lesson in the whole chapter. Real products often combine classic engineering with machine learning, and non-AI software can be just as effective as AI. Usefulness alone does not make something AI; the mechanism working inside does.",
+      "sha256": "86dbb1c54449f52697e76a615797714b8010862a86629e3a0c97ce65d554cfc5"
+    },
+    {
+      "id": "ch01-3.1-chapter-close",
+      "beatId": "b1-ai-or-not",
+      "file": "ch01-3.1-chapter-close.mp3",
+      "bytes": 55440,
+      "text": "And now, whenever someone puts the \"AI\" label on a product or a headline, you have the tools to look past the hype—and ask how it actually works inside.",
+      "sha256": "fb8dbc0633590b7391a6cf6a2dc04a7035add1f22e432d6eba30cf6ffee6c00e"
+    },
+    {
+      "id": "ch01-3.2-recap-placeholder",
+      "beatId": "b2-recap",
+      "file": "ch01-3.2-recap-placeholder.mp3",
+      "bytes": 34272,
+      "text": "Skipped by design — Chapter 01 closes on the Beat 3.1 categorization lab.",
+      "sha256": "00812706b23357122ddbe07b262c651c3e1b469193dbff0d305ad7f84dc8b505"
+    }
+  ]
+}
